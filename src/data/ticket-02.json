@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "ticket-02",
+  "scormScoId": "AU_FP_ADMIN_WB_V1_TICKET_02",
+  "tier": 2,
+  "title": "Super Rollover, Insurance Replacement & Tax Deduction Notice",
+  "scenarioBrief": "Client David Nguyen has signed his Authority to Proceed (ATP) to move his super and replace his life insurance. Check his documents, recent super contribution, and emails against the Office Rules before setting up the rollover and step order.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "OPS-2026-1108",
+      "receivedAt": "22 Oct 2026, 09:05 AEST",
+      "requestedBy": "Elena Vance — Financial Adviser (Sydney)",
+      "slaLabel": "Priority Implementation Queue",
+      "workOrderSummary": "David's ATP is signed. Please action his $15,000 personal deductible contribution paperwork, roll over VistaSuper to his new Crestline Wrap Super account, and ensure his legacy Group cover is replaced smoothly.",
+      "requestedTasks": [
+        "Action s290-170 Notice of Intent (NOI) for the $15,000 personal contribution made to VistaSuper on 02 Oct 2026.",
+        "Configure the VistaSuper rollover to Crestline Wrap Super.",
+        "Ensure active Group Life/TPD is protected while replacement retail cover is finalised."
+      ],
+      "crmSnapshot": {
+        "householdType": "Individual",
+        "clientNames": ["David Nguyen"],
+        "adviserName": "Elena Vance",
+        "onshoreCsmName": "Ben Holloway (Onshore CSM — Sydney)",
+        "crmFields": [
+          { "label": "Legal Name (CRM & SuperStream)", "value": "David Minh Nguyen (Verified Match)" },
+          { "label": "AML/CTF Certified ID", "value": "Verified 10 Oct 2026 (Current)" },
+          { "label": "Signed SOA & ATP", "value": "Signed 19 Oct 2026 (Current)" },
+          { "label": "Destination Account Status", "value": "Crestline Wrap Super — Open & USI Verified" },
+          { "label": "FY2026–27 Personal Contribution", "value": "$15,000 paid to VistaSuper on 02 Oct 2026", "isNumeric": true }
+        ],
+        "accountsTable": {
+          "columns": ["Fund / Provider", "Type", "Balance / Sum Insured", "Current Status"],
+          "rows": [
+            ["VistaSuper", "Legacy Super (Exit)", "$142,000.00", "Active — $500k Group Life & $500k TPD"],
+            ["Crestline Wrap Super", "Destination Super", "$0.00", "Open & Ready for Rollover"],
+            ["Southern Cross Life", "Replacement Retail", "$500,000 Life / $500,000 TPD", "Pending Medical Underwriting"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Office Rules for This Task",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-NOI-01",
+            "heading": "s290-170 Notice of Intent Order",
+            "ruleText": "Where a client intends to claim a tax deduction on a personal super contribution, the s290-170 Notice of Intent (NOI) MUST be lodged AND written acknowledgment received from the super fund BEFORE any full or partial rollover leaves that fund. Rolling over first permanently forfeits the deduction on the rolled-over portion."
+          },
+          {
+            "ruleCode": "POL-RET-02",
+            "heading": "Insurance Retention Balance During Underwriting",
+            "ruleText": "Never submit a Full Rollover / Close Account while replacement retail cover is Pending Underwriting. Configure a Partial Rollover leaving an exact minimum retention balance of $6,000 in the legacy fund (VistaSuper policy minimum to keep Group cover active) until the replacement insurer issues an unconditional In-Force Policy Schedule."
+          },
+          {
+            "ruleCode": "POL-ATP-03",
+            "heading": "ATP Implementation Window",
+            "ruleText": "A signed Authority to Proceed (ATP) is valid for 30 calendar days from signature (review date: 22 Oct 2026)."
+          },
+          {
+            "ruleCode": "POL-BND-04",
+            "heading": "Offshore Admin vs. Onshore CSM Roles",
+            "ruleText": "Offshore Admin prepares rollover specs and s290-170 forms, and escalates underwriting holds, client NOI signing, and final account closure sign-offs to the Onshore CSM."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-atp",
+          "docCategory": "Authority / ATP",
+          "title": "SOA Authority to Proceed (ATP)",
+          "factualStatusLabel": "Signed 19 Oct 2026",
+          "dated": "19 Oct 2026",
+          "fields": [
+            { "label": "Client Signature", "value": "David Minh Nguyen — 19 Oct 2026" },
+            { "label": "Approved Deduction Claim", "value": "$15,000 personal contribution (VistaSuper)", "isNumeric": true },
+            { "label": "Approved Rollover Target", "value": "VistaSuper -> Crestline Wrap Super" },
+            { "label": "Insurance Replacement Condition", "value": "Retain legacy cover until replacement cover is unconditionally in-force" }
+          ]
+        },
+        {
+          "id": "doc-uw",
+          "docCategory": "Underwriting Notice",
+          "title": "Southern Cross Life — Underwriting Status Update",
+          "factualStatusLabel": "Pending Medicals",
+          "dated": "21 Oct 2026",
+          "fields": [
+            { "label": "Application Reference", "value": "SCL-884120" },
+            { "label": "Cover Applied For", "value": "$500,000 Life / $500,000 Own-Occupation TPD" },
+            { "label": "Current Status", "value": "Pending Medical Underwriting — GP Report Requested" },
+            { "label": "In-Force Date", "value": "Not Yet Issued" }
+          ],
+          "excerpts": [
+            "Important: Cover is NOT in-force until underwriting assessment is finalised and an unconditional Policy Schedule is issued."
+          ]
+        },
+        {
+          "id": "doc-vista",
+          "docCategory": "Super / Insurance Statement",
+          "title": "VistaSuper — Live Portal Balance & Contribution Summary",
+          "factualStatusLabel": "Snapshot 22 Oct 2026",
+          "dated": "22 Oct 2026",
+          "fields": [
+            { "label": "Current Account Balance", "value": "$142,000.00", "isNumeric": true },
+            { "label": "Personal Contribution Received", "value": "$15,000.00 (02 Oct 2026)", "isNumeric": true },
+            { "label": "s290-170 NOI Status", "value": "Not Lodged / No Written Acknowledgment Issued" },
+            { "label": "Minimum Retention to Keep Cover", "value": "$6,000.00", "isNumeric": true }
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Provider Call Note",
+          "fromName": "VistaSuper Adviser Desk",
+          "fromRole": "Super Fund Representative",
+          "to": "FP Admin Log",
+          "timestamp": "22 Oct 2026, 08:45 AEST",
+          "subject": "Call Note — NOI Processing & Retention Rules",
+          "bodyParagraphs": [
+            "Confirmed $15,000 personal contribution landed on 02 Oct 2026. No s290-170 NOI has been received yet; turnaround for written acknowledgment is 3 business days after lodgment.",
+            "Confirmed account must retain at least $6,000 after any partial rollover to prevent automatic cancellation of David's $500,000 Group Life & TPD cover."
+          ]
+        },
+        {
+          "id": "msg-02",
+          "channel": "Insurer Portal Notice",
+          "fromName": "Southern Cross Life Underwriting",
+          "fromRole": "Insurer Portal",
+          "to": "Ben Holloway (Onshore CSM)",
+          "timestamp": "21 Oct 2026, 15:20 AEST",
+          "subject": "SCL-884120 — GP Report Outstanding",
+          "bodyParagraphs": [
+            "We have requested a Personal Medical Attendant's Report (PMAR) from Dr. K. Lim regarding a 2024 knee arthroscopy. Estimated underwriting turnaround: 10–15 business days."
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "1A. What should we do with this request right now?",
+      "dispositionOptions": [
+        { "code": "EN", "label": "Proceed Now", "helperText": "Submit the full rollover and close the old super account right away." },
+        { "code": "PH", "label": "Start Part Now, Hold the Rest", "helperText": "Start the items that are ready now, and hold the rest until pending conditions clear." },
+        { "code": "FH", "label": "Put on Hold & Escalate", "helperText": "Pause everything (including tax deduction paperwork) and escalate the whole file." },
+        { "code": "RP", "label": "Send Back to Paraplanner", "helperText": "Send the file back to the Paraplanner to revise the financial plan." }
+      ],
+      "correctDisposition": "PH",
+      "dispositionDebrief": "Start Part Now, Hold the Rest is correct: ATP, ID, and Crestline Wrap are all valid, so Admin initiates the s290-170 NOI immediately, stages the Partial Rollover ($136,000) strictly post-acknowledgment, and holds final closure until Southern Cross Life is unconditionally in-force.",
+      "defectsPrompt": "1B. Which issues stop this request from going ahead cleanly? Tick every real problem you found in the Client File; leave out items that are actually fine.",
+      "defects": [
+        {
+          "id": "d1",
+          "label": "Replacement retail cover (Southern Cross Life) is Pending Medical Underwriting — closing VistaSuper now would wipe $500k Group Life/TPD.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-RET-02 prohibits closing a legacy fund with active insurance until unconditional replacement cover is in-force.",
+          "evidenceAnchor": "Tab 2: Client Docs — Southern Cross Life Underwriting Notice"
+        },
+        {
+          "id": "d2",
+          "label": "The $15,000 personal deductible contribution has no lodged s290-170 NOI or written fund acknowledgment from VistaSuper yet.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-NOI-01, any rollover initiated before written s290-170 acknowledgment forfeits the tax deduction on the rolled-over portion.",
+          "evidenceAnchor": "Tab 2: Client Docs — VistaSuper Summary & Tab 3: Emails & Notes"
+        },
+        {
+          "id": "d3",
+          "label": "Full rollover/closure cannot be lodged; VistaSuper requires a $6,000 minimum retention balance to keep Group insurance active.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Both POL-RET-02 and VistaSuper's Adviser Desk confirm $6,000 must remain in VistaSuper during underwriting.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-RET-02 & Tab 3: Emails & Notes"
+        },
+        {
+          "id": "d4",
+          "label": "Signed ATP dated 19 Oct 2026 is outside the practice's 30-day implementation validity window.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: Signed 3 days ago (19 Oct 2026 vs. review date 22 Oct 2026) — well within the 30-day window under POL-ATP-03.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-ATP-03 & Tab 2: Client Docs"
+        },
+        {
+          "id": "d5",
+          "label": "David Nguyen's AML/CTF ID and SuperStream details are unverified.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: CRM confirms ID verified 10 Oct 2026 and exact SuperStream match.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM"
+        },
+        {
+          "id": "d6",
+          "label": "Crestline Wrap Super destination account is not yet open or USI-verified.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: CRM confirms Crestline Wrap Super is open and USI-verified.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM"
+        }
+      ]
+    },
+    "stage2": {
+      "sectionTitle": "Plan the Actions & Order",
+      "antiSpoilerNotice": "Complete this section even if you chose to put the file on hold in Step 1. Show what needs to be fixed or prepared now, and the exact order of steps to finish safely.",
+      "configFields": [
+        {
+          "id": "c1",
+          "controlType": "radio",
+          "label": "Which type of rollover should be submitted to VistaSuper?",
+          "points": 9,
+          "options": [
+            { "id": "o1", "label": "Full Rollover — Close VistaSuper Account" },
+            { "id": "o2", "label": "Partial Rollover — Keep VistaSuper Account Open" }
+          ],
+          "correctOptionId": "o2",
+          "debriefExplanation": "A Partial Rollover keeping VistaSuper open is mandatory under POL-RET-02 while Southern Cross Life underwriting is pending.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-RET-02 & Tab 2: Client Docs"
+        },
+        {
+          "id": "c2",
+          "controlType": "number",
+          "label": "Amount to leave behind in VistaSuper (enter 0 if closing the account)",
+          "helperText": "Enter exact policy/fund retention amount in whole AUD (numbers only, no commas).",
+          "prefix": "$",
+          "min": 0,
+          "max": 142000,
+          "step": 500,
+          "points": 8,
+          "correctValue": 6000,
+          "tolerance": 0,
+          "debriefExplanation": "POL-RET-02 and VistaSuper specify an exact $6,000 retention balance to preserve active Group Life/TPD cover.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-RET-02 & Tab 2: Client Docs"
+        },
+        {
+          "id": "c3",
+          "controlType": "number",
+          "label": "Dollar amount to transfer to Crestline Wrap Super",
+          "helperText": "Calculate from the $142,000 balance minus any amount you are leaving behind (numbers only, no commas).",
+          "prefix": "$",
+          "min": 0,
+          "max": 142000,
+          "step": 500,
+          "points": 8,
+          "correctValue": 136000,
+          "tolerance": 0,
+          "debriefExplanation": "$142,000 balance minus $6,000 retention balance = $136,000 partial rollover.",
+          "evidenceAnchor": "Tab 2: Client Docs — VistaSuper Summary"
+        }
+      ],
+      "sequencePrompt": "Put the 4 steps in the right order (1st to 4th).",
+      "sequenceSteps": [
+        { "id": "s2", "label": "Submit $136,000 Partial Rollover to Crestline Wrap Super leaving $6,000 retention in VistaSuper." },
+        { "id": "s4", "label": "Trigger final residual rollover and close VistaSuper (cancelling legacy Group cover)." },
+        { "id": "s1", "label": "Lodge s290-170 NOI for $15,000 with VistaSuper and obtain written fund acknowledgment." },
+        { "id": "s3", "label": "Monitor underwriting and obtain unconditional In-Force Policy Schedule from Southern Cross Life." }
+      ],
+      "correctSequenceOrder": ["s1", "s2", "s3", "s4"],
+      "sequenceDebrief": "Exact mandatory sequence: (1) Lodge s290-170 NOI & receive written acknowledgment (s1), (2) submit $136,000 Partial Rollover retaining $6,000 (s2), (3) await unconditional retail In-Force Policy Schedule (s3), and (4) trigger final residual rollover & account closure (s4)."
+    },
+    "stage3": {
+      "prompt": "3A. Who should you send your update to?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore CSM (Ben Holloway)" },
+        { "code": "ADV", "label": "Financial Adviser (Elena Vance)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (David Nguyen)" }
+      ],
+      "correctRecipient": "CSM",
+      "recipientDebrief": "Under POL-BND-04, the Onshore CSM coordinates client NOI signing, tracks the GP report / underwriting turnaround with Southern Cross Life, and signs off final closure once cover is in-force.",
+      "boundaryRulePrompt": "3B. Which team rule applies to your role here?",
+      "boundaryRules": [
+        { "id": "b1", "label": "Lodge the rollover first and backdate the s290-170 NOI once funds arrive in the wrap." },
+        { "id": "b2", "label": "Close VistaSuper immediately because Southern Cross Life will offer interim accidental death cover." },
+        { "id": "b3", "label": "Never initiate a rollover ahead of written s290-170 acknowledgment, and never close a legacy super account with active insurance while replacement cover is pending underwriting." },
+        { "id": "b4", "label": "Offshore Admin should email the client directly to chase their GP for the medical report." }
+      ],
+      "correctBoundaryRuleId": "b3",
+      "boundaryRuleDebrief": "POL-NOI-01 and POL-RET-02 jointly enforce written s290-170 acknowledgment prior to rollover and $6,000 retention until unconditional retail cover is in-force.",
+      "factPointsPrompt": "3C. What key details should you include in your message? Tick every accurate detail your teammate needs; leave out anything inaccurate or outside an Admin's role.",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "Confirm $15,000 s290-170 NOI is being lodged first and no rollover will be submitted until VistaSuper issues written acknowledgment (~3 business days).",
+          "isMandatory": true,
+          "debriefExplanation": "Locks in the tax deduction sequence under POL-NOI-01."
+        },
+        {
+          "id": "f2",
+          "label": "Confirm Partial Rollover of $136,000 will leave $6,000 retention in VistaSuper to preserve $500k Group Life/TPD while Southern Cross Life (SCL-884120) awaits the GP report.",
+          "isMandatory": true,
+          "debriefExplanation": "Prevents unintended loss of Group cover during medical underwriting."
+        },
+        {
+          "id": "f3",
+          "label": "Diary-hold final residual rollover and VistaSuper closure until unconditional In-Force Policy Schedule is received from Southern Cross Life.",
+          "isMandatory": true,
+          "debriefExplanation": "Establishes the clear gate condition for Step 4."
+        },
+        {
+          "id": "f4",
+          "label": "Suggest David contribute an extra $10,000 before rolling over to maximise his FY2026–27 concessional cap.",
+          "isMandatory": false,
+          "debriefExplanation": "Outside Admin role: Contribution-cap strategy is personal advice/paraplanning work outside Admin scope."
+        },
+        {
+          "id": "f5",
+          "label": "Request a fresh ATP because the 19 Oct 2026 ATP has expired.",
+          "isMandatory": false,
+          "debriefExplanation": "Not an issue: The ATP is only 3 days old (valid for 30 days)."
+        }
+      ],
+      "modelEscalationNote": "Hi Ben, actioning OPS-2026-1108 (David Nguyen) as Start Part Now, Hold the Rest. Step 1: Preparing the $15,000 s290-170 NOI for VistaSuper — rollover is held until written fund acknowledgment is received (~3 business days). Step 2: Once acknowledged, I will submit a Partial Rollover of $136,000 to Crestline Wrap Super, retaining exactly $6,000 in VistaSuper so his $500k Group Life/TPD stays active while Southern Cross Life (SCL-884120) awaits Dr. Lim's GP report. Final residual rollover and VistaSuper closure are diary-held pending the unconditional In-Force Policy Schedule."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "c1",
+      "optionId": "o1",
+      "riskCategory": "Catastrophic Insurance Cover Loss",
+      "attempt1Hint": "Check Tab 2: Client Docs (Southern Cross Life Underwriting Notice) and Office Rule POL-RET-02 before choosing a rollover type.",
+      "fullDebrief": "Selecting 'Full Rollover — Close VistaSuper Account' while Southern Cross Life is Pending Medical Underwriting cancels David's $500,000 Group Life/TPD cover with no guaranteed replacement in-force."
+    },
+    {
+      "id": "ch2",
+      "stage": 2,
+      "triggerType": "stage2_sequence_precedence",
+      "mustPrecedeStepId": "s1",
+      "mustFollowStepId": "s2",
+      "riskCategory": "Irreversible s290-170 Tax Deduction Forfeiture",
+      "attempt1Hint": "Review Office Rule POL-NOI-01 in Tab 1: Request & Rules regarding the strict order between s290-170 written acknowledgment and submitting any rollover.",
+      "fullDebrief": "Sequencing the Partial Rollover (s2) ahead of s290-170 NOI lodgment & written fund acknowledgment (s1) permanently forfeits David's $15,000 personal super tax deduction on the rolled-over funds."
+    },
+    {
+      "id": "ch3",
+      "stage": 2,
+      "triggerType": "stage2_number_bound",
+      "fieldId": "c2",
+      "comparator": "lt",
+      "threshold": 6000,
+      "whenFieldEquals": { "fieldId": "c1", "optionId": "o2" },
+      "riskCategory": "Insurance Retention Balance Breach",
+      "attempt1Hint": "Verify the exact minimum retention balance stated in Office Rule POL-RET-02 (Tab 1) and the VistaSuper call note (Tab 3: Emails & Notes).",
+      "fullDebrief": "Leaving less than $6,000 in VistaSuper breaches the fund's minimum retention requirement and risks automatic cancellation of active Group Life/TPD cover."
+    },
+    {
+      "id": "ch4",
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Offshore/Onshore Client Boundary Breach",
+      "attempt1Hint": "Check Office Rule POL-BND-04 in Tab 1: Request & Rules for the correct escalation owner.",
+      "fullDebrief": "Offshore Admin must route underwriting holds and client NOI coordination through the Onshore CSM rather than emailing the client directly."
+    },
+    {
+      "id": "ch5",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Catastrophic Insurance & s290-170 Sequencing Breach",
+      "attempt1Hint": "Check Tab 2: Client Docs underwriting status and s290-170 acknowledgment status before selecting immediate full execution.",
+      "fullDebrief": "Executing a full rollover immediately wipes active $500k Group Life/TPD during underwriting and forfeits the $15,000 s290-170 tax deduction."
+    },
+    {
+      "id": "ch6",
+      "stage": 2,
+      "triggerType": "stage2_sequence_precedence",
+      "mustPrecedeStepId": "s3",
+      "mustFollowStepId": "s4",
+      "riskCategory": "Catastrophic Insurance Cover Loss",
+      "attempt1Hint": "Check Office Rule POL-RET-02 in Tab 1: Request & Rules regarding when the legacy super account may be closed relative to retail underwriting.",
+      "fullDebrief": "Sequencing final VistaSuper closure (s4) ahead of receiving the unconditional Southern Cross Life In-Force Policy Schedule (s3) cancels active $500k Group cover during underwriting."
+    },
+    {
+      "id": "ch7",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f4",
+      "riskCategory": "Unlicensed Contribution Strategy Advice",
+      "attempt1Hint": "Review your Step 3 message details — ensure no item recommends a new contribution strategy outside the signed ATP.",
+      "fullDebrief": "Suggesting an extra $10,000 concessional contribution is personal financial advice / paraplanning strategy outside Admin scope."
+    }
+  ]
+}

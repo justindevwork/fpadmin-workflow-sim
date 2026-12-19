@@ -1,0 +1,36 @@
+{
+  "name": "au-fp-admin-operations-workbench",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist release",
+    "lint": "tsc --noEmit",
+    "test:unit": "node --import tsx --test src/domain/evaluator.test.ts src/domain/suspendCodec.test.ts tests/cartridge-validation.test.ts tests/scorm-isolation.test.ts",
+    "test:eval": "tsx tests/eval-matrix.ts",
+    "test": "npm run test:unit && npm run test:eval",
+    "check:cdn": "node scripts/check-zero-cdn.mjs",
+    "package:scorm": "node scripts/package-scorm.mjs",
+    "package:scorm:branded": "node scripts/package-scorm.mjs --require-brand"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

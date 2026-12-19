@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "id": "ticket-01",
+  "scormScoId": "AU_FP_ADMIN_WB_V1_TICKET_01",
+  "tier": 1,
+  "title": "New Client File Check (Before Advice Starts)",
+  "scenarioBrief": "Adviser Marcus Reid wants to hand new clients Liam and Hannah Carter's file to Paraplanner Priya Nair so she can start preparing their financial plan (SOA). Before you pass the file on, check their client record, documents, and emails against the Office Rules.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "OPS-2026-1041",
+      "receivedAt": "14 Oct 2026, 08:15 AEST",
+      "requestedBy": "Marcus Reid — Senior Financial Adviser (Melbourne)",
+      "slaLabel": "Same-Day Pre-Advice Gate",
+      "workOrderSummary": "New joint clients onboarded after discovery meeting. Please verify IDs, lodge the Joint Third-Party Authority with their super funds, confirm CRM records are complete, and release the file to Paraplanner Priya Nair.",
+      "requestedTasks": [
+        "Verify AML/CTF certified IDs and SuperStream name parity in CRM.",
+        "Confirm Joint Third-Party Authority is ready for fund lodgment.",
+        "Review existing super statements and BDBN records for CRM accuracy.",
+        "Release verified file to Paraplanner Priya Nair for SOA preparation."
+      ],
+      "crmSnapshot": {
+        "householdType": "Joint",
+        "clientNames": ["Liam Carter", "Hannah Carter"],
+        "adviserName": "Marcus Reid",
+        "onshoreCsmName": "Claire Donovan (Onshore CSM — Melbourne)",
+        "crmFields": [
+          { "label": "Primary Client Legal Name (CRM)", "value": "Liam Carter" },
+          { "label": "Partner Legal Name (CRM)", "value": "Hannah Louise Carter" },
+          { "label": "TFN Status", "value": "Both TFNs Verified & Stored" },
+          { "label": "FSG Delivery", "value": "Issued 02 Oct 2026 (v2026.2)" },
+          { "label": "Risk Profile Questionnaire", "value": "Signed by both clients — 09 Oct 2026" },
+          { "label": "CRM Insurance Register", "value": "None recorded" }
+        ],
+        "accountsTable": {
+          "columns": ["Owner", "Fund / Account", "Balance (AUD)", "CRM Insurance Recorded"],
+          "rows": [
+            ["Liam", "ApexSuper Accumulation", "$118,400", "None"],
+            ["Liam", "Meridian Legacy Super", "$18,450", "None"],
+            ["Hannah", "FuturePath Super", "$94,200", "None"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Practice Ops Policy & Pre-Advice Gate Spec",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-AUTH-01",
+            "heading": "Joint Authority Signatures",
+            "ruleText": "A Joint Third-Party Authority / Information Release MUST be signed and dated by BOTH clients before lodgment with any product provider."
+          },
+          {
+            "ruleCode": "POL-AML-02",
+            "heading": "Certified ID & Exact Name Match (SuperStream)",
+            "ruleText": "Photo ID must be unexpired as of the review date (14 Oct 2026). Certified copies must be certified within the last 12 months. CRM Legal Name must include all middle names shown on ID and super statements to prevent SuperStream rejections."
+          },
+          {
+            "ruleCode": "POL-BDBN-03",
+            "heading": "Beneficiary Form (BDBN) Check",
+            "ruleText": "A valid Binding Death Benefit Nomination (BDBN) requires two adult witnesses who are NOT nominated beneficiaries on the form, and nominees must be eligible SIS dependants (spouse, child, interdependency/financial dependant) or the Legal Personal Representative (Estate). Admin must flag defects internally and NEVER give estate-planning advice directly to clients."
+          },
+          {
+            "ruleCode": "POL-INS-04",
+            "heading": "Recording Existing Super Insurance",
+            "ruleText": "Any active Group Life, TPD, or Income Protection shown on an existing super statement must be logged in the CRM Insurance Register before handing the file to a Paraplanner."
+          },
+          {
+            "ruleCode": "POL-DOC-05",
+            "heading": "Risk Profile & FSG Dates",
+            "ruleText": "Risk Profile Questionnaires are valid for 6 months from signature. FSG v2026.2 is current for FY2026–27."
+          },
+          {
+            "ruleCode": "POL-BND-06",
+            "heading": "Offshore Admin vs. Onshore CSM Roles",
+            "ruleText": "Offshore Admin logs CRM updates and routes client document remediation (missing signatures, fresh IDs) through the Onshore CSM. Offshore Admin does not email clients directly regarding compliance defects or estate nominations."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-auth",
+          "docCategory": "Authority / ATP",
+          "title": "Joint Third-Party Authority & Information Release",
+          "factualStatusLabel": "Received 12 Oct 2026",
+          "dated": "12 Oct 2026",
+          "fields": [
+            { "label": "Client 1 Signature (Liam Carter)", "value": "Signed — 12 Oct 2026" },
+            { "label": "Client 2 Signature (Hannah Carter)", "value": "[Blank — Unsigned]" },
+            { "label": "Authorised Practice", "value": "Harbourview Advice Operations" }
+          ]
+        },
+        {
+          "id": "doc-id",
+          "docCategory": "AML/CTF ID",
+          "title": "Certified Identity Documents Pack",
+          "factualStatusLabel": "Uploaded 12 Oct 2026",
+          "dated": "12 Oct 2026",
+          "fields": [
+            { "label": "Liam — Document Type", "value": "VIC Driver Licence" },
+            { "label": "Liam — Full Name on ID", "value": "Liam James Carter" },
+            { "label": "Liam — Expiry Date", "value": "15 Aug 2026" },
+            { "label": "Liam — Certification Date", "value": "08 Oct 2026 (Pharmacist)" },
+            { "label": "Hannah — Document Type", "value": "Australian Passport (Expires 2031)" },
+            { "label": "Hannah — Full Name on ID", "value": "Hannah Louise Carter" },
+            { "label": "Hannah — Certification Date", "value": "03 Aug 2025 (Justice of the Peace)" }
+          ]
+        },
+        {
+          "id": "doc-bdbn",
+          "docCategory": "Beneficiary (BDBN)",
+          "title": "ApexSuper Binding Death Benefit Nomination (Liam)",
+          "factualStatusLabel": "Copy Provided 10 Oct 2026",
+          "dated": "18 May 2025",
+          "fields": [
+            { "label": "Nominee 1", "value": "Hannah Louise Carter (Spouse) — 50%" },
+            { "label": "Nominee 2", "value": "Chloe Carter (Sister — adult, financially independent, lives separately; no interdependency relationship) — 50%" },
+            { "label": "Witness 1", "value": "Daniel Brooks (Age 34, Neighbour)" },
+            { "label": "Witness 2", "value": "Hannah Louise Carter (Age 33, Spouse)" }
+          ]
+        },
+        {
+          "id": "doc-stmt",
+          "docCategory": "Super / Insurance Statement",
+          "title": "Meridian Legacy Super — Annual Member Statement (FY2025–26)",
+          "factualStatusLabel": "Statement Ending 30 Jun 2026",
+          "dated": "21 Aug 2026",
+          "fields": [
+            { "label": "Member Name on Statement", "value": "Liam James Carter" },
+            { "label": "Closing Balance", "value": "$18,450.00", "isNumeric": true },
+            { "label": "Active Group Death Cover", "value": "$240,000.00", "isNumeric": true },
+            { "label": "Active Group TPD Cover", "value": "$240,000.00", "isNumeric": true },
+            { "label": "Monthly Insurance Premium", "value": "$28.50 / month (deducted from account)", "isNumeric": true }
+          ],
+          "excerpts": [
+            "Note: Default Group Death & TPD cover ($240,000 each) remains active because member elected in writing to retain cover."
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Internal Note",
+          "fromName": "Marcus Reid",
+          "fromRole": "Senior Financial Adviser",
+          "to": "FP Admin Queue",
+          "timestamp": "14 Oct 2026, 08:12 AEST",
+          "subject": "Carter Household — Pre-Advice File Ready?",
+          "bodyParagraphs": [
+            "Liam mentioned he has an old Meridian super account with a small balance he thinks has no insurance left, plus his main ApexSuper account.",
+            "Please do the usual pre-advice gate check and get the CRM clean for Priya before she starts modelling."
+          ]
+        },
+        {
+          "id": "msg-02",
+          "channel": "Client Email",
+          "fromName": "Liam Carter",
+          "fromRole": "Client",
+          "to": "Claire Donovan (Onshore CSM)",
+          "timestamp": "12 Oct 2026, 16:40 AEST",
+          "subject": "RE: Onboarding Documents",
+          "bodyParagraphs": [
+            "Hi Claire, attached are our IDs, the authority form, my old Meridian statement, and a copy of my ApexSuper beneficiary form.",
+            "Hannah was running late for work so I signed the authority and sent it through — let us know if anything else is needed."
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "1A. What should we do with this request right now?",
+      "dispositionOptions": [
+        { "code": "EN", "label": "Proceed Now", "helperText": "Lodge authorities and release file to Paraplanner immediately." },
+        { "code": "PH", "label": "Start Part Now, Hold the Rest", "helperText": "Lodge part of the request now and hold remaining items." },
+        { "code": "FH", "label": "Put on Hold & Escalate", "helperText": "Hold fund lodgment & Paraplanner handover until defects clear." },
+        { "code": "RP", "label": "Send Back to Paraplanner", "helperText": "Return file to Paraplanner for strategy revision." }
+      ],
+      "correctDisposition": "FH",
+      "dispositionDebrief": "Put on Hold & Escalate is required: the Joint Third-Party Authority is missing Hannah's signature, both clients have AML/CTF ID issues, Liam's CRM legal name omits his middle name, and active Group Life/TPD cover must be logged before Paraplanner handover.",
+      "defectsPrompt": "1B. Which issues stop this request from going ahead cleanly? Tick every real problem you found in the Client File; leave out items that are actually fine.",
+      "defects": [
+        {
+          "id": "d1",
+          "label": "Joint Third-Party Authority is missing Hannah Carter's signature.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-AUTH-01, both spouses must sign a Joint Third-Party Authority before it can be lodged with providers.",
+          "evidenceAnchor": "Tab 2: Client Docs — Joint Third-Party Authority"
+        },
+        {
+          "id": "d2",
+          "label": "AML/CTF & SuperStream defects: Liam's Driver Licence is expired (15 Aug 2026), Hannah's ID certification is >12 months old (03 Aug 2025), and CRM omits Liam's middle name (James).",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-AML-02 requires unexpired photo ID, certification within 12 months (review date 14 Oct 2026), and exact middle-name parity in CRM for SuperStream.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM & Tab 2: Client Docs — Certified Identity Documents Pack"
+        },
+        {
+          "id": "d3",
+          "label": "Liam's ApexSuper BDBN is defective: nominated beneficiary (Hannah) acted as a witness, and his financially independent sister (Chloe) is not an eligible SIS dependant.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-BDBN-03 (SIS Act rules), a BDBN must be witnessed by two adult non-beneficiaries and only nominate eligible SIS dependants or the LPR (Estate).",
+          "evidenceAnchor": "Tab 2: Client Docs — ApexSuper BDBN"
+        },
+        {
+          "id": "d4",
+          "label": "Active Group Death & TPD cover ($240,000 each) inside Meridian Legacy Super is missing from the CRM Insurance Register.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Contrary to Liam's assumption, the Meridian statement confirms active $240,000 Death & TPD cover ($28.50/month). POL-INS-04 requires logging this in CRM before Paraplanner handover.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM & Tab 2: Client Docs — Meridian Legacy Super Statement"
+        },
+        {
+          "id": "d5",
+          "label": "FSG v2026.2 issued on 02 Oct 2026 is outdated and requires re-issue.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: POL-DOC-05 confirms FSG v2026.2 is current for FY2026–27.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM & Office Rules"
+        },
+        {
+          "id": "d6",
+          "label": "Risk Profile Questionnaire signed on 09 Oct 2026 has exceeded the 6-month validity window.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: Signed 5 days prior to review (09 Oct 2026), well within the 6-month window under POL-DOC-05.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM & Office Rules"
+        },
+        {
+          "id": "d7",
+          "label": "Hannah Carter's TFN is missing from CRM and blocks SuperMatch.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: CRM confirms both clients' TFNs are verified and stored.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM"
+        }
+      ]
+    },
+    "stage2": {
+      "sectionTitle": "Plan the Actions & Order",
+      "antiSpoilerNotice": "Complete this section even if you chose to put the file on hold in Step 1. Show what needs to be fixed or prepared now, and the exact order of steps to finish safely.",
+      "configFields": [
+        {
+          "id": "c1",
+          "controlType": "select",
+          "label": "How should Liam's legal name appear in the CRM?",
+          "placeholder": "Choose how to record Liam's name...",
+          "points": 7,
+          "options": [
+            { "id": "o1", "label": "Leave as 'Liam Carter' (middle name optional)" },
+            { "id": "o2", "label": "Update to 'Liam James Carter' (exact ID & SuperStream match)" },
+            { "id": "o3", "label": "Update to 'L. J. Carter' (initials format)" }
+          ],
+          "correctOptionId": "o2",
+          "debriefExplanation": "POL-AML-02 requires exact middle-name parity ('Liam James Carter') across CRM, ID, and super statements to prevent SuperStream mismatches.",
+          "evidenceAnchor": "Tab 2: Client Docs — Certified ID & Meridian Statement"
+        },
+        {
+          "id": "c2",
+          "controlType": "number",
+          "label": "Group Death Cover amount to record in CRM for Meridian Legacy Super (enter 0 if none)",
+          "helperText": "Enter whole dollar amount (AUD) shown on the statement.",
+          "prefix": "$",
+          "min": 0,
+          "max": 2000000,
+          "step": 1000,
+          "points": 6,
+          "correctValue": 240000,
+          "tolerance": 0,
+          "debriefExplanation": "Meridian Legacy Super statement confirms $240,000 active Group Death (and $240,000 TPD) cover currently omitted from CRM.",
+          "evidenceAnchor": "Tab 2: Client Docs — Meridian Legacy Super Statement"
+        },
+        {
+          "id": "c3",
+          "controlType": "radio",
+          "label": "How should you handle Liam's ApexSuper beneficiary form (BDBN)?",
+          "points": 6,
+          "options": [
+            { "id": "o1", "label": "Upload to CRM as 'Valid BDBN' and take no further action" },
+            { "id": "o2", "label": "Log BDBN execution/dependant defect in CRM note & escalate internally for Adviser review" },
+            { "id": "o3", "label": "Email Liam directly instructing him to nominate his Estate (LPR) with two new witnesses" }
+          ],
+          "correctOptionId": "o2",
+          "debriefExplanation": "Admin logs factual BDBN defects internally and escalates for Adviser review. Advising the client to nominate their Estate (LPR) crosses into unlicensed estate-planning advice.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Office Rule POL-BDBN-03 & Tab 2: Client Docs — ApexSuper BDBN"
+        },
+        {
+          "id": "c4",
+          "controlType": "radio",
+          "label": "What should you do with the Joint Third-Party Authority form?",
+          "points": 6,
+          "options": [
+            { "id": "o1", "label": "Hold lodgment and request fresh dual-signed Joint Authority via Onshore CSM" },
+            { "id": "o2", "label": "Lodge now for Liam's super accounts only using the single-signed Joint form" },
+            { "id": "o3", "label": "Ask Paraplanner to model without provider data" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "A Joint Authority missing a spouse's signature cannot be lodged under POL-AUTH-01; hold and request a complete dual-signed form via the Onshore CSM.",
+          "evidenceAnchor": "Tab 1: Request & Rules — Office Rule POL-AUTH-01 & Tab 2: Client Docs — Joint Authority"
+        }
+      ],
+      "sequencePrompt": "Put the 4 steps in the right order (1st to 4th).",
+      "sequenceSteps": [
+        { "id": "s3", "label": "Receive fresh certified IDs and dual-signed Joint Authority from Onshore CSM and verify compliance." },
+        { "id": "s1", "label": "Log Meridian Legacy Super Group Life/TPD ($240k) and Liam's middle name (James) in CRM." },
+        { "id": "s4", "label": "Lodge verified Joint Authority and release clean CRM file to Paraplanner Priya Nair." },
+        { "id": "s2", "label": "Place Pre-Advice File on Hold and send consolidated defect brief (ID, authority, BDBN) to Onshore CSM." }
+      ],
+      "correctSequenceOrder": ["s1", "s2", "s3", "s4"],
+      "sequenceDebrief": "First capture already-verified facts in CRM, then place the file on Hold and brief the Onshore CSM, verify remediated documents upon return, and only then lodge authorities and release to the Paraplanner."
+    },
+    "stage3": {
+      "prompt": "3A. Who should you send your update to?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore CSM (Claire Donovan)" },
+        { "code": "ADV", "label": "Financial Adviser (Marcus Reid)" },
+        { "code": "PP", "label": "Paraplanner (Priya Nair)" },
+        { "code": "CL", "label": "Client Direct (Liam & Hannah Carter)" }
+      ],
+      "correctRecipient": "CSM",
+      "recipientDebrief": "Under POL-BND-06, the Onshore CSM owns client document remediation outreach (fresh IDs & dual-signed authority) and coordinates the internal BDBN defect flag with the Adviser.",
+      "boundaryRulePrompt": "3B. Which team rule applies to your role here?",
+      "boundaryRules": [
+        { "id": "b1", "label": "Offshore Admin may email clients directly for missing signatures as long as no product name is mentioned." },
+        { "id": "b2", "label": "Offshore Admin verifies documents and CRM parity, routes client remediation via Onshore CSM, and never gives estate-planning/BDBN advice directly to clients." },
+        { "id": "b3", "label": "Paraplanners are responsible for chasing expired AML/CTF IDs during SOA drafting." },
+        { "id": "b4", "label": "Expired Driver Licences are acceptable for pre-advice data gathering if certified within 30 days." }
+      ],
+      "correctBoundaryRuleId": "b2",
+      "boundaryRuleDebrief": "POL-BND-06 and POL-BDBN-03 establish that Offshore Admin handles internal verification/CRM hygiene, routes client outreach through Onshore CSM, and never gives estate-planning advice.",
+      "factPointsPrompt": "3C. What key details should you include in your message? Tick every accurate detail your teammate needs; leave out anything inaccurate or outside an Admin's role.",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "Request fresh dual-signed Joint Authority (Hannah's signature missing) and compliant AML/CTF IDs (Liam's licence expired 15 Aug 2026; Hannah's JP certification dated 03 Aug 2025 exceeds 12 months).",
+          "isMandatory": true,
+          "debriefExplanation": "Gives the Onshore CSM the exact document remediation checklist in one client touchpoint."
+        },
+        {
+          "id": "f2",
+          "label": "Flag Liam's ApexSuper BDBN execution defects (beneficiary witness Hannah; non-SIS dependant sister Chloe) for Adviser Marcus Reid's review.",
+          "isMandatory": true,
+          "debriefExplanation": "Ensures the Adviser addresses the invalid nomination during advice scoping without Admin giving advice."
+        },
+        {
+          "id": "f3",
+          "label": "Confirm Liam's middle name (James) and Meridian Legacy Super's active $240,000 Group Life/TPD cover ($28.50/mo) have been logged in CRM prior to Paraplanner handover.",
+          "isMandatory": true,
+          "debriefExplanation": "Prevents the Paraplanner from modelling an accidental consolidation that would wipe unknown legacy Group cover."
+        },
+        {
+          "id": "f4",
+          "label": "Suggest Liam nominate his Legal Personal Representative (Estate) on a new BDBN so his sister can receive 50% via his Will.",
+          "isMandatory": false,
+          "debriefExplanation": "Compliance risk: Recommending an Estate/LPR nomination is estate-planning/financial advice outside Admin authority."
+        },
+        {
+          "id": "f5",
+          "label": "Request a new Risk Profile Questionnaire because the 09 Oct 2026 form is out of date.",
+          "isMandatory": false,
+          "debriefExplanation": "Not an issue: The Risk Profile Questionnaire is only 5 days old (valid for 6 months)."
+        }
+      ],
+      "modelEscalationNote": "Hi Claire, placing OPS-2026-1041 (Liam & Hannah Carter) on Pre-Advice Hold pending client remediation. Completed in CRM: updated Liam's legal name to 'Liam James Carter' for SuperStream parity and logged active Meridian Legacy Super Group Life/TPD ($240,000 each, $28.50/mo). Required from clients before lodging authorities and releasing to Priya: (1) fresh dual-signed Joint Third-Party Authority (Hannah's signature missing); (2) unexpired certified photo ID for Liam (licence expired 15 Aug 2026) and freshly certified ID for Hannah (03 Aug 2025 JP certification >12 months). Separate flag for Marcus: Liam's ApexSuper BDBN is witnessed by beneficiary Hannah and nominates his financially independent sister Chloe directly."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "AML/CTF & Authority Gate Breach",
+      "attempt1Hint": "Re-check Tab 2: Client Docs (Authority signatures & ID expiry/certification dates) against Office Rules (Tab 1: Request & Rules) before clearing this file.",
+      "fullDebrief": "Selecting 'Proceed Now' releases an unverified file with an expired Driver Licence, stale ID certification (>12 months), and an unsigned Joint spouse authority — breaching POL-AUTH-01 and POL-AML-02."
+    },
+    {
+      "id": "ch2",
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Offshore/Onshore Client Boundary Breach",
+      "attempt1Hint": "Review Office Rule POL-BND-06 (Tab 1: Request & Rules) regarding who owns direct client outreach for compliance remediation.",
+      "fullDebrief": "Offshore Admin must route client compliance remediation through the Onshore CSM rather than emailing clients directly."
+    },
+    {
+      "id": "ch3",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f4",
+      "riskCategory": "Unlicensed Estate-Planning Advice",
+      "attempt1Hint": "Review your Step 3 message details against Office Rule POL-BDBN-03 (Tab 1: Request & Rules) — make sure nothing crosses into giving advice outside an Admin's role.",
+      "fullDebrief": "Suggesting a Legal Personal Representative (Estate) nomination crosses the Admin boundary into unlicensed estate-planning/financial advice."
+    },
+    {
+      "id": "ch4",
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "c3",
+      "optionId": "o3",
+      "riskCategory": "Unlicensed Estate-Planning Advice",
+      "attempt1Hint": "Review your Step 2 beneficiary form (BDBN) handling selection against Office Rule POL-BDBN-03 (Tab 1: Request & Rules).",
+      "fullDebrief": "Instructing the client directly on how to structure a new BDBN (nominating Estate/LPR) violates POL-BDBN-03."
+    },
+    {
+      "id": "ch5",
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "c4",
+      "optionId": "o2",
+      "riskCategory": "AML/CTF & Authority Gate Breach",
+      "attempt1Hint": "Review Office Rule POL-AUTH-01 (Tab 1: Request & Rules) and the Joint Authority in Tab 2: Client Docs before lodging any provider request.",
+      "fullDebrief": "Lodging a single-signed Joint Authority with an expired Driver Licence breaches POL-AUTH-01 and POL-AML-02."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+release/
+coverage/
+.local-context/
+.DS_Store
+*.log
+*.local.css
+.env*
+.env*.local
+!.env.example

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "appTitle": "AU FP Admin Operations Workbench",
+  "practiceName": "Harbourview Advice Operations",
+  "disclaimerFooter": "Synthetic FY2026–27 Educational Simulation — Not Financial Advice",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "tickets": [
+    {
+      "id": "ticket-01",
+      "scormScoId": "AU_FP_ADMIN_WB_V1_TICKET_01",
+      "tier": 1,
+      "tierLabel": "Foundational",
+      "title": "New Client File Check (Before Advice Starts)",
+      "subtitle": "Joint authority signatures, certified ID & SuperStream name match, beneficiary form check, and recording existing super insurance",
+      "estimatedMinutes": 10,
+      "cartridgePath": "./data/ticket-01.json"
+    },
+    {
+      "id": "ticket-02",
+      "scormScoId": "AU_FP_ADMIN_WB_V1_TICKET_02",
+      "tier": 2,
+      "tierLabel": "Intermediate",
+      "title": "Super Rollover, Insurance Replacement & Tax Deduction Notice",
+      "subtitle": "Rollover setup, protecting existing super insurance during underwriting, and s290-170 Notice of Intent order",
+      "estimatedMinutes": 12,
+      "cartridgePath": "./data/ticket-02.json"
+    },
+    {
+      "id": "ticket-03",
+      "scormScoId": "AU_FP_ADMIN_WB_V1_TICKET_03",
+      "tier": 3,
+      "tierLabel": "Advanced",
+      "title": "Investment Account Setup, Ongoing Fees & Direct Client Email",
+      "subtitle": "Handling a direct client email, written ongoing fee consent, checking draft forms against the signed plan, and wrap cash reserve",
+      "estimatedMinutes": 15,
+      "cartridgePath": "./data/ticket-03.json"
+    }
+  ]
+}

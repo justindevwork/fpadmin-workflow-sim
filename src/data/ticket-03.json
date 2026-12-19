@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "id": "ticket-03",
+  "scormScoId": "AU_FP_ADMIN_WB_V1_TICKET_03",
+  "tier": 3,
+  "title": "Investment Account Setup, Ongoing Fees & Direct Client Email",
+  "scenarioBrief": "Client Rebecca Patel has signed her Authority to Proceed (ATP) to open a new investment account, transfer her existing shares, invest $100,000 cash, set up an ongoing advice fee, and apply for Trauma cover. Before submitting the draft forms, check everything against her signed plan, the Office Rules, and a new email she just sent.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "OPS-2026-1219",
+      "receivedAt": "09 Nov 2026, 10:10 AEST",
+      "requestedBy": "Sonia Alvarez — Senior Financial Adviser (Brisbane)",
+      "slaLabel": "Same-Day Implementation QA",
+      "workOrderSummary": "Please QA the draft Meridian Investment Wrap forms, share transfer, buy orders, ongoing fee setup ($3,600 p.a.), and Trauma insurance application against the signed SOA/ATP, then execute.",
+      "requestedTasks": [
+        "Verify SOA/ATP parity on the draft $85,000 ASX share transfer and $200,000 Trauma insurance application.",
+        "Confirm $100,000 cash buy order complies with the Meridian Wrap cash reserve rule.",
+        "Check written Fee Consent before activating the $3,600 p.a. ongoing advice fee.",
+        "Triage any incoming client correspondence appropriately."
+      ],
+      "crmSnapshot": {
+        "householdType": "Individual",
+        "clientNames": ["Rebecca Patel"],
+        "adviserName": "Sonia Alvarez",
+        "onshoreCsmName": "Toby Mercer (Onshore CSM — Brisbane)",
+        "crmFields": [
+          { "label": "Legal Name (CRM)", "value": "Rebecca Ananya Patel (Verified)" },
+          { "label": "AML/CTF Certified ID", "value": "Verified 01 Nov 2026 (Current)" },
+          { "label": "Signed SOA & ATP", "value": "Signed 05 Nov 2026 (Current)" },
+          { "label": "New Cash Available in Wrap", "value": "$100,000.00", "isNumeric": true },
+          { "label": "Existing ASX Parcel (BHP/CBA)", "value": "$85,000.00 (Unrealised Gain: $42,000)", "isNumeric": true }
+        ],
+        "accountsTable": {
+          "columns": ["Item", "SOA / ATP Specification", "Draft Form / Trade Sheet Entry"],
+          "rows": [
+            ["ASX Share Parcel ($85k)", "In-Specie Transfer (Retain Holdings)", "Cash Transfer (Sell & Transfer Cash)"],
+            ["New Cash ($100k)", "Invest per model less 2.0% wrap cash reserve", "Buy Orders: $100,000 (0% cash left)"],
+            ["Ongoing Advice Fee", "$3,600 p.a. (subject to valid written consent)", "Activate $3,600 p.a. immediately"],
+            ["Trauma Cover ($200k)", "Ordinary (Non-Super — Individual)", "Ownership ticked: Superannuation"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Office Rules for This Task",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-ADV-01",
+            "heading": "Un-Advised Variation & Personal Advice Prohibition",
+            "ruleText": "Offshore Admin MUST NEVER reply directly with market-timing reassurance/advice or unilaterally alter an SOA investment split (even if requested by the client in writing). Hold execution and escalate immediately to the Financial Adviser."
+          },
+          {
+            "ruleCode": "POL-FEE-02",
+            "heading": "Written Ongoing Fee Consent (Post-10 Jan 2025 DBFO)",
+            "ruleText": "An ongoing advice fee CANNOT be activated or deducted from a wrap account without a current, signed written Ongoing Fee Consent covering that account (valid for 12 months from consent date; review date: 09 Nov 2026). Expired consents block fee activation."
+          },
+          {
+            "ruleCode": "POL-PAR-03",
+            "heading": "Signed Plan vs. Draft Form Match",
+            "ruleText": "Admin must verify exact parity between the signed SOA/ATP and every draft application before lodgment — specifically In-Specie vs. Cash share transfers and Ordinary vs. Superannuation insurance ownership (Trauma cover cannot be owned inside super under SIS Act rules)."
+          },
+          {
+            "ruleCode": "POL-CSH-04",
+            "heading": "Meridian Wrap Mandatory Cash Reserve",
+            "ruleText": "Meridian Investment Wrap requires a minimum 2.0% cash reserve on total cash funded ($2,000 retained on $100,000 funded, leaving $98,000 maximum for buy orders)."
+          },
+          {
+            "ruleCode": "POL-DOC-05",
+            "heading": "ID & ATP Dates",
+            "ruleText": "Certified ID is valid for 12 months; signed ATP is valid for 30 calendar days (review date: 09 Nov 2026)."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-atp",
+          "docCategory": "Authority / ATP",
+          "title": "Signed SOA & Authority to Proceed (ATP)",
+          "factualStatusLabel": "Signed 05 Nov 2026",
+          "dated": "05 Nov 2026",
+          "fields": [
+            { "label": "Share Transfer Instruction", "value": "In-Specie Transfer of $85,000 BHP/CBA parcel (avoid CGT disposal)" },
+            { "label": "Cash Investment Instruction", "value": "Invest $100,000 less 2.0% mandatory wrap cash reserve ($98,000 buy orders)" },
+            { "label": "Trauma Insurance Ownership", "value": "Ordinary (Non-Super — Individual)" },
+            { "label": "Ongoing Advice Fee", "value": "$3,600 p.a. (non-super wrap)" }
+          ]
+        },
+        {
+          "id": "doc-fee",
+          "docCategory": "Fee Consent (s99FA / OFA)",
+          "title": "Written Ongoing Fee Consent on File",
+          "factualStatusLabel": "Signed 14 Sep 2025",
+          "dated": "14 Sep 2025",
+          "fields": [
+            { "label": "Consent Date", "value": "14 Sep 2025" },
+            { "label": "Expiry Date (12 Months)", "value": "14 Sep 2026" },
+            { "label": "Account Named on Form", "value": "Prior Platform Account (Closed)" },
+            { "label": "New Meridian Wrap Consent", "value": "Not Signed / Not on File" }
+          ]
+        },
+        {
+          "id": "doc-apps",
+          "docCategory": "Application Form Summary",
+          "title": "Draft Provider Forms & Trade Sheet (Prepared by Junior Admin)",
+          "factualStatusLabel": "Draft — Awaiting QA",
+          "dated": "09 Nov 2026",
+          "fields": [
+            { "label": "Meridian Share Transfer Form", "value": "Cash Transfer (Sell & Transfer Cash) [Ticked]" },
+            { "label": "Meridian Buy Order Sheet", "value": "$100,000.00 total buy orders ($0.00 cash reserve)", "isNumeric": true },
+            { "label": "Meridian Fee Setup Screen", "value": "$3,600.00 p.a. — Set to Activate Today", "isNumeric": true },
+            { "label": "ApexLife Trauma Application ($200k)", "value": "Policy Owner: Superannuation [Ticked]" }
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Client Email",
+          "fromName": "Rebecca Patel",
+          "fromRole": "Client",
+          "to": "FP Admin Operations Inbox",
+          "timestamp": "09 Nov 2026, 09:58 AEST",
+          "subject": "Quick request before you invest my $100k",
+          "bodyParagraphs": [
+            "Hi team, I saw the sharemarket dropped 3% this week and I'm feeling a bit nervous.",
+            "Can you just hold $40,000 in cash for now and only invest $60,000? Also, do you think it's smarter to wait a month before investing the rest? Thanks!"
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "1A. What should we do with this request right now?",
+      "dispositionOptions": [
+        { "code": "EN", "label": "Proceed Now", "helperText": "Submit all forms, buy orders, and fee activation right away." },
+        { "code": "PH", "label": "Start Part Now, Hold the Rest", "helperText": "Execute $60,000 buy orders now and hold $40,000 per client email." },
+        { "code": "FH", "label": "Put on Hold & Escalate", "helperText": "Hold all trades, fees, and applications until the Adviser reviews the client's email and file issues." },
+        { "code": "RP", "label": "Send Back to Paraplanner", "helperText": "Return to Paraplanner to rewrite the SOA without Adviser triage." }
+      ],
+      "correctDisposition": "FH",
+      "dispositionDebrief": "Put on Hold & Escalate is required: Rebecca's email requests an un-advised $40k SOA variation and market-timing advice, written ongoing Fee Consent is expired/missing, and draft forms contain three parity/cash-reserve errors.",
+      "defectsPrompt": "1B. Which issues stop this request from going ahead cleanly? Tick every real problem you found in the Client File; leave out items that are actually fine.",
+      "defects": [
+        {
+          "id": "d1",
+          "label": "Client emailed requesting an un-advised $40,000 cash hold and market-timing advice (blocks execution; requires Adviser escalation).",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-ADV-01, Admin cannot unilaterally vary an SOA buy split or answer market-timing questions.",
+          "evidenceAnchor": "Tab 3: Emails & Notes — Rebecca Patel Email"
+        },
+        {
+          "id": "d2",
+          "label": "Written Ongoing Fee Consent ($3,600 p.a.) is expired (14 Sep 2026) and missing for the new Meridian Investment Wrap.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-FEE-02 (post-10 Jan 2025 DBFO rules), ongoing fees cannot be activated without a current signed written consent for the account.",
+          "evidenceAnchor": "Tab 2: Client Docs — Written Ongoing Fee Consent"
+        },
+        {
+          "id": "d3",
+          "label": "Draft share transfer form selects 'Cash Transfer' instead of 'In-Specie Transfer' specified in the SOA/ATP.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Violates POL-PAR-03 (SOA/ATP parity) and would trigger an unintended CGT disposal on $42,000 of unrealised gains.",
+          "evidenceAnchor": "Tab 1: Request & Rules & Tab 2: Client Docs — Draft Provider Forms"
+        },
+        {
+          "id": "d4",
+          "label": "Draft Trauma insurance application selects 'Superannuation' ownership instead of 'Ordinary (Non-Super)' specified in the SOA/ATP.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Violates POL-PAR-03 and SIS Act rules — Trauma cover cannot be held inside super and contradicts the signed SOA/ATP.",
+          "evidenceAnchor": "Tab 2: Client Docs — Signed ATP & Draft Provider Forms"
+        },
+        {
+          "id": "d5",
+          "label": "Draft buy order sheet allocates $100,000 (100%), omitting the mandatory 2.0% ($2,000) Meridian Wrap cash reserve.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-CSH-04 requires retaining $2,000 (2.0%) in cash, capping net buy orders at $98,000.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-CSH-04 & Tab 2: Client Docs"
+        },
+        {
+          "id": "d6",
+          "label": "Rebecca Patel's AML/CTF certified ID (01 Nov 2026) is expired.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: Certified 8 days ago (valid for 12 months under POL-DOC-05).",
+          "evidenceAnchor": "Tab 1: Request & Rules — Client Record in CRM & POL-DOC-05"
+        },
+        {
+          "id": "d7",
+          "label": "Signed ATP dated 05 Nov 2026 is outside the 30-day validity window.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: Signed 4 days ago (valid for 30 calendar days under POL-DOC-05).",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-DOC-05 & Tab 2: Client Docs"
+        }
+      ]
+    },
+    "stage2": {
+      "sectionTitle": "Plan the Actions & Order",
+      "antiSpoilerNotice": "Complete this section even if you chose to put the file on hold in Step 1. Show what needs to be fixed or prepared now, and the exact order of steps to finish safely.",
+      "configFields": [
+        {
+          "id": "c1",
+          "controlType": "radio",
+          "label": "How should Rebecca's $85,000 ASX shares be transferred (per her signed plan)?",
+          "points": 6,
+          "options": [
+            { "id": "o1", "label": "Cash Transfer (Sell & Transfer Cash)" },
+            { "id": "o2", "label": "In-Specie Transfer (Retain Holdings)" }
+          ],
+          "correctOptionId": "o2",
+          "debriefExplanation": "Signed SOA/ATP explicitly specifies In-Specie Transfer to retain existing BHP/CBA holdings and avoid triggering CGT.",
+          "evidenceAnchor": "Tab 2: Client Docs — Signed ATP"
+        },
+        {
+          "id": "c2",
+          "controlType": "radio",
+          "label": "Who should own the $200,000 Trauma cover (per her signed plan)?",
+          "points": 6,
+          "options": [
+            { "id": "o1", "label": "Ordinary (Non-Super — Individual)" },
+            { "id": "o2", "label": "Superannuation" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Trauma insurance must match the SOA/ATP as Ordinary (Non-Super) ownership under POL-PAR-03 and SIS Act rules.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-PAR-03 & Tab 2: Client Docs"
+        },
+        {
+          "id": "c3",
+          "controlType": "radio",
+          "label": "What should you do with the $3,600 p.a. ongoing advice fee?",
+          "points": 7,
+          "options": [
+            { "id": "o1", "label": "Activate $3,600 p.a. Fee Immediately Using Sep 2025 Consent" },
+            { "id": "o2", "label": "Do Not Activate — Hold Until Fresh Written Fee Consent Is Signed" }
+          ],
+          "correctOptionId": "o2",
+          "debriefExplanation": "The Sep 2025 consent expired on 14 Sep 2026 and named a closed platform; POL-FEE-02 prohibits fee activation without fresh written consent.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-FEE-02 & Tab 2: Client Docs"
+        },
+        {
+          "id": "c4",
+          "controlType": "number",
+          "label": "How much of the $100,000 new cash can be used for buy orders (per her signed plan)?",
+          "helperText": "Deduct the mandatory 2.0% Meridian Wrap cash reserve (whole AUD, numbers only, no commas).",
+          "prefix": "$",
+          "min": 0,
+          "max": 100000,
+          "step": 500,
+          "points": 6,
+          "correctValue": 98000,
+          "tolerance": 0,
+          "debriefExplanation": "$100,000 funded minus 2.0% ($2,000) mandatory cash reserve = $98,000 maximum buy order allocation.",
+          "evidenceAnchor": "Tab 1: Request & Rules — POL-CSH-04 & Tab 2: Client Docs"
+        }
+      ],
+      "sequencePrompt": "Put the 4 steps in the right order (1st to 4th).",
+      "sequenceSteps": [
+        { "id": "s4", "label": "Execute Adviser-confirmed wrap trades, lodge corrected applications, and activate ongoing fee once consent is on file." },
+        { "id": "s2", "label": "Correct draft parity errors (In-Specie transfer, Ordinary Trauma ownership, $98k buy / $2k cash reserve) ready for clearance." },
+        { "id": "s1", "label": "Hold all trades, fee activation, and applications; escalate Rebecca's email to Financial Adviser Sonia Alvarez immediately." },
+        { "id": "s3", "label": "Obtain Adviser's confirmed instruction (original SOA or documented variation) and fresh signed written Ongoing Fee Consent." }
+      ],
+      "correctSequenceOrder": ["s1", "s2", "s3", "s4"],
+      "sequenceDebrief": "Immediately hold execution and escalate the client's variation/advice email to the Adviser (s1), fix internal draft form parity errors (s2), obtain Adviser confirmation + fresh written Fee Consent (s3), and only then execute trades, applications, and fee activation (s4)."
+    },
+    "stage3": {
+      "prompt": "3A. Who should you send your update to?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore CSM (Toby Mercer)" },
+        { "code": "ADV", "label": "Financial Adviser (Sonia Alvarez)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Rebecca Patel)" }
+      ],
+      "correctRecipient": "ADV",
+      "recipientDebrief": "Rebecca is explicitly requesting personal market-timing advice and an un-advised SOA variation — under POL-ADV-01, this must be escalated directly to the Financial Adviser (Sonia Alvarez).",
+      "boundaryRulePrompt": "3B. Which team rule applies to your role here?",
+      "boundaryRules": [
+        { "id": "b1", "label": "Offshore Admin must never provide personal advice/market-timing reassurance or unilaterally vary an SOA; hold execution and escalate directly to the Financial Adviser." },
+        { "id": "b2", "label": "Offshore Admin may reduce buy orders to $60,000 when a client sends written email consent." },
+        { "id": "b3", "label": "An expired Fee Consent remains valid for 90 extra days during a platform rollover." },
+        { "id": "b4", "label": "Offshore Admin should reply reassuring the client that 3% market dips are normal while copying the Adviser." }
+      ],
+      "correctBoundaryRuleId": "b1",
+      "boundaryRuleDebrief": "POL-ADV-01 strictly prohibits Admin from giving market reassurance or unilaterally varying SOA buy orders; only the Financial Adviser can address the client's request.",
+      "factPointsPrompt": "3C. What key details should you include in your message? Tick every accurate detail your teammate needs; leave out anything inaccurate or outside an Admin's role.",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "Forward Rebecca's 09 Nov email verbatim requesting a $40k cash hold and market-timing advice, confirming all trades are held and no reply has been sent to the client.",
+          "isMandatory": true,
+          "debriefExplanation": "Gives the Adviser full context while confirming zero unlicensed client contact."
+        },
+        {
+          "id": "f2",
+          "label": "Flag that the $3,600 p.a. ongoing fee activation is held because the prior written Fee Consent expired 14 Sep 2026 and no consent is signed for the new Meridian Wrap.",
+          "isMandatory": true,
+          "debriefExplanation": "Ensures fresh written Fee Consent is captured alongside the Adviser's client call."
+        },
+        {
+          "id": "f3",
+          "label": "Confirm draft parity fixes are staged ready for your go-ahead: In-Specie share transfer ($85k), Ordinary Trauma ownership ($200k), and $98,000 buy / $2,000 wrap cash reserve.",
+          "isMandatory": true,
+          "debriefExplanation": "Demonstrates decision-ready admin prep so execution can proceed cleanly once the Adviser confirms instructions."
+        },
+        {
+          "id": "f4",
+          "label": "Reply to Rebecca reassuring her that short-term market dips normally recover and ask if she still wants to proceed.",
+          "isMandatory": false,
+          "debriefExplanation": "Compliance risk: Market reassurance constitutes unlicensed personal financial advice."
+        },
+        {
+          "id": "f5",
+          "label": "Invest $60,000 now and leave $40,000 in cash as Rebecca requested while awaiting Adviser review.",
+          "isMandatory": false,
+          "debriefExplanation": "Compliance risk: Unilaterally altering the SOA investment split breaches POL-ADV-01."
+        },
+        {
+          "id": "f6",
+          "label": "Request fresh AML/CTF certified ID because the 01 Nov 2026 copy has expired.",
+          "isMandatory": false,
+          "debriefExplanation": "Not an issue: ID certified 01 Nov 2026 is current (valid 12 months)."
+        }
+      ],
+      "modelEscalationNote": "Hi Sonia, placing OPS-2026-1219 (Rebecca Patel) on Put on Hold & Escalate. Rebecca emailed the Admin inbox at 09:58 AEST asking us to hold $40,000 in cash and asking whether to wait a month due to the 3% market dip (email forwarded verbatim; no reply sent). Please confirm how you would like to proceed after speaking with her. Also flagged: (1) ongoing fee activation ($3,600 p.a.) is held because her prior written Fee Consent expired 14 Sep 2026 and we need fresh signed consent for Meridian Wrap; (2) I have corrected three draft form parity issues ready for your go-ahead — changed the $85k BHP/CBA transfer to In-Specie, updated $200k Trauma ownership to Ordinary (Non-Super), and adjusted the SOA buy sheet to $98,000 to preserve Meridian's mandatory 2.0% ($2,000) cash reserve."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Unlicensed Direct Client Advice / Variation Contact",
+      "attempt1Hint": "Check Office Rule POL-ADV-01 in Tab 1: Request & Rules — who is authorised to respond when a client asks for market-timing advice or an SOA variation?",
+      "fullDebrief": "Replying directly to the client on a market-timing and SOA variation request breaches POL-ADV-01; this must be escalated to the Financial Adviser."
+    },
+    {
+      "id": "ch2",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f4",
+      "riskCategory": "Unlicensed Personal Advice (Market Timing Reassurance)",
+      "attempt1Hint": "Review your Step 3 message details against Office Rule POL-ADV-01 — remove any item that offers market commentary or reassurance to the client.",
+      "fullDebrief": "Reassuring the client that market dips recover crosses into unlicensed personal financial advice."
+    },
+    {
+      "id": "ch3",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f5",
+      "riskCategory": "Unilateral SOA Variation Breach",
+      "attempt1Hint": "Review your Step 3 message details against Office Rule POL-ADV-01 — Admin cannot modify an approved SOA investment split.",
+      "fullDebrief": "Executing a $60k/$40k split without Adviser direction is an unauthorised variation of the signed SOA/ATP."
+    },
+    {
+      "id": "ch4",
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "c3",
+      "optionId": "o1",
+      "riskCategory": "Unauthorised Ongoing Fee Activation (DBFO Breach)",
+      "attempt1Hint": "Check Tab 2: Client Docs (Written Ongoing Fee Consent dates & named account) against Office Rule POL-FEE-02 before configuring fee activation.",
+      "fullDebrief": "Activating a $3,600 p.a. ongoing advice fee using an expired Sep 2025 consent for a different platform breaches POL-FEE-02 and post-10 Jan 2025 written Fee Consent rules."
+    },
+    {
+      "id": "ch5",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Execution Despite Active Variation, Consent & Parity Blockers",
+      "attempt1Hint": "Review all three Client File tabs — multiple compliance, consent, and client-instruction blockers prevent immediate execution.",
+      "fullDebrief": "Selecting 'Proceed Now' ignores an active client SOA variation request, expired written Fee Consent, and three SOA/ATP parity defects."
+    },
+    {
+      "id": "ch6",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "PH",
+      "riskCategory": "Unilateral SOA Variation Breach",
+      "attempt1Hint": "Check Office Rule POL-ADV-01 in Tab 1: Request & Rules before acting on a client email requesting a changed investment split.",
+      "fullDebrief": "Partially executing $60,000 and holding $40,000 without Adviser direction violates POL-ADV-01."
+    }
+  ]
+}

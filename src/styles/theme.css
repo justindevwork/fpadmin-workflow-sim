@@ -1,0 +1,329 @@
+/**
+ * Central Theme File — AU FP Admin Operations Workbench (Neutral Public Palette)
+ *
+ * Single source of truth for all surface, border, typography, hover/focus,
+ * and semantic status tokens.
+ * Zero external CDN fonts or stylesheets.
+ */
+
+:root {
+  /* Neutral Formal Slate & Steel-Blue Palette */
+  --brand-primary: #1e40af;
+  --brand-primary-hover: #1e3a8a;
+  --brand-secondary: #2563eb;
+  --brand-secondary-hover: #1d4ed8;
+
+  /* Supporting Neutral Palette */
+  --brand-navy: #1e293b;
+  --brand-navy-hover: #334155;
+  --brand-mint: #5eead4;
+  --brand-dark-mint: #0d9488;
+  --brand-grey: #475569;
+
+  /* Light Workbench Surfaces (Cool Neutral Canvas) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --bg-surface-tint: #eff6ff;
+  --bg-surface-mint-soft: #f0fdfa;
+  --bg-surface-selected: #eff6ff;
+
+  /* Borders & Hairlines */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #2563eb;
+  --border-primary: #1e40af;
+  --border-dark-mint: #5eead4;
+
+  /* Typography Colors (WCAG AA >= 4.5:1) */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #cbd5e1;
+  --text-brand: #1e40af;
+  --text-link: #2563eb;
+
+  /* Semantic Feedback States (Paired with Explicit Text & Icons) */
+  --status-pass-bg: #ecfdf5;
+  --status-pass-border: #6ee7b7;
+  --status-pass-text: #065f46;
+
+  --status-warn-bg: #fef7e6;
+  --status-warn-border: #d99b26;
+  --status-warn-text: #7a4c00;
+
+  --status-fail-bg: #fdf0f0;
+  --status-fail-border: #c53030;
+  --status-fail-text: #8c1d1d;
+
+  --status-harm-bg: #8c1d1d;
+  --status-harm-text: #ffffff;
+
+  /* Formal System Font Stacks (Zero CDN) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Elevation, Backdrop & Radii */
+  --focus-ring-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  --backdrop-bg: rgba(15, 23, 42, 0.52);
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 18px 40px rgba(15, 23, 42, 0.22);
+  --shadow-drawer: -8px 0 30px rgba(15, 23, 42, 0.18);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* Base Document Styling */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ergonomic Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Tabular Numbers Utility */
+.wb-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Native <select> Ergonomics Guardrail:
+ * Never apply background-color directly to native <select> elements so OS-native
+ * dropdown menus never suffer cross-OS background color bleed.
+ */
+.wb-select-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.wb-select-shell:hover {
+  border-color: var(--brand-secondary);
+}
+
+.wb-select-shell:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring-shadow);
+}
+
+.wb-select-native {
+  width: 100%;
+  min-width: 180px;
+  padding: 8px 38px 8px 12px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.wb-select-native:focus-visible {
+  outline: none;
+}
+
+/* Reusable Theme-Bound Component Surfaces */
+.wb-header {
+  background-color: var(--brand-navy);
+  color: var(--text-on-dark);
+  border-bottom: 2px solid var(--brand-secondary);
+}
+
+.wb-footer {
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.wb-pane {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.wb-pane-subheader {
+  background-color: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wb-btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--text-on-dark);
+  border: 1px solid var(--brand-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.wb-btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+.wb-btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.wb-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--brand-primary);
+  border: 1px solid var(--border-strong);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.wb-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-tint);
+  border-color: var(--brand-secondary);
+}
+
+.wb-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wb-btn-header {
+  background-color: transparent;
+  color: var(--text-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.wb-btn-header:hover:not(:disabled) {
+  background-color: var(--brand-navy-hover);
+  border-color: var(--brand-mint);
+}
+
+.wb-tab {
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.wb-tab:hover {
+  color: var(--brand-primary);
+  background-color: var(--bg-surface-tint);
+}
+
+.wb-tab-active {
+  color: var(--brand-primary);
+  border-bottom-color: var(--brand-primary);
+  background-color: var(--bg-surface);
+}
+
+.wb-choice-row {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wb-choice-row:hover {
+  border-color: var(--brand-secondary);
+  background-color: var(--bg-surface-subtle);
+}
+
+.wb-choice-row-selected {
+  background-color: var(--bg-surface-selected);
+  border-color: var(--brand-primary);
+}
+
+.wb-input-number {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.wb-input-number:hover {
+  border-color: var(--brand-secondary);
+}
+
+.wb-input-number:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring-shadow);
+  outline: none;
+}
+
+/* Status Surfaces */
+.wb-status-pass {
+  background-color: var(--status-pass-bg);
+  border: 1px solid var(--status-pass-border);
+  color: var(--status-pass-text);
+}
+
+.wb-status-warn {
+  background-color: var(--status-warn-bg);
+  border: 1px solid var(--status-warn-border);
+  color: var(--status-warn-text);
+}
+
+.wb-status-fail {
+  background-color: var(--status-fail-bg);
+  border: 1px solid var(--status-fail-border);
+  color: var(--status-fail-text);
+}
+
+.wb-status-harm-banner {
+  background-color: var(--status-harm-bg);
+  color: var(--status-harm-text);
+}
+
+.wb-text-mint {
+  color: var(--brand-mint);
+}
+
+/* Modal & Slide-Over Drawer Surfaces */
+.wb-backdrop {
+  background-color: var(--backdrop-bg);
+}
+
+.wb-modal-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-modal);
+}
+
+.wb-drawer-panel {
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-drawer);
+}
+
+/* Custom subtle scrollbars for split-pane desktop workbench */
+.wb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
