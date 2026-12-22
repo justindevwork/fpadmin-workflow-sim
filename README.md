@@ -1,14 +1,34 @@
 # AU FP Admin Operations Workbench
 
-Interactive Australian financial planning operations simulation for pre-advice file verification, superannuation rollover sequencing, and implementation compliance QA (**Harbourview Advice Operations** — Synthetic FY2026–27 Educational Simulation).
+[![Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-0A66C2?style=for-the-badge)](https://justindevwork.github.io/fpadmin-workflow-sim/)
+[![SCORM 1.2](https://img.shields.io/badge/LMS-SCORM%201.2%20Ready-2E7D32?style=for-the-badge)](#)
+[![FY2026-27](https://img.shields.io/badge/Ruleset-AU%20FY2026--27-455A64?style=for-the-badge)](#)
 
-Zero external CDNs, zero API keys, and zero server runtime requirements. Supports two build targets from the same codebase:
-- **Standalone 3-Ticket Hub (GitHub Pages / Local Browser):** Default build (`npm run build`), 100% neutral palette, persisting progress to `localStorage` (`fp_admin_wb_v1_<ticketId>`).
-- **Moodle 4.5 SCORM 1.2 Packages:** Generated via `npm run package:scorm` into `release/`:
-  - 3 graded Single-SCO learner ZIPs (`au-fp-admin-wb-v1-ticket-01.zip`..`03.zip`) booting straight into each assigned ticket with zero Hub UI and 100% `window.API` persistence isolation.
-  - 1 ungraded Trainer Walkthrough Hub ZIP (`au-fp-admin-wb-v1-hub-demo.zip`) exposing all 3 cases with clean completion-only SCORM handshaking and in-memory session state.
+An interactive 3-stage workflow simulator built for remote Australian Financial Planning Administrators (FP Admins) to practice day-1 execution gate checks, transaction sequencing, and onshore/offshore escalation boundaries.
+
+> **For Recruiters & Hiring Managers:** Click **Launch Live Demo** above to try the workbench directly in your browser. No login or setup is required. All client records, figures, and tickets are 100% fictional and unbranded.
+
+<!-- Optional: Save a screenshot of the workbench at docs/preview.png and uncomment the line below -->
+<!-- ![AU FP Admin Operations Workbench Preview](docs/preview.png) -->
 
 ---
+
+### The Training Problem It Solves
+Financial planning administration errors rarely come from not knowing how to click a portal button — they happen when an admin misses a prerequisite gate check, triggers an irreversible transaction out of sequence, or crosses an onshore/offshore compliance boundary. This workbench lets trainees practice those judgment calls safely before handling live client requests.
+
+### Included Operational Scenarios (FY2026-27)
+1. **Pre-Advice Execution Gate Checks:** Verifying CRM records, client ID, binding death benefit nominations (BDBN), and legacy insurance flags before processing.
+2. **Superannuation Rollover & Sequencing:** Navigating underwriting holds and Section 290-170 Notice of Intent sequencing to prevent irreversible client harm.
+3. **Wrap, Fee Consent & Boundary Triage:** Identifying fee-consent requirements and distinguishing tasks an offshore FP Admin can execute from items requiring onshore adviser or client-services escalation.
+
+### Instructional & Technical Design Highlights
+- **Critical-Harm Scoring Safeguards:** Deterministic rubric requiring an 80% pass mark with a 65% score cap if a critical-harm compliance error is committed.
+- **Plain-English, Learner-First UX:** Built with clear orientation cues and anti-spoiler progressive feedback so novice trainees are never cold-dropped into dense jargon.
+- **Moodle 4.5 Single-SCO SCORM 1.2 Ready:** Built with Vite and React as a zero-CDN static bundle featuring compact `suspend_data` persistence (<1,500 characters) and best-score-wins tracking.
+
+### Built By
+**Justin Carlo Yebes** — Training Specialist, Moodle LMS Admin & Australian Paraplanner  
+[Portfolio Hub](https://github.com/justindevwork) | [LinkedIn](https://www.linkedin.com/in/justincarloyebes/)
 
 ## Prerequisites
 
