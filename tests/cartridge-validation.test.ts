@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TICKET_LIST, WORKBENCH_MANIFEST } from '../src/data';
-import { SCHEMA_VERSION, type PersistedTicketState, type TicketCartridge } from '../src/domain/schema';
+import {
+  SCHEMA_VERSION_V1,
+  isBatchTriageSpec,
+  isConfigAndSequenceSpec,
+  type PersistedTicketState,
+  type TicketCartridge,
+  type TicketSubmission,
+} from '../src/domain/schema';
 import {
   SUSPEND_DATA_HARD_CEILING_CHARS,
   SUSPEND_DATA_TARGET_MAX_CHARS,
@@ -11,14 +18,47 @@ import {
 } from '../src/domain/suspendCodec';
 import { validateTicketCartridge } from '../src/domain/validateCartridge';
 
-function buildWorstCaseSubmission(ticket: TicketCartridge) {
-  const configValues: Record<string, string | number | null> = {};
-  for (const field of ticket.stages.stage2.configFields) {
-    if (field.controlType === 'number') {
-      configValues[field.id] = field.max;
-    } else {
-      configValues[field.id] = field.options[field.options.length - 1].id;
+function buildWorstCaseSubmission(ticket: TicketCartridge): TicketSubmission {
+  const s2 = ticket.stages.stage2;
+  let stage2: TicketSubmission['stage2'];
+
+  if (isConfigAndSequenceSpec(s2)) {
+    const configValues: Record<string, string | number | null> = {};
+    for (const field of s2.configFields) {
+      if (field.controlType === 'number') {
+        configValues[field.id] = field.max;
+      } else {
+        configValues[field.id] = field.options[field.options.length - 1].id;
+      }
     }
+    stage2 =
+      ticket.schemaVersion === SCHEMA_VERSION_V1
+        ? { configValues, sequenceOrder: s2.correctSequenceOrder }
+        : {
+            moduleType: 'config_and_sequence',
+            configValues,
+            sequenceOrder: s2.correctSequenceOrder,
+          };
+  } else if (isBatchTriageSpec(s2)) {
+    const [col0, col1] = s2.columns;
+    const cellSelections: Record<string, Record<string, string | null>> = {};
+    for (const row of s2.rows) {
+      cellSelections[row.id] = {
+        [col0.id]: col0.options[col0.options.length - 1].id,
+        [col1.id]: col1.options[col1.options.length - 1].id,
+      };
+    }
+    stage2 = { moduleType: 'batch_triage_table', cellSelections };
+  } else {
+    const itemDecisions: Record<string, { status: 'ok' | 'flag' | null; reasonId: string | null }> =
+      {};
+    for (const item of s2.items) {
+      itemDecisions[item.id] = {
+        status: 'flag',
+        reasonId: item.reasonOptions[item.reasonOptions.length - 1].id,
+      };
+    }
+    stage2 = { moduleType: 'form_audit_inspector', itemDecisions };
   }
 
   return {
@@ -26,10 +66,7 @@ function buildWorstCaseSubmission(ticket: TicketCartridge) {
       disposition: ticket.stages.stage1.correctDisposition,
       selectedDefectIds: ticket.stages.stage1.defects.map((d) => d.id),
     },
-    stage2: {
-      configValues,
-      sequenceOrder: ticket.stages.stage2.correctSequenceOrder,
-    },
+    stage2,
     stage3: {
       recipient: ticket.stages.stage3.correctRecipient,
       boundaryRuleId: ticket.stages.stage3.correctBoundaryRuleId,
@@ -38,8 +75,8 @@ function buildWorstCaseSubmission(ticket: TicketCartridge) {
   };
 }
 
-test('All 3 cartridges pass structural validation, point totals, short IDs, and compliance/brand linting', () => {
-  assert.equal(TICKET_LIST.length, 3);
+test('All 7 Moodle cartridges pass structural validation, point totals, short IDs, and compliance/brand linting', () => {
+  assert.equal(TICKET_LIST.length, 7);
 
   for (const ticket of TICKET_LIST) {
     const res = validateTicketCartridge(ticket);
@@ -47,7 +84,7 @@ test('All 3 cartridges pass structural validation, point totals, short IDs, and 
   }
 });
 
-test('manifest.json matches all 3 cartridges verbatim', () => {
+test('manifest.json matches all 7 Moodle cartridges verbatim', () => {
   assert.equal(WORKBENCH_MANIFEST.tickets.length, TICKET_LIST.length);
 
   for (let i = 0; i < TICKET_LIST.length; i += 1) {
@@ -60,11 +97,11 @@ test('manifest.json matches all 3 cartridges verbatim', () => {
   }
 });
 
-test('Worst-case cmi.suspend_data stays <= 700 target and <= 1500 ceiling across all 3 tickets', () => {
+test('Worst-case cmi.suspend_data stays <= 700 target and <= 1500 ceiling across all 7 tickets', () => {
   for (const ticket of TICKET_LIST) {
     const worstSub = buildWorstCaseSubmission(ticket);
     const state: PersistedTicketState = {
-      schemaVersion: SCHEMA_VERSION,
+      schemaVersion: ticket.schemaVersion,
       ticketId: ticket.id,
       attempts: 99,
       bestScore: 100,
@@ -74,7 +111,7 @@ test('Worst-case cmi.suspend_data stays <= 700 target and <= 1500 ceiling across
       lastSubmitted: worstSub,
     };
 
-    const encoded = encodeSuspendData(state);
+    const encoded = encodeSuspendData(state, ticket);
     assert.ok(
       encoded.length <= SUSPEND_DATA_TARGET_MAX_CHARS,
       `${ticket.id} suspend_data (${encoded.length}) exceeded ${SUSPEND_DATA_TARGET_MAX_CHARS}`,
@@ -95,7 +132,7 @@ test('Worst-case cmi.suspend_data stays <= 700 target and <= 1500 ceiling across
 test('buildScormCommitPayload omits scoreRaw and keeps lessonStatus incomplete before Attempt 1', () => {
   for (const ticket of TICKET_LIST) {
     const state: PersistedTicketState = {
-      schemaVersion: SCHEMA_VERSION,
+      schemaVersion: ticket.schemaVersion,
       ticketId: ticket.id,
       attempts: 0,
       bestScore: null,
@@ -105,7 +142,7 @@ test('buildScormCommitPayload omits scoreRaw and keeps lessonStatus incomplete b
       lastSubmitted: null,
     };
 
-    const payload = buildScormCommitPayload(state, null);
+    const payload = buildScormCommitPayload(state, null, ticket);
     assert.equal(payload.lessonStatus, 'incomplete');
     assert.equal(payload.scoreRaw, null);
     assert.equal(payload.withinTargetBudget, true);
@@ -114,16 +151,19 @@ test('buildScormCommitPayload omits scoreRaw and keeps lessonStatus incomplete b
 
 test('Cross-ticket suspend_data mismatch and corrupted payloads quarantine cleanly across all ticket pairs', () => {
   for (const sourceTicket of TICKET_LIST) {
-    const encoded = encodeSuspendData({
-      schemaVersion: SCHEMA_VERSION,
-      ticketId: sourceTicket.id,
-      attempts: 1,
-      bestScore: 88,
-      bestPassed: true,
-      revealLevel: 'full',
-      draft: buildWorstCaseSubmission(sourceTicket),
-      lastSubmitted: buildWorstCaseSubmission(sourceTicket),
-    });
+    const encoded = encodeSuspendData(
+      {
+        schemaVersion: sourceTicket.schemaVersion,
+        ticketId: sourceTicket.id,
+        attempts: 1,
+        bestScore: 88,
+        bestPassed: true,
+        revealLevel: 'full',
+        draft: buildWorstCaseSubmission(sourceTicket),
+        lastSubmitted: buildWorstCaseSubmission(sourceTicket),
+      },
+      sourceTicket,
+    );
 
     for (const targetTicket of TICKET_LIST) {
       const decoded = decodeSuspendData(encoded, targetTicket);
@@ -132,7 +172,7 @@ test('Cross-ticket suspend_data mismatch and corrupted payloads quarantine clean
       } else {
         assert.equal(decoded.ok, false);
         if (!decoded.ok) {
-          assert.match(decoded.reason, /Cross-ticket mismatch/);
+          assert.match(decoded.reason, /(Cross-ticket mismatch|Schema version mismatch)/);
         }
       }
     }

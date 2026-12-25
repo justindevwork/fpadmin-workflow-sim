@@ -1,75 +1,80 @@
 /**
- * Central Theme File — AU FP Admin Operations Workbench (Neutral Public Palette)
+ * Central Semantic Theme Structure — AU FP Admin Operations Workbench
  *
- * Single source of truth for all surface, border, typography, hover/focus,
- * and semantic status tokens.
- * Zero external CDN fonts or stylesheets.
+ * Consumes --brand-* and --status-* custom properties provided by the active
+ * token sheet (src/styles/theme.portfolio.css on default builds, or gitignored
+ * src/styles/theme.scorm.local.css when VITE_BUILD_TARGET=scorm).
+ *
+ * Guardrails:
+ * - Zero hardcoded decorative brand hexes in this file or in .tsx components.
+ * - --brand-highlight is restricted strictly to dark --brand-ink / --brand-primary surfaces.
+ * - Protected semantic status colors (#15803D, #B45309, #B91C1C) remain invariant across themes.
+ * - Zero external CDN fonts or stylesheets.
  */
 
 :root {
-  /* Neutral Formal Slate & Steel-Blue Palette */
-  --brand-primary: #1e40af;
-  --brand-primary-hover: #1e3a8a;
-  --brand-secondary: #2563eb;
-  --brand-secondary-hover: #1d4ed8;
+  /* Semantic Brand Derivatives */
+  --brand-primary-hover: var(--brand-accent);
+  --brand-secondary: var(--brand-accent);
+  --brand-secondary-hover: var(--brand-primary);
+  --brand-navy: var(--brand-ink);
+  --brand-navy-hover: color-mix(in srgb, var(--brand-ink) 84%, #ffffff);
+  --brand-mint: var(--brand-highlight);
+  --brand-dark-mint: var(--brand-accent);
+  --brand-grey: var(--brand-muted);
 
-  /* Supporting Neutral Palette */
-  --brand-navy: #1e293b;
-  --brand-navy-hover: #334155;
-  --brand-mint: #5eead4;
-  --brand-dark-mint: #0d9488;
-  --brand-grey: #475569;
-
-  /* Light Workbench Surfaces (Cool Neutral Canvas) */
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #f1f5f9;
-  --bg-surface-tint: #eff6ff;
-  --bg-surface-mint-soft: #f0fdfa;
-  --bg-surface-selected: #eff6ff;
+  /* 90/10 Workbench Surfaces */
+  --bg-canvas: var(--brand-canvas);
+  --bg-surface: var(--brand-paper);
+  --bg-surface-subtle: var(--brand-surface);
+  --bg-surface-tint: var(--brand-hover-tint);
+  --bg-surface-mint-soft: var(--brand-card-hover);
+  --bg-surface-selected: var(--brand-hover-tint);
 
   /* Borders & Hairlines */
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-focus: #2563eb;
-  --border-primary: #1e40af;
-  --border-dark-mint: #5eead4;
+  --border-subtle: var(--brand-border);
+  --border-strong: color-mix(in srgb, var(--brand-border) 72%, var(--brand-muted));
+  --border-focus: var(--brand-accent);
+  --border-primary: var(--brand-primary);
+  --border-dark-mint: color-mix(in srgb, var(--brand-accent) 40%, var(--brand-border));
 
   /* Typography Colors (WCAG AA >= 4.5:1) */
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --text-primary: var(--brand-ink);
+  --text-secondary: color-mix(in srgb, var(--brand-ink) 78%, var(--brand-muted));
+  --text-muted: var(--brand-muted);
   --text-on-dark: #ffffff;
-  --text-on-dark-muted: #cbd5e1;
-  --text-brand: #1e40af;
-  --text-link: #2563eb;
+  --text-on-dark-muted: color-mix(in srgb, #ffffff 78%, var(--brand-highlight-muted));
+  --text-brand: var(--brand-primary);
+  --text-link: var(--brand-accent);
 
-  /* Semantic Feedback States (Paired with Explicit Text & Icons) */
-  --status-pass-bg: #ecfdf5;
-  --status-pass-border: #6ee7b7;
-  --status-pass-text: #065f46;
+  /* Protected Semantic Status Surfaces (Always Paired with Text & Icons) */
+  --status-pass-bg: #f0fdf4;
+  --status-pass-border: color-mix(in srgb, var(--status-success, #15803d) 42%, #ffffff);
+  --status-pass-text: var(--status-success, #15803d);
 
-  --status-warn-bg: #fef7e6;
-  --status-warn-border: #d99b26;
-  --status-warn-text: #7a4c00;
+  --status-warn-bg: #fffbeb;
+  --status-warn-border: color-mix(in srgb, var(--status-warning, #b45309) 45%, #ffffff);
+  --status-warn-text: var(--status-warning, #b45309);
 
-  --status-fail-bg: #fdf0f0;
-  --status-fail-border: #c53030;
-  --status-fail-text: #8c1d1d;
+  --status-fail-bg: #fef2f2;
+  --status-fail-border: color-mix(in srgb, var(--status-error, #b91c1c) 45%, #ffffff);
+  --status-fail-text: var(--status-error, #b91c1c);
 
-  --status-harm-bg: #8c1d1d;
+  --status-harm-bg: var(--status-error, #b91c1c);
   --status-harm-text: #ffffff;
 
   /* Formal System Font Stacks (Zero CDN) */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   /* Elevation, Backdrop & Radii */
-  --focus-ring-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
-  --backdrop-bg: rgba(15, 23, 42, 0.52);
-  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-modal: 0 18px 40px rgba(15, 23, 42, 0.22);
-  --shadow-drawer: -8px 0 30px rgba(15, 23, 42, 0.18);
+  --focus-ring-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-accent) 24%, transparent);
+  --backdrop-bg: color-mix(in srgb, var(--brand-ink) 56%, transparent);
+  --shadow-subtle: 0 1px 2px color-mix(in srgb, var(--brand-ink) 8%, transparent);
+  --shadow-card-hover: var(--brand-shadow-card);
+  --shadow-cta-hover: var(--brand-shadow-cta);
+  --shadow-modal: 0 18px 40px color-mix(in srgb, var(--brand-ink) 24%, transparent);
+  --shadow-drawer: -8px 0 30px color-mix(in srgb, var(--brand-ink) 20%, transparent);
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
@@ -87,9 +92,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ergonomic Focus Ring */
+/* Ergonomic Focus Rings (Accent on Light Surfaces, Highlight on Dark Surfaces) */
 :focus-visible {
   outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.wb-header :focus-visible {
+  outline: 2px solid var(--brand-highlight);
   outline-offset: 2px;
 }
 
@@ -119,7 +129,7 @@ body {
 }
 
 .wb-select-shell:hover {
-  border-color: var(--brand-secondary);
+  border-color: var(--brand-accent);
 }
 
 .wb-select-shell:focus-within {
@@ -146,15 +156,21 @@ body {
   outline: none;
 }
 
+.wb-select-native-compact {
+  min-width: 0;
+  padding: 7px 30px 7px 10px;
+  font-size: 0.8125rem;
+}
+
 .wb-select-native:focus-visible {
   outline: none;
 }
 
 /* Reusable Theme-Bound Component Surfaces */
 .wb-header {
-  background-color: var(--brand-navy);
+  background-color: var(--brand-ink);
   color: var(--text-on-dark);
-  border-bottom: 2px solid var(--brand-secondary);
+  border-bottom: 2px solid color-mix(in srgb, var(--brand-highlight-muted) 40%, var(--brand-ink));
 }
 
 .wb-footer {
@@ -173,16 +189,27 @@ body {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.wb-card-interactive {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.wb-card-interactive:hover {
+  background-color: var(--brand-card-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
 .wb-btn-primary {
   background-color: var(--brand-primary);
   color: var(--text-on-dark);
   border: 1px solid var(--brand-primary);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
 .wb-btn-primary:hover:not(:disabled) {
-  background-color: var(--brand-primary-hover);
-  border-color: var(--brand-primary-hover);
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-cta-hover);
 }
 
 .wb-btn-primary:disabled {
@@ -199,7 +226,7 @@ body {
 
 .wb-btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-surface-tint);
-  border-color: var(--brand-secondary);
+  border-color: var(--brand-accent);
 }
 
 .wb-btn-secondary:disabled {
@@ -210,13 +237,13 @@ body {
 .wb-btn-header {
   background-color: transparent;
   color: var(--text-on-dark);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid color-mix(in srgb, var(--brand-highlight-muted) 38%, transparent);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .wb-btn-header:hover:not(:disabled) {
   background-color: var(--brand-navy-hover);
-  border-color: var(--brand-mint);
+  border-color: var(--brand-highlight);
 }
 
 .wb-tab {
@@ -232,7 +259,7 @@ body {
 
 .wb-tab-active {
   color: var(--brand-primary);
-  border-bottom-color: var(--brand-primary);
+  border-bottom-color: var(--brand-accent);
   background-color: var(--bg-surface);
 }
 
@@ -243,8 +270,8 @@ body {
 }
 
 .wb-choice-row:hover {
-  border-color: var(--brand-secondary);
-  background-color: var(--bg-surface-subtle);
+  border-color: var(--brand-accent);
+  background-color: var(--brand-card-hover);
 }
 
 .wb-choice-row-selected {
@@ -261,7 +288,7 @@ body {
 }
 
 .wb-input-number:hover {
-  border-color: var(--brand-secondary);
+  border-color: var(--brand-accent);
 }
 
 .wb-input-number:focus {
@@ -294,8 +321,10 @@ body {
   color: var(--status-harm-text);
 }
 
-.wb-text-mint {
-  color: var(--brand-mint);
+/* Highlight utility — strictly for dark --brand-ink / --brand-primary surfaces ONLY */
+.wb-header .wb-text-mint,
+.wb-header .wb-text-highlight-on-dark {
+  color: var(--brand-highlight);
 }
 
 /* Modal & Slide-Over Drawer Surfaces */
@@ -325,5 +354,6 @@ body {
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

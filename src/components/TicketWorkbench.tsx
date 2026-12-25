@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowLeft, BookOpen, Compass, RotateCcw, X } from 'lucide-react';
 import {
   createInitialPersistedState,
+  hasStage2DraftInput,
   type PersistedTicketState,
   type TicketCartridge,
   type TicketSubmission,
@@ -20,16 +21,10 @@ import { CaseBriefingModal } from './CaseBriefingModal';
 import { AuTermsDrawer } from './AuTermsDrawer';
 
 function isDraftBlank(draft: TicketSubmission): boolean {
-  const hasConfigValue = Object.values(draft.stage2.configValues).some(
-    (val) => val !== null && val !== undefined,
-  );
-  const hasSequenceValue = draft.stage2.sequenceOrder.some((val) => val !== null);
-
   return (
     draft.stage1.disposition === null &&
     draft.stage1.selectedDefectIds.length === 0 &&
-    !hasConfigValue &&
-    !hasSequenceValue &&
+    !hasStage2DraftInput(draft.stage2) &&
     draft.stage3.recipient === null &&
     draft.stage3.boundaryRuleId === null &&
     draft.stage3.selectedFactIds.length === 0

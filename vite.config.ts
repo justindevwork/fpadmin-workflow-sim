@@ -28,9 +28,12 @@ export default defineConfig(() => {
           const isScormTarget = process.env.VITE_BUILD_TARGET === 'scorm';
           const localThemePath = path.resolve(__dirname, 'src/styles/theme.scorm.local.css');
           if (isScormTarget && fs.existsSync(localThemePath)) {
-            return "import '/src/styles/theme.scorm.local.css';";
+            const content = fs.readFileSync(localThemePath, 'utf8').trim();
+            if (content.length > 0) {
+              return "import '/src/styles/theme.scorm.local.css';";
+            }
           }
-          return 'export {};';
+          return "import '/src/styles/theme.portfolio.css';";
         },
       },
       // Copies src/assets into dist/ so root-relative URLs still resolve

@@ -1,18 +1,27 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, Clock, FileCheck2, ShieldCheck } from 'lucide-react';
 import { TICKET_CARTRIDGES, WORKBENCH_MANIFEST } from '../data';
 import type { RuntimeStore } from '../storage/runtimeStore';
 import { AuTermsDrawer } from './AuTermsDrawer';
 
+// Strictly tree-shaken out of SCORM builds (VITE_BUILD_TARGET=scorm)
+const LazyPortfolioHubExtras =
+  import.meta.env.VITE_BUILD_TARGET !== 'scorm'
+    ? lazy(() => import('../features/portfolio/PortfolioHubExtras'))
+    : null;
+
 interface TicketHubProps {
   runtimeStore: RuntimeStore;
   onSelectTicket: (ticketId: string) => void;
+  onOpenCapstone?: () => void;
 }
 
-export function TicketHub({ runtimeStore, onSelectTicket }: TicketHubProps) {
+export function TicketHub({ runtimeStore, onSelectTicket, onOpenCapstone }: TicketHubProps) {
   const [isGlossaryOpen, setIsGlossaryOpen] = useState(false);
+  const [refreshTick, setRefreshTick] = useState(0);
 
   const cards = useMemo(() => {
+    void refreshTick;
     return WORKBENCH_MANIFEST.tickets.map((meta) => {
       const cartridge = TICKET_CARTRIDGES[meta.id];
       const summary = cartridge
@@ -25,7 +34,7 @@ export function TicketHub({ runtimeStore, onSelectTicket }: TicketHubProps) {
         summary,
       };
     });
-  }, [runtimeStore]);
+  }, [runtimeStore, refreshTick]);
 
   const passedCount = cards.filter((c) => c.summary.bestPassed).length;
 
@@ -70,9 +79,10 @@ export function TicketHub({ runtimeStore, onSelectTicket }: TicketHubProps) {
                 Australian Financial Planning Admin Practice Cases
               </h2>
               <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                Work through three realistic offshore administration tickets—from initial client
-                onboarding checks to super rollovers and investment implementation QA. Review every
-                document and email against the Office Rules before submitting your action sheet.
+                Work through seven realistic offshore administration tickets—from initial client
+                onboarding and privacy quarantine to product research, insurance application QA, and
+                specialist transfers. Review every document and email against the Office Rules
+                before submitting your action sheet.
               </p>
             </div>
             <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-tint)] px-3.5 py-2.5 text-xs space-y-1 shrink-0">
@@ -101,7 +111,7 @@ export function TicketHub({ runtimeStore, onSelectTicket }: TicketHubProps) {
             return (
               <article
                 key={meta.id}
-                className="wb-pane border rounded-[var(--radius-lg)] flex flex-col justify-between shadow-[var(--shadow-subtle)] overflow-hidden"
+                className="wb-pane wb-card-interactive border rounded-[var(--radius-lg)] flex flex-col justify-between shadow-[var(--shadow-subtle)] overflow-hidden"
               >
                 <div className="p-5 space-y-4">
                   {/* Top Metadata Row */}
@@ -171,6 +181,21 @@ export function TicketHub({ runtimeStore, onSelectTicket }: TicketHubProps) {
             );
           })}
         </section>
+
+        {/* Tier 2 Portfolio Modules (Strictly !isScorm & non-SCORM build) */}
+        {import.meta.env.VITE_BUILD_TARGET !== 'scorm' &&
+          runtimeStore.mode !== 'scorm' &&
+          LazyPortfolioHubExtras &&
+          onOpenCapstone && (
+            <Suspense fallback={null}>
+              <LazyPortfolioHubExtras
+                runtimeStore={runtimeStore}
+                refreshTick={refreshTick}
+                onRefreshHub={() => setRefreshTick((t) => t + 1)}
+                onOpenCapstone={onOpenCapstone}
+              />
+            </Suspense>
+          )}
       </main>
 
       {/* Persistent Neutral Footer */}

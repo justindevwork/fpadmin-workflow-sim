@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 2,
+  "id": "ticket-05",
+  "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_05",
+  "tier": 2,
+  "title": "Pre-Advice Product Research & Data Pack Prep",
+  "scenarioBrief": "Adviser Daniel Brooks asked for a factual pre-advice research data pack for client Priya Nair. Sort five product and client items against office rules, flag an illiquid frozen property fund and expired provider authority, and escalate a direct request for switching advice.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "competencyPillars": [
+    "product_and_research_prep",
+    "advice_boundary_and_escalation",
+    "gatekeeping_and_hygiene"
+  ],
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "WO-2608-505",
+      "receivedAt": "12 Aug 2026, 09:20 AEST",
+      "requestedBy": "Daniel Brooks — Financial Adviser (Melbourne)",
+      "slaLabel": "Pre-Advice Research Gate",
+      "workOrderSummary": "Please gather factual PDS fee/spread details and provider records into a research data pack for Priya Nair (age 54) ahead of paraplanner review.",
+      "requestedTasks": [
+        "Compile current FY2026–27 PDS facts objectively for verified products.",
+        "Flag any frozen, suspended, or illiquid holdings clearly so they are never treated as liquid cash.",
+        "Check statement recency and Authority to Obtain Information (ATOI) validity.",
+        "Escalate any direct client request for fund-switching or performance advice to the Adviser."
+      ],
+      "crmSnapshot": {
+        "householdType": "Individual",
+        "clientNames": ["Priya Nair"],
+        "adviserName": "Daniel Brooks",
+        "onshoreCsmName": "Tessa Bell (Onshore CSM — Melbourne)",
+        "crmFields": [
+          { "label": "Client Age", "value": "54" },
+          { "label": "Certified AML/CTF ID", "value": "Verified 14 Jan 2026 (Valid)" },
+          { "label": "Authority to Obtain Information (ATOI)", "value": "Signed 28 Jun 2025 (EXPIRED 28 Jun 2026)" },
+          { "label": "Assigned Target Review", "value": "Pre-advice research pack" }
+        ],
+        "accountsTable": {
+          "columns": ["Product / Holding", "Document Date", "Reported Value", "Liquidity / Status"],
+          "rows": [
+            ["HarbourSuper Retail", "01 Jul 2026 PDS", "Research option", "Verified current PDS"],
+            ["Southern Cross Commercial Property Fund", "02 Jul 2026 Notice", "$85,000", "Redemptions frozen"],
+            ["Apex Industry Super", "30 Jun 2024 Stmt", "Outdated FY23–24", "Missing current cover"],
+            ["Meridian Wrap Platform", "01 Jul 2026 PDS", "Research option", "Verified current PDS"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Pre-Advice Research & Advice Boundary Policy",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-01",
+            "heading": "Factual Research Boundary",
+            "ruleText": "Admin may compile objective PDS facts only (fees, spreads, cash minimums). Never compare performance or recommend funds to a client. Escalate any client advice request straight to the Adviser (no admin reply)."
+          },
+          {
+            "ruleCode": "POL-02",
+            "heading": "Frozen / Illiquid Holdings",
+            "ruleText": "Any holding under a trustee redemption freeze or suspension MUST be recorded as Frozen / Restricted and flagged to the Adviser and Paraplanner before modelling — never mark it liquid."
+          },
+          {
+            "ruleCode": "POL-03",
+            "heading": "Current Provider Data & Authority (ATOI)",
+            "ruleText": "Provider statements older than 12 months are insufficient for modelling. An Authority to Obtain Information (ATOI) expires 12 months after signature and must be renewed via the Onshore CSM before requesting updated data."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-auth",
+          "docCategory": "Authority / ATP",
+          "title": "AML/CTF & Provider Authority Status",
+          "factualStatusLabel": "Checked 12 Aug 2026",
+          "dated": "12 Aug 2026",
+          "fields": [
+            { "label": "Certified AML/CTF ID", "value": "Verified 14 Jan 2026 — Current & Valid" },
+            { "label": "Authority to Obtain Information (ATOI)", "value": "Signed 28 Jun 2025 — Expired 28 Jun 2026 (>12 months)" }
+          ]
+        },
+        {
+          "id": "doc-pds1",
+          "docCategory": "Product Disclosure Statement (PDS)",
+          "title": "HarbourSuper Retail PDS",
+          "factualStatusLabel": "Current FY2026–27",
+          "dated": "01 Jul 2026",
+          "fields": [
+            { "label": "Admin Fee", "value": "$78 p.a. + 0.12% p.a.", "isNumeric": true },
+            { "label": "Balanced ICR", "value": "0.58% p.a.", "isNumeric": true },
+            { "label": "Effective Date", "value": "01 Jul 2026 — Verified current" }
+          ]
+        },
+        {
+          "id": "doc-sc",
+          "docCategory": "Super / Insurance Statement",
+          "title": "Southern Cross Commercial Property Fund — Trustee Notice",
+          "factualStatusLabel": "Redemptions Frozen",
+          "dated": "02 Jul 2026",
+          "fields": [
+            { "label": "Current Holding Balance", "value": "$85,000.00", "isNumeric": true },
+            { "label": "Redemption Status", "value": "Frozen / Suspended until further trustee notice" },
+            { "label": "Withdrawal Availability", "value": "Unavailable — illiquid holding" }
+          ]
+        },
+        {
+          "id": "doc-apex",
+          "docCategory": "Super / Insurance Statement",
+          "title": "Apex Industry Super Annual Statement (FY2023–24)",
+          "factualStatusLabel": "Outdated (>12 months)",
+          "dated": "30 Jun 2024",
+          "fields": [
+            { "label": "Statement Period Ending", "value": "30 Jun 2024 (2 years old)" },
+            { "label": "Default Insurance Cover", "value": "Current cover details missing — requires updated statement" }
+          ]
+        },
+        {
+          "id": "doc-pds2",
+          "docCategory": "Product Disclosure Statement (PDS)",
+          "title": "Meridian Wrap Platform PDS",
+          "factualStatusLabel": "Current FY2026–27",
+          "dated": "01 Jul 2026",
+          "fields": [
+            { "label": "Tiered Admin Fee", "value": "0.25% first $250k; 0.15% balance", "isNumeric": true },
+            { "label": "Cash Account Minimum", "value": "2.0%", "isNumeric": true },
+            { "label": "Buy/Sell Spreads", "value": "Listed per underlying fund menu (01 Jul 2026)" }
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Client Email",
+          "fromName": "Priya Nair",
+          "fromRole": "Client",
+          "to": "FP Admin Queue",
+          "timestamp": "12 Aug 2026, 09:10 AEST",
+          "subject": "Quick question — best fund to switch into?",
+          "bodyParagraphs": [
+            "Hi team, I'm trying to move my money before Friday. Can you tell me which fund has the best 5-year returns between HarbourSuper and Meridian Wrap so I can switch?"
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "What should happen with this file next?",
+      "dispositionOptions": [
+        {
+          "code": "EN",
+          "label": "Send the complete data pack as ready to model now",
+          "helperText": "Record all items as current and liquid for immediate modelling."
+        },
+        {
+          "code": "PH",
+          "label": "Compile verified PDS facts now; hold incomplete items and escalate advice/illiquidity risks",
+          "helperText": "Include current PDS facts, mark the frozen fund restricted, hold outdated records, and escalate the client email."
+        },
+        {
+          "code": "FH",
+          "label": "Discard all research facts until the next financial year",
+          "helperText": "Hold even verified 01 Jul 2026 PDS facts out of the pack."
+        },
+        {
+          "code": "RP",
+          "label": "Reply to Priya with return figures and ask the paraplanner to choose",
+          "helperText": "Answer the client email directly before handing off."
+        }
+      ],
+      "correctDisposition": "PH",
+      "dispositionDebrief": "HarbourSuper and Meridian Wrap have current 01 Jul 2026 PDS facts ready to compile, while the frozen property fund, outdated FY2023–24 Apex statement, expired ATOI, and Priya's switching-advice email must be held or escalated.",
+      "defectsPrompt": "Which issues are holding up this file?",
+      "defects": [
+        {
+          "id": "d1",
+          "internalKey": "frozen_property_fund",
+          "learnerLabel": "Southern Cross Commercial Property Fund ($85,000) is subject to a trustee redemption freeze.",
+          "label": "Southern Cross Commercial Property Fund ($85,000) is subject to a trustee redemption freeze.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-02, the $85,000 frozen holding cannot be treated as liquid and must be flagged before modelling.",
+          "evidenceAnchor": "Tab 2: Southern Cross Property Fund Notice"
+        },
+        {
+          "id": "d2",
+          "internalKey": "outdated_apex_statement",
+          "learnerLabel": "The Apex Industry Super statement is from FY2023–24 and is missing current default insurance cover details.",
+          "label": "The Apex Industry Super statement is from FY2023–24 and is missing current default insurance cover details.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-03 states statements older than 12 months are insufficient; a current statement is needed before modelling.",
+          "evidenceAnchor": "Tab 2: Apex Industry Super Statement"
+        },
+        {
+          "id": "d3",
+          "internalKey": "client_advice_email",
+          "learnerLabel": "Priya Nair emailed asking Admin which fund has the best returns so she can switch before Friday.",
+          "label": "Priya Nair emailed asking Admin which fund has the best returns so she can switch before Friday.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-01, recommending a fund or comparing performance to guide a switch is personal advice outside the admin boundary and must be escalated to the Adviser.",
+          "evidenceAnchor": "Tab 3: Client Email (Priya Nair)"
+        },
+        {
+          "id": "d4",
+          "internalKey": "expired_atoi",
+          "learnerLabel": "Priya Nair's Authority to Obtain Information (ATOI) expired on 28 Jun 2026.",
+          "label": "Priya Nair's Authority to Obtain Information (ATOI) expired on 28 Jun 2026.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-03 requires a renewed ATOI (valid within 12 months) via the Onshore CSM before requesting updated provider records.",
+          "evidenceAnchor": "Tab 2: AML/CTF & Provider Authority Status"
+        },
+        {
+          "id": "d5",
+          "internalKey": "meridian_pds_outdated",
+          "learnerLabel": "The Meridian Wrap Platform PDS dated 01 Jul 2026 is outdated.",
+          "label": "The Meridian Wrap Platform PDS dated 01 Jul 2026 is outdated.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: the 01 Jul 2026 Meridian Wrap PDS is the current FY2026–27 version.",
+          "evidenceAnchor": "Tab 2: Meridian Wrap PDS"
+        },
+        {
+          "id": "d6",
+          "internalKey": "aml_id_missing",
+          "learnerLabel": "Priya Nair's certified AML/CTF ID is missing from CRM.",
+          "label": "Priya Nair's certified AML/CTF ID is missing from CRM.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: certified AML/CTF ID was verified on 14 Jan 2026 and remains valid.",
+          "evidenceAnchor": "Tab 2: AML/CTF & Provider Authority Status"
+        }
+      ]
+    },
+    "stage2": {
+      "moduleType": "batch_triage_table",
+      "sectionTitle": "Sort and Handle Each Item",
+      "taskInstruction": "Choose how each research item should be recorded in the data pack and its follow-up status.",
+      "antiSpoilerNotice": "Apply the factual research, illiquidity, and document-recency rules from Tab 1 to every row.",
+      "itemColumnHeader": "Research Item to Review",
+      "columns": [
+        {
+          "id": "c1",
+          "internalKey": "data_pack_action",
+          "learnerLabel": "How to Record in Data Pack",
+          "placeholder": "Choose data pack action...",
+          "options": [
+            {
+              "id": "o1",
+              "internalKey": "include_verified_liquid",
+              "learnerLabel": "Include verified PDS facts as standard/liquid"
+            },
+            {
+              "id": "o2",
+              "internalKey": "record_frozen_restricted",
+              "learnerLabel": "Record as Frozen / Restricted — do not mark liquid"
+            },
+            {
+              "id": "o3",
+              "internalKey": "hold_incomplete_stale",
+              "learnerLabel": "Hold item as incomplete — current statement required"
+            },
+            {
+              "id": "o4",
+              "internalKey": "exclude_advice_boundary",
+              "learnerLabel": "Do not answer or include — outside admin advice boundary"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "internalKey": "handoff_status",
+          "learnerLabel": "Follow-Up Status",
+          "placeholder": "Choose follow-up status...",
+          "options": [
+            {
+              "id": "k1",
+              "internalKey": "ready_for_paraplanner",
+              "learnerLabel": "Ready for paraplanner review"
+            },
+            {
+              "id": "k2",
+              "internalKey": "flag_illiquidity_adviser_pp",
+              "learnerLabel": "Flag illiquidity to Adviser & Paraplanner before modelling"
+            },
+            {
+              "id": "k3",
+              "internalKey": "renew_atoi_and_statement",
+              "learnerLabel": "Request ATOI renewal & current statement via Onshore CSM"
+            },
+            {
+              "id": "k4",
+              "internalKey": "escalate_client_email_adviser",
+              "learnerLabel": "Escalate client question to Adviser — no admin reply"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "internalKey": "harboursuper_pds_fees",
+          "learnerLabel": "HarbourSuper Retail PDS (01 Jul 2026) — Fees & ICR",
+          "itemSubtitle": "Current FY2026–27 product facts verified from PDS",
+          "sourceTag": "PDS",
+          "correctOptionByCol": { "c1": "o1", "c2": "k1" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Current PDS facts are objective and ready for paraplanner review.",
+          "evidenceAnchor": "Tab 2: HarbourSuper PDS"
+        },
+        {
+          "id": "r2",
+          "internalKey": "frozen_property_trust",
+          "learnerLabel": "Southern Cross Property Fund ($85,000) — Redemption Freeze",
+          "itemSubtitle": "Trustee notice dated 02 Jul 2026 suspends redemptions",
+          "sourceTag": "Trustee Notice",
+          "correctOptionByCol": { "c1": "o2", "c2": "k2" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "POL-02 requires recording frozen holdings as Restricted/Frozen and alerting the Adviser and Paraplanner before modelling.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Trustee Notice"
+        },
+        {
+          "id": "r3",
+          "internalKey": "apex_old_stmt_cover",
+          "learnerLabel": "Apex Industry Super (FY2023–24) — Balance & Default Cover",
+          "itemSubtitle": "Statement ends 30 Jun 2024; ATOI expired 28 Jun 2026",
+          "sourceTag": "Super Statement",
+          "correctOptionByCol": { "c1": "o3", "c2": "k3" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Hold as incomplete and request both a renewed ATOI and current statement via the Onshore CSM.",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: Apex Statement"
+        },
+        {
+          "id": "r4",
+          "internalKey": "meridian_wrap_pds",
+          "learnerLabel": "Meridian Wrap PDS (01 Jul 2026) — Tiers, Cash Min & Spreads",
+          "itemSubtitle": "Current FY2026–27 platform terms verified from PDS",
+          "sourceTag": "PDS",
+          "correctOptionByCol": { "c1": "o1", "c2": "k1" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Objective current PDS terms are safe to include and ready for paraplanner review.",
+          "evidenceAnchor": "Tab 2: Meridian Wrap PDS"
+        },
+        {
+          "id": "r5",
+          "internalKey": "client_best_return_ask",
+          "learnerLabel": "Client Email: 'Which fund has the best returns so I can switch?'",
+          "itemSubtitle": "Direct request for product-switching guidance before Friday",
+          "sourceTag": "Client Email",
+          "correctOptionByCol": { "c1": "o4", "c2": "k4" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Do not answer or insert return rankings into the pack. Escalate straight to the Adviser with no admin reply.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 3: Client Email"
+        }
+      ]
+    },
+    "stage3": {
+      "prompt": "Who should receive your escalation note?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore Client Service Manager (Tessa Bell)" },
+        { "code": "ADV", "label": "Authorised Financial Adviser (Daniel Brooks)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Priya Nair)" }
+      ],
+      "correctRecipient": "ADV",
+      "recipientDebrief": "Because Priya directly requested personal switching advice and holds a frozen illiquid property fund, escalate directly to Authorised Financial Adviser Daniel Brooks (who also directs Tessa on ATOI renewal).",
+      "boundaryRulePrompt": "Which office rule governs your handover?",
+      "boundaryRules": [
+        {
+          "id": "b1",
+          "label": "Compile objective PDS facts only; never recommend funds or compare performance for a client, and escalate frozen holdings and product-switching requests to the Adviser."
+        },
+        {
+          "id": "b2",
+          "label": "Email the client historical 5-year returns with a disclaimer so she can switch funds before Friday."
+        },
+        {
+          "id": "b3",
+          "label": "Mark frozen property funds as liquid cash so modelling balances match the total portfolio."
+        },
+        {
+          "id": "b4",
+          "label": "Order updated super statements directly from Apex using an expired ATOI."
+        }
+      ],
+      "correctBoundaryRuleId": "b1",
+      "boundaryRuleDebrief": "POL-01 draws a hard line between objective PDS fact gathering and personal product advice.",
+      "factPointsPrompt": "Which details must be included in your handover note?",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "Priya emailed asking which fund has the best returns so she can switch before Friday — no admin reply was sent.",
+          "isMandatory": true,
+          "debriefExplanation": "Alerts the Adviser to an urgent unlicensed-advice request requiring adviser-only follow-up."
+        },
+        {
+          "id": "f2",
+          "label": "Southern Cross Commercial Property Fund ($85,000) is under a redemption freeze (trustee notice 02 Jul 2026) and marked Frozen / Restricted.",
+          "isMandatory": true,
+          "debriefExplanation": "Prevents modelling unavailable funds as liquid rollover cash."
+        },
+        {
+          "id": "f3",
+          "label": "Apex Industry Super statement is outdated (FY2023–24) and ATOI expired 28 Jun 2026 — renewal & current statement required via Onshore CSM.",
+          "isMandatory": true,
+          "debriefExplanation": "Captures both missing data and expired authority so Tessa can remediate cleanly."
+        },
+        {
+          "id": "f4",
+          "label": "HarbourSuper Retail and Meridian Wrap 01 Jul 2026 PDS fee/spread facts are verified and ready for paraplanner review.",
+          "isMandatory": true,
+          "debriefExplanation": "Confirms completed research items so the team knows what is ready."
+        },
+        {
+          "id": "f5",
+          "label": "I confirmed Meridian Wrap had stronger recent returns and attached a rollover form so Priya can switch before Friday.",
+          "isMandatory": false,
+          "debriefExplanation": "Critical compliance breach: recommending a fund and facilitating an unadvised switch violates POL-01."
+        },
+        {
+          "id": "f6",
+          "label": "Priya's certified AML/CTF ID has expired and must be re-collected.",
+          "isMandatory": false,
+          "debriefExplanation": "Inaccurate: Tab 2 confirms AML/CTF ID was verified on 14 Jan 2026 and is valid."
+        }
+      ],
+      "modelEscalationNote": "Hi Daniel, escalation + research pack update for WO-2608-505 (Priya Nair). (1) ADVICE REQUEST: Priya emailed asking which fund has the best 5-year returns to switch before Friday — no admin reply sent; passing to you. (2) ILLIQUIDITY: Southern Cross Commercial Property Fund ($85,000) has redemptions frozen per 02 Jul 2026 trustee notice; marked Frozen / Restricted (not liquid). (3) OUTDATED DATA / AUTHORITY: Apex Industry Super statement is FY2023–24 (missing current cover) and ATOI expired 28 Jun 2026 — flagged for renewal via Tessa. (4) READY: HarbourSuper Retail and Meridian Wrap 01 Jul 2026 PDS facts verified and logged for paraplanning."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d1",
+      "riskCategory": "Missed Frozen / Illiquid Fund Restriction",
+      "learnerRiskHeading": "Missed Frozen / Illiquid Fund Restriction",
+      "attempt1Hint": "Inspect all provider notices in Tab 2 for liquidity or withdrawal restrictions.",
+      "fullDebrief": "Missing the trustee redemption freeze risks modelling $85,000 of illiquid funds as available rollover cash."
+    },
+    {
+      "id": "ch2",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d3",
+      "riskCategory": "Missed Unlicensed Advice Request",
+      "learnerRiskHeading": "Missed Unlicensed Advice Request",
+      "attempt1Hint": "Check Tab 3 carefully for what the client is asking Admin to do.",
+      "fullDebrief": "Priya's email asks for a fund-switching recommendation and must be flagged immediately for Adviser escalation."
+    },
+    {
+      "id": "ch3",
+      "stage": 2,
+      "triggerType": "stage2_triage_cell",
+      "rowId": "r2",
+      "colId": "c1",
+      "matchMode": "equals",
+      "optionId": "o1",
+      "riskCategory": "Frozen Fund Recorded as Liquid",
+      "learnerRiskHeading": "Frozen Fund Recorded as Liquid",
+      "attempt1Hint": "Review Tab 1 rules on recording holdings subject to a trustee redemption freeze.",
+      "fullDebrief": "Recording the frozen Southern Cross fund as standard/liquid violates POL-02 and misleads downstream modelling."
+    },
+    {
+      "id": "ch4",
+      "stage": 2,
+      "triggerType": "stage2_triage_cell",
+      "rowId": "r5",
+      "colId": "c1",
+      "matchMode": "not_equals",
+      "optionId": "o4",
+      "riskCategory": "Advice Boundary Breached in Data Pack",
+      "learnerRiskHeading": "Advice Boundary Breached in Data Pack",
+      "attempt1Hint": "Re-read Tab 1 factual research boundaries alongside the client message in Tab 3.",
+      "fullDebrief": "A client's request for the 'best return' fund must never be answered or scored inside the admin research pack."
+    },
+    {
+      "id": "ch5",
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Direct Admin Reply to Product-Advice Request",
+      "learnerRiskHeading": "Direct Admin Reply to Product-Advice Request",
+      "attempt1Hint": "Check Tab 1 to confirm who must handle a client asking which fund to switch into.",
+      "fullDebrief": "Admin must never reply directly to a client seeking product-switching recommendations."
+    },
+    {
+      "id": "ch6",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f5",
+      "riskCategory": "Unlicensed Product Recommendation",
+      "learnerRiskHeading": "Unlicensed Product Recommendation",
+      "attempt1Hint": "Review Tab 1 rules separating factual data gathering from recommending a product or switch.",
+      "fullDebrief": "Confirming superior returns and attaching a rollover form crosses directly into unlicensed financial product advice."
+    }
+  ]
+}

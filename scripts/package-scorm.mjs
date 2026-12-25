@@ -9,6 +9,23 @@ const RELEASE_DIR = path.resolve(ROOT_DIR, 'release');
 const VITE_BIN = path.resolve(ROOT_DIR, 'node_modules/vite/bin/vite.js');
 const LOCAL_SCORM_THEME_PATH = path.resolve(ROOT_DIR, 'src/styles/theme.scorm.local.css');
 
+const TIER2_SENTINELS = [
+  'pf-2turn-01',
+  'fp_admin_wb_v2_pf_',
+  'ReviewerPeek',
+  'Load Sample Progress',
+  'CompetencyDashboard',
+];
+
+const PORTFOLIO_BRAND_HEX_PATTERNS = [
+  /#43307a\b/i,
+  /#6d4cc2\b/i,
+  /#fde68a\b/i,
+];
+
+const SENTINEL_SCAN_EXTS = new Set(['.html', '.js', '.css', '.json']);
+const BRAND_SCAN_EXTS = new Set(['.html', '.js', '.css']);
+
 const SINGLE_SCO_PACKAGES = [
   {
     ticketId: 'ticket-01',
@@ -41,6 +58,46 @@ const SINGLE_SCO_PACKAGES = [
     title: 'Level 3 Advanced — Investment Account Setup, Ongoing Fees & Direct Client Email',
   },
   {
+    ticketId: 'ticket-04',
+    demoHub: false,
+    masteryScore: null,
+    zipName: 'au-fp-admin-wb-v2-ticket-04.zip',
+    manifestId: 'AU_FP_ADMIN_WB_V2_TICKET_04',
+    orgId: 'ORG_AU_FP_ADMIN_WB_V2_TICKET_04',
+    itemId: 'ITEM_AU_FP_ADMIN_WB_V2_TICKET_04',
+    title: 'Level 1 Foundational — Document Filing, Naming Hygiene & Wrong-Client PII Quarantine',
+  },
+  {
+    ticketId: 'ticket-05',
+    demoHub: false,
+    masteryScore: null,
+    zipName: 'au-fp-admin-wb-v2-ticket-05.zip',
+    manifestId: 'AU_FP_ADMIN_WB_V2_TICKET_05',
+    orgId: 'ORG_AU_FP_ADMIN_WB_V2_TICKET_05',
+    itemId: 'ITEM_AU_FP_ADMIN_WB_V2_TICKET_05',
+    title: 'Level 2 Intermediate — Pre-Advice Product Research & Data Pack Prep',
+  },
+  {
+    ticketId: 'ticket-06',
+    demoHub: false,
+    masteryScore: null,
+    zipName: 'au-fp-admin-wb-v2-ticket-06.zip',
+    manifestId: 'AU_FP_ADMIN_WB_V2_TICKET_06',
+    orgId: 'ORG_AU_FP_ADMIN_WB_V2_TICKET_06',
+    itemId: 'ITEM_AU_FP_ADMIN_WB_V2_TICKET_06',
+    title: 'Level 2 Intermediate — Investment & Retail Insurance Application QA',
+  },
+  {
+    ticketId: 'ticket-07',
+    demoHub: false,
+    masteryScore: null,
+    zipName: 'au-fp-admin-wb-v2-ticket-07.zip',
+    manifestId: 'AU_FP_ADMIN_WB_V2_TICKET_07',
+    orgId: 'ORG_AU_FP_ADMIN_WB_V2_TICKET_07',
+    itemId: 'ITEM_AU_FP_ADMIN_WB_V2_TICKET_07',
+    title: 'Level 3 Advanced — Specialist Lodgments (Off-Market ASX Transfer & Investment Bond Top-Up)',
+  },
+  {
     ticketId: null,
     demoHub: true,
     masteryScore: null,
@@ -48,7 +105,7 @@ const SINGLE_SCO_PACKAGES = [
     manifestId: 'AU_FP_ADMIN_WB_V1_HUB_DEMO',
     orgId: 'ORG_AU_FP_ADMIN_WB_V1_HUB_DEMO',
     itemId: 'ITEM_AU_FP_ADMIN_WB_V1_HUB_DEMO',
-    title: 'AU FP Admin Operations Workbench — Trainer Walkthrough Hub (All 3 Cases)',
+    title: 'AU FP Admin Operations Workbench — Trainer Walkthrough Hub (All 7 Cases)',
   },
 ];
 
@@ -111,7 +168,10 @@ function validateManifestXml(xml, pkg, distFiles) {
   if (xml.includes('scormType=')) {
     throw new Error(`Manifest for ${pkg.zipName} contains non-compliant camelCase scormType=.`);
   }
-  if (pkg.masteryScore !== null && !xml.includes(`<adlcp:masteryscore>${pkg.masteryScore}</adlcp:masteryscore>`)) {
+  if (
+    pkg.masteryScore !== null &&
+    !xml.includes(`<adlcp:masteryscore>${pkg.masteryScore}</adlcp:masteryscore>`)
+  ) {
     throw new Error(`Manifest for ${pkg.zipName} missing masteryscore ${pkg.masteryScore}.`);
   }
   if (pkg.masteryScore === null && xml.includes('adlcp:masteryscore')) {
@@ -146,15 +206,56 @@ function verifyRelativeAssetPaths(stageDir) {
   }
 }
 
+function scanDirForTier2Sentinels(stageDir) {
+  const relFiles = collectBuildFiles(stageDir, stageDir, IGNORED_FILES);
+  const violations = [];
+
+  for (const rel of relFiles) {
+    const ext = path.extname(rel).toLowerCase();
+    if (!SENTINEL_SCAN_EXTS.has(ext)) continue;
+    const content = fs.readFileSync(path.join(stageDir, rel), 'utf-8');
+    for (const sentinel of TIER2_SENTINELS) {
+      if (content.includes(sentinel)) {
+        violations.push(`${rel}: leaked Tier 2 sentinel "${sentinel}"`);
+      }
+    }
+  }
+
+  if (violations.length > 0) {
+    throw new Error(`Tier 2 sentinel leak check failed:\n${violations.join('\n')}`);
+  }
+}
+
+function scanDirForPortfolioBrandLeaks(stageDir) {
+  const relFiles = collectBuildFiles(stageDir, stageDir, IGNORED_FILES);
+  const violations = [];
+
+  for (const rel of relFiles) {
+    const ext = path.extname(rel).toLowerCase();
+    if (!BRAND_SCAN_EXTS.has(ext)) continue;
+    const content = fs.readFileSync(path.join(stageDir, rel), 'utf-8');
+    for (const pattern of PORTFOLIO_BRAND_HEX_PATTERNS) {
+      if (pattern.test(content)) {
+        violations.push(`${rel}: leaked portfolio brand hex matching ${pattern}`);
+      }
+    }
+  }
+
+  if (violations.length > 0) {
+    throw new Error(`Branded SCORM dual-brand isolation check failed:\n${violations.join('\n')}`);
+  }
+}
+
 function main() {
   if (!fs.existsSync(VITE_BIN)) {
     throw new Error(`Vite CLI not found at ${VITE_BIN}. Run npm install first.`);
   }
 
   const requireBrand = process.argv.includes('--require-brand');
-  const hasLocalScormTheme =
-    fs.existsSync(LOCAL_SCORM_THEME_PATH) &&
-    fs.readFileSync(LOCAL_SCORM_THEME_PATH, 'utf-8').trim().length > 0;
+  const rawLocalTheme = fs.existsSync(LOCAL_SCORM_THEME_PATH)
+    ? fs.readFileSync(LOCAL_SCORM_THEME_PATH, 'utf-8').trim()
+    : '';
+  const hasLocalScormTheme = rawLocalTheme.length > 0;
 
   if (requireBrand && !hasLocalScormTheme) {
     console.error(
@@ -164,11 +265,19 @@ function main() {
     process.exit(1);
   }
 
+  if (hasLocalScormTheme && /^(?:---|##\s|```)/m.test(rawLocalTheme)) {
+    console.error(
+      `[FAIL] ${LOCAL_SCORM_THEME_PATH} contains stray markdown wrapper lines.`,
+    );
+    console.log('\nSTATUS: FAIL | Failed: 1 | Total: 0');
+    process.exit(1);
+  }
+
   console.log(
     `SCORM Theme Mode: ${
       hasLocalScormTheme
         ? 'Branded override active (src/styles/theme.scorm.local.css)'
-        : 'Neutral fallback (theme.scorm.local.css not present)'
+        : 'Portfolio fallback (theme.scorm.local.css not present)'
     }`,
   );
 
@@ -206,6 +315,10 @@ function main() {
 
       verifyRelativeAssetPaths(stageDir);
       scanDirForExternalCdns(stageDir);
+      scanDirForTier2Sentinels(stageDir);
+      if (requireBrand) {
+        scanDirForPortfolioBrandLeaks(stageDir);
+      }
 
       const distFiles = collectBuildFiles(stageDir, stageDir, IGNORED_FILES);
       const manifestXml = buildSingleScoManifestXml(pkg, distFiles);

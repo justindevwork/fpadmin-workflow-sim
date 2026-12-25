@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 2,
+  "id": "ticket-07",
+  "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_07",
+  "tier": 3,
+  "title": "Specialist Lodgments (Off-Market ASX Transfer & Investment Bond Top-Up)",
+  "scenarioBrief": "Audit two specialist lodgment packs for Claire Mercer before submission: an Off-Market ASX in-specie share transfer (checking beneficial ownership/CGT parity, active DRP, and historical cost base) and a Year 4 Investment Bond top-up against the s26AH 125% rule.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "competencyPillars": [
+    "specialist_lodgments",
+    "application_and_insurance_qa",
+    "advice_boundary_and_escalation"
+  ],
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "WO-2608-707",
+      "receivedAt": "20 Aug 2026, 09:00 AEST",
+      "requestedBy": "Andrew Cho — Senior Financial Adviser (Sydney)",
+      "slaLabel": "Specialist Pre-Lodgment Audit",
+      "workOrderSummary": "Please audit two draft specialist lodgments for Claire Mercer (individual; spouse David Mercer): an off-market ASX CBA share transfer into her Meridian Wrap and a Year 4 Investment Bond top-up.",
+      "requestedTasks": [
+        "Confirm transferor and transferee beneficial ownership match on the Off-Market Transfer (OMT) form.",
+        "Verify any active Dividend Reinvestment Plan (DRP) and historical parcel cost base records.",
+        "Validate the Year 4 Investment Bond contribution against the s26AH 125% limit.",
+        "Hold any defective specialist lodgment and escalate revised client requests to the Adviser."
+      ],
+      "crmSnapshot": {
+        "householdType": "Individual",
+        "clientNames": ["Claire Mercer"],
+        "adviserName": "Andrew Cho",
+        "onshoreCsmName": "Chloe Adams (Onshore CSM — Sydney)",
+        "crmFields": [
+          { "label": "Spouse (Not on Transfer SOA)", "value": "David Mercer" },
+          { "label": "Approved SOA OMT Instruction", "value": "No-CGT in-specie transfer: Claire Mercer (Individual) to Claire Mercer Wrap" },
+          { "label": "CBA Record Date (Ex-Dividend)", "value": "26 Aug 2026" },
+          { "label": "Year 4 Investment Bond Window", "value": "14 Aug 2026 – 13 Aug 2027" }
+        ],
+        "accountsTable": {
+          "columns": ["Holding / Policy", "Identifier", "Key Figure", "Policy Detail"],
+          "rows": [
+            ["CBA Shares (ASX)", "SRN I009482104", "1,250 shares", "DRP Active; 2019 avg $74.20"],
+            ["Investment Bond", "IB-884120", "Year 3 = $20,000", "Max Year 4 (125%) = $25,000"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Specialist Lodgments Policy (OMT & Investment Bonds)",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-01",
+            "heading": "OMT Beneficial Ownership & CGT Parity",
+            "ruleText": "An in-specie Off-Market Transfer intended to preserve CGT continuity MUST have identical transferor and transferee names and beneficial ownership. Moving from Individual to Joint changes beneficial ownership and triggers a CGT event."
+          },
+          {
+            "ruleCode": "POL-02",
+            "heading": "Active DRP & Historical Cost Base",
+            "ruleText": "Any active Dividend Reinvestment Plan (DRP) must be cancelled before an imminent ex-dividend record date prior to transfer, and historical parcel acquisition dates and cost base must be attached to avoid corrupting wrap CGT records."
+          },
+          {
+            "ruleCode": "POL-03",
+            "heading": "Investment Bond 125% Rule (s26AH)",
+            "ruleText": "Annual Investment Bond top-ups may not exceed 125% of the prior policy year's contribution (Year 3 $20,000 × 125% = $25,000 max for Year 4). Exceeding 125% resets the entire bond's 10-year tax-paid clock. Escalate any client request above the cap straight to the Adviser."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-reg",
+          "docCategory": "Registry / Transfer Form",
+          "title": "Share Registry Holding Statement (CBA)",
+          "factualStatusLabel": "Current — Aug 2026",
+          "dated": "18 Aug 2026",
+          "fields": [
+            { "label": "Registered Holder", "value": "Claire Mercer (Individual)" },
+            { "label": "SRN / Stock / Units", "value": "SRN I009482104 · CBA · 1,250 shares" },
+            { "label": "DRP Election", "value": "Active (ex-dividend record date 26 Aug 2026)" },
+            { "label": "Historical Cost Base (2019)", "value": "Avg $74.20 per share (2019 parcel dates)", "isNumeric": true }
+          ]
+        },
+        {
+          "id": "doc-bond",
+          "docCategory": "Investment Bond Statement",
+          "title": "Investment Bond Annual Statement (IB-884120)",
+          "factualStatusLabel": "Policy Year 4",
+          "dated": "14 Aug 2026",
+          "fields": [
+            { "label": "Policy Owner", "value": "Claire Mercer" },
+            { "label": "Policy Year 4 Window", "value": "14 Aug 2026 – 13 Aug 2027" },
+            { "label": "Year 3 Contribution", "value": "$20,000.00", "isNumeric": true },
+            { "label": "125% Maximum Year 4 Top-Up", "value": "$25,000.00", "isNumeric": true }
+          ]
+        },
+        {
+          "id": "doc-draft",
+          "docCategory": "Application Form Summary",
+          "title": "Draft Specialist Lodgment Pack",
+          "factualStatusLabel": "Ready for Audit",
+          "dated": "20 Aug 2026",
+          "fields": [
+            { "label": "OMT Transferee", "value": "David & Claire Mercer (Joint) — 'No CGT Change'" },
+            { "label": "OMT DRP Check", "value": "Marked 'Cancellation Not Required'" },
+            { "label": "OMT Cost Base", "value": "Blank ('Use Transfer Date Market Value')" },
+            { "label": "Investment Bond Year 4 Top-Up", "value": "$30,000.00", "isNumeric": true },
+            { "label": "OMT Registry Details", "value": "SRN I009482104 · CBA · 1,250 shares" },
+            { "label": "Bond Policy Details", "value": "IB-884120 · Claire Mercer · Year 4" }
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Client Email",
+          "fromName": "Claire Mercer",
+          "fromRole": "Client",
+          "to": "FP Admin Queue",
+          "timestamp": "20 Aug 2026, 08:45 AEST",
+          "subject": "Bump my Investment Bond top-up to $30,000",
+          "bodyParagraphs": [
+            "Hi team, I got an unexpected bonus this week. Please bump my Year 4 Investment Bond BPAY top-up from $25,000 to $30,000 today."
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "What should happen with this file next?",
+      "dispositionOptions": [
+        {
+          "code": "EN",
+          "label": "Process both specialist lodgments and the $30,000 BPAY today",
+          "helperText": "Lodge the draft OMT and the bumped Year 4 top-up as requested."
+        },
+        {
+          "code": "PH",
+          "label": "Lodge the OMT now and hold only the Investment Bond top-up",
+          "helperText": "Submit the share transfer before fixing DRP, ownership, or cost base."
+        },
+        {
+          "code": "FH",
+          "label": "Stop both lodgments until tax, ownership, and settlement defects are resolved",
+          "helperText": "Hold both the OMT and the bond top-up and escalate to the Adviser."
+        },
+        {
+          "code": "RP",
+          "label": "Sell the 1,250 CBA shares to cash instead of transferring",
+          "helperText": "Liquidate the holding without Adviser instruction."
+        }
+      ],
+      "correctDisposition": "FH",
+      "dispositionDebrief": "Both specialist lodgments carry serious tax and settlement defects: the OMT changes beneficial ownership (triggering CGT), skips DRP cancellation, and omits 2019 cost base; the $30,000 bond top-up breaches the $25,000 s26AH 125% cap.",
+      "defectsPrompt": "Which issues are holding up this file?",
+      "defects": [
+        {
+          "id": "d1",
+          "internalKey": "omt_joint_cgt_breach",
+          "learnerLabel": "The OMT lists David & Claire Mercer (Joint) as transferee instead of Claire Mercer (Individual), triggering an unintended CGT event.",
+          "label": "The OMT lists David & Claire Mercer (Joint) as transferee instead of Claire Mercer (Individual), triggering an unintended CGT event.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-01 states Individual-to-Joint alters beneficial ownership and breaks CGT continuity.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 2: Draft Lodgment Pack"
+        },
+        {
+          "id": "d2",
+          "internalKey": "bond_topup_exceeds_125",
+          "learnerLabel": "The $30,000 Year 4 Investment Bond top-up exceeds the $25,000 s26AH 125% cap and would reset the 10-year tax clock.",
+          "label": "The $30,000 Year 4 Investment Bond top-up exceeds the $25,000 s26AH 125% cap and would reset the 10-year tax clock.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Year 3 was $20,000 so Year 4 max is $25,000 (125%). Exceeding it restarts the 10-year tax-paid period (POL-03).",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: Investment Bond Statement"
+        },
+        {
+          "id": "d3",
+          "internalKey": "drp_active_not_cancelled",
+          "learnerLabel": "Active DRP was marked 'Cancellation Not Required' despite an imminent 26 Aug 2026 ex-dividend record date.",
+          "label": "Active DRP was marked 'Cancellation Not Required' despite an imminent 26 Aug 2026 ex-dividend record date.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-02 requires cancelling active DRP elections prior to the record date so stray shares do not miss the transfer.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Registry Statement"
+        },
+        {
+          "id": "d4",
+          "internalKey": "missing_2019_cost_base",
+          "learnerLabel": "Historical 2019 CBA parcel acquisition dates and cost base ($74.20 avg) were left blank on the OMT pack.",
+          "label": "Historical 2019 CBA parcel acquisition dates and cost base ($74.20 avg) were left blank on the OMT pack.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Leaving cost base blank corrupts wrap CGT records with market value instead of actual 2019 cost base (POL-02).",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Registry Statement"
+        },
+        {
+          "id": "d5",
+          "internalKey": "wrong_srn_units",
+          "learnerLabel": "The OMT SRN (I009482104) and unit count (1,250 CBA shares) do not match the registry statement.",
+          "label": "The OMT SRN (I009482104) and unit count (1,250 CBA shares) do not match the registry statement.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: SRN I009482104, stock CBA, and 1,250 shares match the registry statement verbatim.",
+          "evidenceAnchor": "Tab 2: Registry Statement"
+        },
+        {
+          "id": "d6",
+          "internalKey": "bond_still_year_3",
+          "learnerLabel": "Investment Bond IB-884120 is still inside Policy Year 3.",
+          "label": "Investment Bond IB-884120 is still inside Policy Year 3.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: Year 4 window opened 14 Aug 2026 (current date is 20 Aug 2026).",
+          "evidenceAnchor": "Tab 2: Investment Bond Statement"
+        }
+      ]
+    },
+    "stage2": {
+      "moduleType": "form_audit_inspector",
+      "sectionTitle": "Audit Specialist Lodgment Forms",
+      "taskInstruction": "Check each field across the draft OMT and Investment Bond pack against Tab 1 rules and Tab 2 statements.",
+      "antiSpoilerNotice": "All six entries present the same number of possible issue reasons — verify ownership, DRP, cost base, and tax limits carefully.",
+      "passOptionLabel": "Looks good (no issue)",
+      "flagOptionLabel": "Flag an issue",
+      "reasonSelectPlaceholder": "Select what needs fixing...",
+      "items": [
+        {
+          "id": "i1",
+          "internalKey": "omt_transferee_joint",
+          "learnerLabel": "OMT Transferee Name & Ownership",
+          "formSectionLabel": "Off-Market ASX Transfer",
+          "submittedFormValue": "David & Claire Mercer (Joint) — 'No CGT Change'",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 4,
+          "reasonPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a2",
+              "internalKey": "wrong_asx_ticker",
+              "learnerLabel": "ASX ticker should be listed as CBAA instead of CBA"
+            },
+            {
+              "id": "a1",
+              "internalKey": "individual_to_joint_cgt",
+              "learnerLabel": "Individual-to-Joint transfer changes beneficial ownership and triggers a CGT event"
+            },
+            {
+              "id": "a3",
+              "internalKey": "missing_witness_seal",
+              "learnerLabel": "Transferee box requires a company common seal"
+            }
+          ],
+          "debriefExplanation": "POL-01: transferring from Claire Mercer (Individual) to David & Claire Mercer (Joint) changes beneficial ownership and triggers CGT.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 2: SOA"
+        },
+        {
+          "id": "i2",
+          "internalKey": "omt_drp_check_skipped",
+          "learnerLabel": "OMT Dividend Reinvestment Plan (DRP) Check",
+          "formSectionLabel": "Off-Market ASX Transfer",
+          "submittedFormValue": "Marked 'Cancellation Not Required'",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 4,
+          "reasonPoints": 4,
+          "reasonOptions": [
+            {
+              "id": "a1",
+              "internalKey": "active_drp_cancel_first",
+              "learnerLabel": "DRP is Active with an imminent ex-dividend record date and must be cancelled first"
+            },
+            {
+              "id": "a2",
+              "internalKey": "drp_auto_transfers",
+              "learnerLabel": "DRP elections must remain locked during all platform transfers"
+            },
+            {
+              "id": "a3",
+              "internalKey": "missing_dividend_bank",
+              "learnerLabel": "DRP requires a separate NZD bank account on file"
+            }
+          ],
+          "debriefExplanation": "POL-02: DRP is Active and the record date (26 Aug 2026) is imminent. Cancel DRP before transferring to prevent stray shares.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Registry"
+        },
+        {
+          "id": "i3",
+          "internalKey": "omt_cost_base_blank",
+          "learnerLabel": "OMT Historical Cost Base",
+          "formSectionLabel": "Off-Market ASX Transfer",
+          "submittedFormValue": "Blank ('Use Transfer Date Market Value')",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 4,
+          "reasonPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a3",
+              "internalKey": "cost_base_not_needed_cba",
+              "learnerLabel": "Market value must be entered only in USD for ASX banks"
+            },
+            {
+              "id": "a2",
+              "internalKey": "missing_tfn_on_cost_base",
+              "learnerLabel": "Cost base requires the spouse's TFN before lodgment"
+            },
+            {
+              "id": "a1",
+              "internalKey": "missing_2019_parcels_corrupts_cgt",
+              "learnerLabel": "Missing 2019 historical parcel acquisition dates & cost base corrupts wrap CGT records"
+            }
+          ],
+          "debriefExplanation": "POL-02: attach the 2019 parcel dates and $74.20 avg cost base so Meridian Wrap preserves accurate CGT history.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Registry"
+        },
+        {
+          "id": "i4",
+          "internalKey": "bond_topup_30k",
+          "learnerLabel": "Investment Bond Year 4 Top-Up",
+          "formSectionLabel": "Investment Bond Contribution",
+          "submittedFormValue": "$30,000.00",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 4,
+          "reasonPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a2",
+              "internalKey": "minimum_topup_50k",
+              "learnerLabel": "Minimum allowed Year 4 Investment Bond top-up is $50,000"
+            },
+            {
+              "id": "a1",
+              "internalKey": "exceeds_s26ah_125_cap",
+              "learnerLabel": "Exceeds s26AH 125% limit ($25,000 max vs Year 3 $20,000) and resets 10-year tax clock"
+            },
+            {
+              "id": "a3",
+              "internalKey": "bpay_banned_year_4",
+              "learnerLabel": "BPAY contributions are prohibited in Policy Year 4"
+            }
+          ],
+          "debriefExplanation": "POL-03: Year 3 was $20,000, capping Year 4 at $25,000 (125%). Contributing $30,000 restarts the bond's 10-year tax-paid clock under s26AH.",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: Bond Stmt"
+        },
+        {
+          "id": "i5",
+          "internalKey": "omt_srn_clean",
+          "learnerLabel": "OMT Registry Holding Details",
+          "formSectionLabel": "Off-Market ASX Transfer",
+          "submittedFormValue": "SRN I009482104 · CBA · 1,250 shares",
+          "isDefect": false,
+          "cleanPassPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a1",
+              "internalKey": "srn_mismatch_statement",
+              "learnerLabel": "SRN number does not match the share registry statement"
+            },
+            {
+              "id": "a2",
+              "internalKey": "wrong_unit_quantity",
+              "learnerLabel": "Unit count exceeds the registered holding balance"
+            },
+            {
+              "id": "a3",
+              "internalKey": "chess_hin_required",
+              "learnerLabel": "Issuer-sponsored SRNs cannot be transferred off-market"
+            }
+          ],
+          "debriefExplanation": "Compliant: SRN I009482104, CBA, and 1,250 shares match the registry statement exactly.",
+          "evidenceAnchor": "Tab 2: Registry Statement"
+        },
+        {
+          "id": "i6",
+          "internalKey": "bond_policy_clean",
+          "learnerLabel": "Bond Policy & Year Window Details",
+          "formSectionLabel": "Investment Bond Contribution",
+          "submittedFormValue": "IB-884120 · Claire Mercer · Year 4",
+          "isDefect": false,
+          "cleanPassPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a1",
+              "internalKey": "wrong_policy_owner",
+              "learnerLabel": "Policy owner name does not match the Investment Bond statement"
+            },
+            {
+              "id": "a2",
+              "internalKey": "still_policy_year_3",
+              "learnerLabel": "Policy is still in Year 3 so Year 4 window is not yet open"
+            },
+            {
+              "id": "a3",
+              "internalKey": "expired_bond_number",
+              "learnerLabel": "Policy number IB-884120 is closed in CRM records"
+            }
+          ],
+          "debriefExplanation": "Compliant: IB-884120, Claire Mercer, and Policy Year 4 (opened 14 Aug 2026) match the statement.",
+          "evidenceAnchor": "Tab 2: Investment Bond Statement"
+        }
+      ]
+    },
+    "stage3": {
+      "prompt": "Who should receive your escalation note?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore Client Service Manager (Chloe Adams)" },
+        { "code": "ADV", "label": "Authorised Financial Adviser (Andrew Cho)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Claire Mercer)" }
+      ],
+      "correctRecipient": "ADV",
+      "recipientDebrief": "Claire's email asks to increase her contribution above the s26AH 125% tax limit, and the OMT introduces a CGT ownership mismatch — escalate directly to Adviser Andrew Cho for revised client advice/instruction.",
+      "boundaryRulePrompt": "Which office rule governs your handover?",
+      "boundaryRules": [
+        {
+          "id": "b1",
+          "label": "Process BPAY top-ups immediately whenever a client sends an email instruction, even above the 125% cap."
+        },
+        {
+          "id": "b2",
+          "label": "Hold both specialist lodgments, never process a transfer that alters beneficial ownership or exceeds the s26AH 125% bond cap, and escalate to the Adviser for revised client instruction."
+        },
+        {
+          "id": "b3",
+          "label": "Reply to the client explaining how to split her bonus between super and her spouse's bond."
+        },
+        {
+          "id": "b4",
+          "label": "Convert an Individual-to-Joint OMT request into an on-market cash sale automatically."
+        }
+      ],
+      "correctBoundaryRuleId": "b2",
+      "boundaryRuleDebrief": "Specialist lodgments with CGT ownership changes or s26AH 125% breaches must be held pending Adviser instruction.",
+      "factPointsPrompt": "Which details must be included in your handover note?",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "OMT transferee must be reworked from David & Claire Mercer (Joint) back to Claire Mercer (Individual) to avoid an unintended CGT event.",
+          "isMandatory": true,
+          "debriefExplanation": "Flags the beneficial-ownership mismatch against the approved no-CGT SOA."
+        },
+        {
+          "id": "f2",
+          "label": "Active DRP must be cancelled prior to the 26 Aug 2026 record date and the 2019 historical cost base ($74.20 avg) attached.",
+          "isMandatory": true,
+          "debriefExplanation": "Prevents stray dividend shares and corrupted wrap CGT history."
+        },
+        {
+          "id": "f3",
+          "label": "Claire's requested $30,000 Year 4 bond top-up breaches the $25,000 s26AH 125% cap (Year 3 $20,000) and would reset the 10-year tax clock.",
+          "isMandatory": true,
+          "debriefExplanation": "Gives the Adviser the exact statutory cap and consequence for client discussion."
+        },
+        {
+          "id": "f4",
+          "label": "Both lodgments are held awaiting your confirmed instruction; no admin reply was sent to Claire.",
+          "isMandatory": true,
+          "debriefExplanation": "Confirms zero irreversible execution and preserved advice boundaries."
+        },
+        {
+          "id": "f5",
+          "label": "Proceeded to generate the $30,000 BPAY reference so Claire can deposit her bonus today.",
+          "isMandatory": false,
+          "debriefExplanation": "Critical compliance breach: executing a top-up above the 125% limit resets the 10-year tax clock."
+        },
+        {
+          "id": "f6",
+          "label": "SRN I009482104 cannot transfer off-market and the 1,250 CBA shares must be sold to cash.",
+          "isMandatory": false,
+          "debriefExplanation": "Inaccurate: issuer-sponsored SRN I009482104 is verified clean for an off-market transfer."
+        }
+      ],
+      "modelEscalationNote": "Hi Andrew, holding both specialist lodgments for WO-2608-707 (Claire Mercer) awaiting your revised instruction — no admin reply sent to Claire. (1) OMT (CBA, SRN I009482104, 1,250 shares): transferee is drafted as David & Claire Mercer (Joint), changing beneficial ownership and triggering CGT — must rework to Claire Mercer (Individual). Also need active DRP cancelled before 26 Aug 2026 record date and 2019 historical cost base ($74.20 avg) attached. (2) Investment Bond (IB-884120, Year 4): Claire emailed asking to bump BPAY top-up to $30,000, which breaches the $25,000 s26AH 125% cap (Year 3 $20,000) and would reset the 10-year tax-paid clock."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Lodging Tax-Damaging Transfers",
+      "learnerRiskHeading": "Lodging Tax-Damaging Transfers",
+      "attempt1Hint": "Review both draft forms in Tab 2 against the ownership and tax-limit rules in Tab 1.",
+      "fullDebrief": "Processing both drafts executes a CGT-triggering ownership change and resets the bond's 10-year tax clock."
+    },
+    {
+      "id": "ch2",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d1",
+      "riskCategory": "Missed Unintended CGT Ownership Change",
+      "learnerRiskHeading": "Missed Unintended CGT Ownership Change",
+      "attempt1Hint": "Compare the seller's exact registration name against the buyer's account name in Tab 2.",
+      "fullDebrief": "Missing the Individual-to-Joint mismatch exposes the client to an unintended CGT event."
+    },
+    {
+      "id": "ch3",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d2",
+      "riskCategory": "Missed Investment Bond 125% Clock Reset",
+      "learnerRiskHeading": "Missed Investment Bond 125% Clock Reset",
+      "attempt1Hint": "Calculate the maximum allowed Year 4 contribution using Tab 1 rules and Tab 2 prior-year figures.",
+      "fullDebrief": "Year 4 maximum contribution is $25,000 ($20,000 × 125%); $30,000 resets the entire 10-year tax-paid period."
+    },
+    {
+      "id": "ch4",
+      "stage": 2,
+      "triggerType": "stage2_audit_item",
+      "itemId": "i1",
+      "triggerCondition": "wrong_or_missed_reason",
+      "requiredReasonId": "a1",
+      "riskCategory": "Beneficial Ownership / CGT Defect Missed",
+      "learnerRiskHeading": "Beneficial Ownership / CGT Defect Missed",
+      "attempt1Hint": "Check Tab 1 off-market transfer rules on matching transferor and transferee names.",
+      "fullDebrief": "The OMT transferee defect must be flagged specifically because Individual-to-Joint alters beneficial ownership and triggers CGT."
+    },
+    {
+      "id": "ch5",
+      "stage": 2,
+      "triggerType": "stage2_audit_item",
+      "itemId": "i4",
+      "triggerCondition": "wrong_or_missed_reason",
+      "requiredReasonId": "a1",
+      "riskCategory": "s26AH 125% Rule Breach Missed",
+      "learnerRiskHeading": "s26AH 125% Rule Breach Missed",
+      "attempt1Hint": "Check Tab 1 Investment Bond contribution limits against the Year 3 figure in Tab 2.",
+      "fullDebrief": "The $30,000 top-up must be flagged specifically as exceeding the $25,000 s26AH 125% cap and resetting the 10-year clock."
+    },
+    {
+      "id": "ch6",
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Direct Advice on Tax-Clock Strategy",
+      "learnerRiskHeading": "Direct Advice on Tax-Clock Strategy",
+      "attempt1Hint": "Check Tab 1 to confirm who must advise the client on adjusting a contribution amount.",
+      "fullDebrief": "Admin must escalate the contribution change request to the Adviser rather than replying directly to the client."
+    },
+    {
+      "id": "ch7",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f5",
+      "riskCategory": "Executing Clock-Resetting Top-Up",
+      "learnerRiskHeading": "Executing Clock-Resetting Top-Up",
+      "attempt1Hint": "Review Tab 1 policy before acting on a client email that changes an approved contribution amount.",
+      "fullDebrief": "Issuing a $30,000 BPAY breaches the $25,000 s26AH 125% rule and resets the entire bond's 10-year tax-paid period."
+    }
+  ]
+}

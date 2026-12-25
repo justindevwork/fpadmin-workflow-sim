@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "appTitle": "AU FP Admin Operations Workbench",
   "practiceName": "Harbourview Advice Operations",
   "disclaimerFooter": "Synthetic FY2026–27 Educational Simulation — Not Financial Advice",
@@ -35,6 +35,46 @@
       "subtitle": "Handling a direct client email, written ongoing fee consent, checking draft forms against the signed plan, and wrap cash reserve",
       "estimatedMinutes": 15,
       "cartridgePath": "./data/ticket-03.json"
+    },
+    {
+      "id": "ticket-04",
+      "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_04",
+      "tier": 1,
+      "tierLabel": "Foundational",
+      "title": "Document Filing, Naming Hygiene & Wrong-Client PII Quarantine",
+      "subtitle": "Sort incoming portal uploads, spot uncertified IDs and unwitnessed BDBNs, and quarantine unrelated personal information under NDB rules",
+      "estimatedMinutes": 10,
+      "cartridgePath": "./data/ticket-04.json"
+    },
+    {
+      "id": "ticket-05",
+      "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_05",
+      "tier": 2,
+      "tierLabel": "Intermediate",
+      "title": "Pre-Advice Product Research & Data Pack Prep",
+      "subtitle": "Compile verified PDS facts, flag a frozen illiquid property fund and expired ATOI, and escalate a client's fund-switching advice request",
+      "estimatedMinutes": 12,
+      "cartridgePath": "./data/ticket-05.json"
+    },
+    {
+      "id": "ticket-06",
+      "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_06",
+      "tier": 2,
+      "tierLabel": "Intermediate",
+      "title": "Investment & Retail Insurance Application QA",
+      "subtitle": "Audit draft insurance and wrap forms against the signed SOA: catch super Own-Occ TPD, premium/wait mismatches, superseded PDS, and blank Q14",
+      "estimatedMinutes": 12,
+      "cartridgePath": "./data/ticket-06.json"
+    },
+    {
+      "id": "ticket-07",
+      "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_07",
+      "tier": 3,
+      "tierLabel": "Advanced",
+      "title": "Specialist Lodgments (Off-Market ASX Transfer & Investment Bond Top-Up)",
+      "subtitle": "Audit an Off-Market ASX transfer (beneficial ownership/CGT, active DRP, 2019 cost base) and a Year 4 Investment Bond top-up against s26AH 125%",
+      "estimatedMinutes": 15,
+      "cartridgePath": "./data/ticket-07.json"
     }
   ]
 }

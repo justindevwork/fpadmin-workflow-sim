@@ -8,14 +8,18 @@ import {
   ShieldAlert,
   XCircle,
 } from 'lucide-react';
-import type {
-  DispositionCode,
-  EvaluationResult,
-  RecipientCode,
-  RevealLevel,
-  Stage2ConfigField,
-  TicketCartridge,
-  TicketSubmission,
+import {
+  isBatchTriageSpec,
+  isConfigAndSequenceSpec,
+  isConfigAndSequenceSubmission,
+  isFormAuditSpec,
+  type DispositionCode,
+  type EvaluationResult,
+  type RecipientCode,
+  type RevealLevel,
+  type Stage2ConfigField,
+  type TicketCartridge,
+  type TicketSubmission,
 } from '../domain/schema';
 
 interface ResultsPanelProps {
@@ -183,7 +187,7 @@ export function ResultsPanel({
             <div className="wb-status-harm-banner px-4 py-2.5 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="text-xs font-bold tracking-wide">
-                Serious Compliance Risk — Score Capped at {cartridge.criticalHarmCap}%
+                Serious Compliance Risk Caught — Score Capped at {cartridge.criticalHarmCap}%
               </span>
             </div>
             {result.criticalHarmCapApplied && (
@@ -201,7 +205,7 @@ export function ResultsPanel({
                       Step {harm.stage}
                     </span>
                     <span className="text-[13px] font-semibold text-[var(--text-primary)]">
-                      {harm.riskCategory}
+                      {harm.learnerRiskHeading ?? harm.riskCategory}
                     </span>
                   </div>
                   <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
@@ -224,7 +228,11 @@ export function ResultsPanel({
             },
             {
               title: 'Step 2',
-              subtitle: 'Plan Actions & Order',
+              subtitle: isBatchTriageSpec(stage2)
+                ? 'Sort & Handle Items'
+                : isFormAuditSpec(stage2)
+                  ? 'Draft Form Check'
+                  : 'Plan Actions & Order',
               percent: result.stage2.percent,
               points: `${Math.round(result.stage2.totalPoints * 10) / 10} / ${result.stage2.maxPoints} pts`,
             },
@@ -376,112 +384,304 @@ export function ResultsPanel({
               </div>
             </div>
 
-            {/* Full Debrief — Step 2 */}
-            <div className="space-y-3">
-              <h3 className="text-sm font-bold text-[var(--brand-primary)] border-b border-[var(--border-subtle)] pb-1.5">
-                Step 2 Review: Actions &amp; Order
-              </h3>
+            {/* Full Debrief — Step 2 (Batch Triage Table) */}
+            {isBatchTriageSpec(stage2) && result.stage2.moduleType === 'batch_triage_table' && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold text-[var(--brand-primary)] border-b border-[var(--border-subtle)] pb-1.5">
+                  Step 2 Review: {stage2.sectionTitle}
+                </h3>
 
-              <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-[var(--radius-md)]">
-                {stage2.configFields.map((field) => {
-                  const fieldBreakdown = result.stage2.configFields.find(
-                    (f) => f.fieldId === field.id,
-                  );
-                  const isCorrect = fieldBreakdown?.isCorrect ?? false;
-                  return (
-                    <div key={field.id} className="p-3 space-y-1.5">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <span className="text-[13px] font-semibold text-[var(--text-primary)] flex-1">
-                          {field.label}
-                        </span>
-                        <span
-                          className={`wb-tabular px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-semibold min-w-[78px] text-center whitespace-nowrap shrink-0 ${
-                            isCorrect ? 'wb-status-pass' : 'wb-status-fail'
-                          }`}
-                        >
-                          {fieldBreakdown?.earnedPoints ?? 0}/{field.points} pts
-                        </span>
-                      </div>
-                      <div className="text-xs text-[var(--text-secondary)] space-y-0.5">
-                        <div>
-                          Your answer:{' '}
-                          <strong className="text-[var(--text-primary)]">
-                            {formatConfigAnswer(field, fieldBreakdown?.submittedValue ?? null)}
-                          </strong>
-                        </div>
-                        {!isCorrect && (
-                          <div>
-                            Expected:{' '}
-                            <strong className="text-[var(--brand-primary)]">
-                              {formatExpectedConfigAnswer(field)}
-                            </strong>
-                          </div>
-                        )}
-                      </div>
-                      <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                        {field.debriefExplanation}
-                      </p>
-                      <div className="text-[11px] font-medium text-[var(--brand-secondary)]">
-                        Where to check: {field.evidenceAnchor}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Order of Steps (1st to 4th) */}
-              <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3.5 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[var(--text-primary)]">
-                    Order of Steps (1st to 4th)
-                  </span>
-                  <span className="wb-tabular text-xs font-semibold text-[var(--brand-primary)] whitespace-nowrap">
-                    {result.stage2.sequencePoints} / 20 pts
-                  </span>
-                </div>
-
-                <div className="space-y-1.5">
-                  {([0, 1, 2, 3] as const).map((slotIdx) => {
-                    const correctId = stage2.correctSequenceOrder[slotIdx];
-                    const submittedId = submitted.stage2.sequenceOrder[slotIdx];
-                    const correctStep = stage2.sequenceSteps.find((s) => s.id === correctId);
-                    const submittedStep = stage2.sequenceSteps.find((s) => s.id === submittedId);
-                    const slotOk = result.stage2.sequenceSlotCorrect[slotIdx];
+                <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-[var(--radius-md)]">
+                  {stage2.rows.map((row) => {
+                    const rowResult =
+                      result.stage2.moduleType === 'batch_triage_table'
+                        ? result.stage2.rows.find((r) => r.rowId === row.id)
+                        : undefined;
+                    const earned = rowResult?.earnedPoints ?? 0;
+                    const max = rowResult?.maxPoints ?? 0;
+                    const statusClass =
+                      earned === max
+                        ? 'wb-status-pass'
+                        : earned > 0
+                          ? 'wb-status-warn'
+                          : 'wb-status-fail';
 
                     return (
-                      <div
-                        key={slotIdx}
-                        className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 text-xs space-y-1"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="wb-mono font-bold text-[var(--brand-primary)]">
-                            Step {slotIdx + 1}
+                      <div key={row.id} className="p-3 space-y-2">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <span className="text-[13px] font-semibold text-[var(--text-primary)] flex-1">
+                            {row.learnerLabel}
                           </span>
                           <span
-                            className={`wb-tabular px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-semibold whitespace-nowrap ${
-                              slotOk ? 'wb-status-pass' : 'wb-status-fail'
-                            }`}
+                            className={`wb-tabular px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-semibold min-w-[78px] text-center whitespace-nowrap shrink-0 ${statusClass}`}
                           >
-                            {slotOk ? 'Correct Position (+5 pts)' : 'Wrong Position (0 pts)'}
+                            {earned}/{max} pts
                           </span>
                         </div>
-                        <div className="text-[var(--text-primary)]">
-                          <strong>Correct:</strong> {correctStep?.label}
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                          {stage2.columns.map((col) => {
+                            const cell = rowResult?.cells[col.id];
+                            const submittedLabel =
+                              col.options.find((o) => o.id === cell?.submittedOptionId)
+                                ?.learnerLabel ?? 'Not selected';
+                            const expectedLabel =
+                              col.options.find((o) => o.id === cell?.correctOptionId)
+                                ?.learnerLabel ?? '';
+                            const cellOk = cell?.isCorrect ?? false;
+
+                            return (
+                              <div
+                                key={col.id}
+                                className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2 space-y-0.5"
+                              >
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="font-semibold text-[var(--text-muted)]">
+                                    {col.learnerLabel}
+                                  </span>
+                                  <span
+                                    className={`wb-tabular font-semibold ${
+                                      cellOk
+                                        ? 'text-[var(--status-pass-text)]'
+                                        : 'text-[var(--status-fail-text)]'
+                                    }`}
+                                  >
+                                    {cell?.earnedPoints ?? 0}/{cell?.maxPoints ?? 0}
+                                  </span>
+                                </div>
+                                <div className="text-[var(--text-primary)]">
+                                  <strong>Your choice:</strong> {submittedLabel}
+                                </div>
+                                {!cellOk && (
+                                  <div className="text-[var(--brand-primary)]">
+                                    <strong>Expected:</strong> {expectedLabel}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
-                        {!slotOk && (
-                          <div className="text-[var(--text-muted)]">
-                            <strong>Your choice:</strong> {submittedStep?.label ?? 'Not chosen'}
-                          </div>
-                        )}
+
+                        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                          {row.debriefExplanation}
+                        </p>
+                        <div className="text-[11px] font-medium text-[var(--brand-secondary)]">
+                          Where to check: {row.evidenceAnchor}
+                        </div>
                       </div>
                     );
                   })}
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {stage2.sequenceDebrief}
-                </p>
               </div>
-            </div>
+            )}
+
+            {/* Full Debrief — Step 2 (Form Audit Inspector) */}
+            {isFormAuditSpec(stage2) && result.stage2.moduleType === 'form_audit_inspector' && (
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold text-[var(--brand-primary)] border-b border-[var(--border-subtle)] pb-1.5">
+                  Step 2 Review: {stage2.sectionTitle}
+                </h3>
+
+                <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-[var(--radius-md)]">
+                  {stage2.items.map((item) => {
+                    const itemResult =
+                      result.stage2.moduleType === 'form_audit_inspector'
+                        ? result.stage2.items.find((r) => r.itemId === item.id)
+                        : undefined;
+                    const earned = itemResult?.earnedPoints ?? 0;
+                    const max = itemResult?.maxPoints ?? 0;
+                    const statusClass =
+                      earned === max
+                        ? 'wb-status-pass'
+                        : earned > 0
+                          ? 'wb-status-warn'
+                          : 'wb-status-fail';
+
+                    const submittedStatusText =
+                      itemResult?.submittedStatus === 'ok'
+                        ? stage2.passOptionLabel
+                        : itemResult?.submittedStatus === 'flag'
+                          ? `${stage2.flagOptionLabel} — ${
+                              item.reasonOptions.find((r) => r.id === itemResult.submittedReasonId)
+                                ?.learnerLabel ?? 'No reason selected'
+                            }`
+                          : 'Not answered';
+
+                    const expectedText = item.isDefect
+                      ? `${stage2.flagOptionLabel} — ${
+                          item.reasonOptions.find((r) => r.id === item.correctReasonId)
+                            ?.learnerLabel ?? ''
+                        }`
+                      : stage2.passOptionLabel;
+
+                    return (
+                      <div key={item.id} className="p-3 space-y-1.5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="flex-1 min-w-0">
+                            <div className="text-[13px] font-semibold text-[var(--text-primary)]">
+                              {item.learnerLabel}
+                            </div>
+                            <div className="text-xs text-[var(--text-muted)] wb-tabular">
+                              Draft value: {item.submittedFormValue}
+                            </div>
+                          </div>
+                          <span
+                            className={`wb-tabular px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-semibold min-w-[78px] text-center whitespace-nowrap shrink-0 ${statusClass}`}
+                          >
+                            {earned}/{max} pts
+                          </span>
+                        </div>
+
+                        <div className="text-xs text-[var(--text-secondary)] space-y-0.5">
+                          <div>
+                            Your decision:{' '}
+                            <strong className="text-[var(--text-primary)]">
+                              {submittedStatusText}
+                            </strong>
+                          </div>
+                          {earned < max && (
+                            <div>
+                              Expected:{' '}
+                              <strong className="text-[var(--brand-primary)]">
+                                {expectedText}
+                              </strong>
+                            </div>
+                          )}
+                        </div>
+
+                        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                          {item.debriefExplanation}
+                        </p>
+                        <div className="text-[11px] font-medium text-[var(--brand-secondary)]">
+                          Where to check: {item.evidenceAnchor}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Full Debrief — Step 2 */}
+            {isConfigAndSequenceSpec(stage2) &&
+              result.stage2.moduleType === 'config_and_sequence' &&
+              isConfigAndSequenceSubmission(submitted.stage2) && (
+                <div className="space-y-3">
+                  <h3 className="text-sm font-bold text-[var(--brand-primary)] border-b border-[var(--border-subtle)] pb-1.5">
+                    Step 2 Review: Actions &amp; Order
+                  </h3>
+
+                  <div className="divide-y divide-[var(--border-subtle)] border border-[var(--border-subtle)] rounded-[var(--radius-md)]">
+                    {stage2.configFields.map((field) => {
+                      const s2Result = result.stage2;
+                      const fieldBreakdown =
+                        s2Result.moduleType === 'config_and_sequence'
+                          ? s2Result.configFields.find((f) => f.fieldId === field.id)
+                          : undefined;
+                      const isCorrect = fieldBreakdown?.isCorrect ?? false;
+                      return (
+                        <div key={field.id} className="p-3 space-y-1.5">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <span className="text-[13px] font-semibold text-[var(--text-primary)] flex-1">
+                              {field.label}
+                            </span>
+                            <span
+                              className={`wb-tabular px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-semibold min-w-[78px] text-center whitespace-nowrap shrink-0 ${
+                                isCorrect ? 'wb-status-pass' : 'wb-status-fail'
+                              }`}
+                            >
+                              {fieldBreakdown?.earnedPoints ?? 0}/{field.points} pts
+                            </span>
+                          </div>
+                          <div className="text-xs text-[var(--text-secondary)] space-y-0.5">
+                            <div>
+                              Your answer:{' '}
+                              <strong className="text-[var(--text-primary)]">
+                                {formatConfigAnswer(field, fieldBreakdown?.submittedValue ?? null)}
+                              </strong>
+                            </div>
+                            {!isCorrect && (
+                              <div>
+                                Expected:{' '}
+                                <strong className="text-[var(--brand-primary)]">
+                                  {formatExpectedConfigAnswer(field)}
+                                </strong>
+                              </div>
+                            )}
+                          </div>
+                          <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                            {field.debriefExplanation}
+                          </p>
+                          <div className="text-[11px] font-medium text-[var(--brand-secondary)]">
+                            Where to check: {field.evidenceAnchor}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Order of Steps (1st to 4th) */}
+                  <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[13px] font-semibold text-[var(--text-primary)]">
+                        Order of Steps (1st to 4th)
+                      </span>
+                      <span className="wb-tabular text-xs font-semibold text-[var(--brand-primary)] whitespace-nowrap">
+                        {result.stage2.sequencePoints} / 20 pts
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      {([0, 1, 2, 3] as const).map((slotIdx) => {
+                        const s2Result = result.stage2;
+                        const s2Sub = submitted.stage2;
+                        if (
+                          s2Result.moduleType !== 'config_and_sequence' ||
+                          !isConfigAndSequenceSubmission(s2Sub)
+                        ) {
+                          return null;
+                        }
+                        const correctId = stage2.correctSequenceOrder[slotIdx];
+                        const submittedId = s2Sub.sequenceOrder[slotIdx];
+                        const correctStep = stage2.sequenceSteps.find((s) => s.id === correctId);
+                        const submittedStep = stage2.sequenceSteps.find((s) => s.id === submittedId);
+                        const slotOk = s2Result.sequenceSlotCorrect[slotIdx];
+
+                        return (
+                          <div
+                            key={slotIdx}
+                            className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 text-xs space-y-1"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="wb-mono font-bold text-[var(--brand-primary)]">
+                                Step {slotIdx + 1}
+                              </span>
+                              <span
+                                className={`wb-tabular px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-semibold whitespace-nowrap ${
+                                  slotOk ? 'wb-status-pass' : 'wb-status-fail'
+                                }`}
+                              >
+                                {slotOk ? 'Correct Position (+5 pts)' : 'Wrong Position (0 pts)'}
+                              </span>
+                            </div>
+                            <div className="text-[var(--text-primary)]">
+                              <strong>Correct:</strong> {correctStep?.label}
+                            </div>
+                            {!slotOk && (
+                              <div className="text-[var(--text-muted)]">
+                                <strong>Your choice:</strong> {submittedStep?.label ?? 'Not chosen'}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {stage2.sequenceDebrief}
+                    </p>
+                  </div>
+                </div>
+              )}
 
             {/* Full Debrief — Step 3 */}
             <div className="space-y-3">

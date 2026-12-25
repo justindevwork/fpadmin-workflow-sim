@@ -9,14 +9,23 @@ import {
   ClipboardCheck,
   Info,
 } from 'lucide-react';
-import type {
-  DispositionCode,
-  RecipientCode,
-  Stage2ConfigField,
-  SubmissionValidation,
-  TicketCartridge,
-  TicketSubmission,
+import {
+  isBatchTriageSpec,
+  isBatchTriageSubmission,
+  isConfigAndSequenceSpec,
+  isConfigAndSequenceSubmission,
+  isFormAuditSpec,
+  isFormAuditSubmission,
+  type DispositionCode,
+  type FormAuditItemDecision,
+  type RecipientCode,
+  type Stage2ConfigField,
+  type SubmissionValidation,
+  type TicketCartridge,
+  type TicketSubmission,
 } from '../domain/schema';
+import { BatchTriageTable } from './stage2/BatchTriageTable';
+import { FormAuditInspector } from './stage2/FormAuditInspector';
 
 interface ExecutionDeskProps {
   cartridge: TicketCartridge;
@@ -32,6 +41,10 @@ interface ExecutionDeskProps {
 }
 
 function formatPendingSteps(validation: SubmissionValidation): string {
+  if (validation.stage2.unreasonedFlaggedItemIds.length > 0) {
+    const firstNudge = validation.missingReasons.find((r) => r.startsWith('You flagged an issue'));
+    if (firstNudge) return firstNudge;
+  }
   const missingSteps: string[] = [];
   if (!validation.stage1.isComplete) missingSteps.push('Step 1');
   if (!validation.stage2.isComplete) missingSteps.push('Step 2');
@@ -91,20 +104,24 @@ export function ExecutionDesk({
   };
 
   const setConfigValue = (fieldId: string, value: string | number | null) => {
-    onChangeDraft((prev) => ({
-      ...prev,
-      stage2: {
-        ...prev.stage2,
-        configValues: {
-          ...prev.stage2.configValues,
-          [fieldId]: value,
+    onChangeDraft((prev) => {
+      if (!isConfigAndSequenceSubmission(prev.stage2)) return prev;
+      return {
+        ...prev,
+        stage2: {
+          ...prev.stage2,
+          configValues: {
+            ...prev.stage2.configValues,
+            [fieldId]: value,
+          },
         },
-      },
-    }));
+      };
+    });
   };
 
   const setSequenceSlot = (slotIdx: number, stepId: string | null) => {
     onChangeDraft((prev) => {
+      if (!isConfigAndSequenceSubmission(prev.stage2)) return prev;
       const nextOrder: [string | null, string | null, string | null, string | null] = [
         prev.stage2.sequenceOrder[0],
         prev.stage2.sequenceOrder[1],
@@ -126,6 +143,7 @@ export function ExecutionDesk({
     const targetIdx = slotIdx + direction;
     if (targetIdx < 0 || targetIdx > 3) return;
     onChangeDraft((prev) => {
+      if (!isConfigAndSequenceSubmission(prev.stage2)) return prev;
       const nextOrder: [string | null, string | null, string | null, string | null] = [
         prev.stage2.sequenceOrder[0],
         prev.stage2.sequenceOrder[1],
@@ -140,6 +158,41 @@ export function ExecutionDesk({
         stage2: {
           ...prev.stage2,
           sequenceOrder: nextOrder,
+        },
+      };
+    });
+  };
+
+  const setTriageCell = (rowId: string, colId: string, optionId: string | null) => {
+    onChangeDraft((prev) => {
+      if (!isBatchTriageSubmission(prev.stage2)) return prev;
+      return {
+        ...prev,
+        stage2: {
+          ...prev.stage2,
+          cellSelections: {
+            ...prev.stage2.cellSelections,
+            [rowId]: {
+              ...(prev.stage2.cellSelections[rowId] ?? {}),
+              [colId]: optionId,
+            },
+          },
+        },
+      };
+    });
+  };
+
+  const setAuditItem = (itemId: string, decision: FormAuditItemDecision) => {
+    onChangeDraft((prev) => {
+      if (!isFormAuditSubmission(prev.stage2)) return prev;
+      return {
+        ...prev,
+        stage2: {
+          ...prev.stage2,
+          itemDecisions: {
+            ...prev.stage2.itemDecisions,
+            [itemId]: decision,
+          },
         },
       };
     });
@@ -173,7 +226,8 @@ export function ExecutionDesk({
   };
 
   const renderConfigField = (field: Stage2ConfigField) => {
-    const currentValue = draft.stage2.configValues[field.id] ?? null;
+    const s2Draft = isConfigAndSequenceSubmission(draft.stage2) ? draft.stage2 : null;
+    const currentValue = s2Draft?.configValues[field.id] ?? null;
     const isOutOfBounds = validation.stage2.outOfBoundsNumberFieldIds.includes(field.id);
 
     if (field.controlType === 'select') {
@@ -370,7 +424,11 @@ export function ExecutionDesk({
             ref: stage1Ref,
           },
           {
-            label: 'Step 2: Plan Actions',
+            label: isBatchTriageSpec(stage2)
+              ? 'Step 2: Sort Items'
+              : isFormAuditSpec(stage2)
+                ? 'Step 2: Check Draft Forms'
+                : 'Step 2: Plan Actions',
             done: validation.stage2.isComplete,
             ref: stage2Ref,
           },
@@ -516,120 +574,145 @@ export function ExecutionDesk({
             <p className="leading-relaxed">{stage2.antiSpoilerNotice}</p>
           </div>
 
+          {/* Polymorphic Stage 2 Primitives */}
+          {isBatchTriageSpec(stage2) && isBatchTriageSubmission(draft.stage2) && (
+            <BatchTriageTable
+              spec={stage2}
+              submission={draft.stage2}
+              missingCells={validation.stage2.missingTriageCells}
+              onChangeCell={setTriageCell}
+            />
+          )}
+
+          {isFormAuditSpec(stage2) && isFormAuditSubmission(draft.stage2) && (
+            <FormAuditInspector
+              spec={stage2}
+              submission={draft.stage2}
+              unreasonedFlaggedItemIds={validation.stage2.unreasonedFlaggedItemIds}
+              onChangeItem={setAuditItem}
+            />
+          )}
+
           {/* Structured Config Controls */}
-          <div className="space-y-5">
-            {stage2.configFields.map((field) => renderConfigField(field))}
-          </div>
-
-          {/* 4-Step Sequence Selector (Dropdowns + Up/Down Buttons, Zero DnD) */}
-          <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
-            <div className="space-y-1">
-              <h4 className="text-[13px] font-semibold text-[var(--text-primary)]">
-                {stage2.sequencePrompt}
-              </h4>
-              <p className="text-xs text-[var(--text-muted)]">
-                Choose one action for each step (1st to 4th), or use the arrow buttons to swap them.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              {([0, 1, 2, 3] as const).map((slotIdx) => {
-                const selectedStepId = draft.stage2.sequenceOrder[slotIdx];
-                const isDuplicate =
-                  selectedStepId !== null &&
-                  validation.stage2.duplicateStepIds.includes(selectedStepId);
-
-                return (
-                  <div
-                    key={slotIdx}
-                    className={`flex items-center gap-2 rounded-[var(--radius-md)] border p-2 ${
-                      isDuplicate
-                        ? 'border-[var(--status-fail-border)] bg-[var(--status-fail-bg)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]'
-                    }`}
-                  >
-                    <label
-                      htmlFor={`stage2-seq-slot-${slotIdx}`}
-                      className="wb-mono text-xs font-bold text-[var(--brand-primary)] min-w-[58px] px-1.5 whitespace-nowrap shrink-0"
-                    >
-                      Step {slotIdx + 1}
-                    </label>
-
-                    <div className="wb-select-shell flex-1 min-w-0">
-                      <select
-                        id={`stage2-seq-slot-${slotIdx}`}
-                        aria-label={`Step ${slotIdx + 1} action`}
-                        title={
-                          stage2.sequenceSteps.find((s) => s.id === selectedStepId)?.label ??
-                          `Choose what happens in Step ${slotIdx + 1}`
-                        }
-                        value={selectedStepId ?? ''}
-                        onChange={(e) =>
-                          setSequenceSlot(slotIdx, e.target.value === '' ? null : e.target.value)
-                        }
-                        className="wb-select-native"
-                      >
-                        <option value="">Choose what happens in Step {slotIdx + 1}...</option>
-                        {stage2.sequenceSteps.map((step) => {
-                          const assignedSlot = draft.stage2.sequenceOrder.findIndex(
-                            (id, idx) => id === step.id && idx !== slotIdx,
-                          );
-                          const suffix =
-                            assignedSlot !== -1 ? ` [currently Step ${assignedSlot + 1}]` : '';
-                          return (
-                            <option key={step.id} value={step.id}>
-                              {step.label}
-                              {suffix}
-                            </option>
-                          );
-                        })}
-                      </select>
-                      <ChevronDown
-                        className="w-4 h-4 text-[var(--text-muted)] absolute right-3 pointer-events-none"
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-1 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => moveSequenceSlot(slotIdx, -1)}
-                        disabled={slotIdx === 0}
-                        aria-label={`Move Step ${slotIdx + 1} up`}
-                        title={`Move Step ${slotIdx + 1} up`}
-                        className="wb-btn-secondary inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-sm)] cursor-pointer"
-                      >
-                        <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => moveSequenceSlot(slotIdx, 1)}
-                        disabled={slotIdx === 3}
-                        aria-label={`Move Step ${slotIdx + 1} down`}
-                        title={`Move Step ${slotIdx + 1} down`}
-                        className="wb-btn-secondary inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-sm)] cursor-pointer"
-                      >
-                        <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {validation.stage2.hasDuplicateSteps && (
-              <div
-                role="alert"
-                className="wb-status-fail flex items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium"
-              >
-                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>
-                  You picked the same action twice. Give each of the 4 steps a different action
-                  before submitting.
-                </span>
+          {isConfigAndSequenceSpec(stage2) && isConfigAndSequenceSubmission(draft.stage2) && (
+            <>
+              <div className="space-y-5">
+                {stage2.configFields.map((field) => renderConfigField(field))}
               </div>
-            )}
-          </div>
+
+              {/* 4-Step Sequence Selector (Dropdowns + Up/Down Buttons, Zero DnD) */}
+              <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
+                <div className="space-y-1">
+                  <h4 className="text-[13px] font-semibold text-[var(--text-primary)]">
+                    {stage2.sequencePrompt}
+                  </h4>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Choose one action for each step (1st to 4th), or use the arrow buttons to swap them.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {([0, 1, 2, 3] as const).map((slotIdx) => {
+                    const s2Draft = draft.stage2;
+                    if (!isConfigAndSequenceSubmission(s2Draft)) return null;
+                    const selectedStepId = s2Draft.sequenceOrder[slotIdx];
+                    const isDuplicate =
+                      selectedStepId !== null &&
+                      validation.stage2.duplicateStepIds.includes(selectedStepId);
+
+                    return (
+                      <div
+                        key={slotIdx}
+                        className={`flex items-center gap-2 rounded-[var(--radius-md)] border p-2 ${
+                          isDuplicate
+                            ? 'border-[var(--status-fail-border)] bg-[var(--status-fail-bg)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]'
+                        }`}
+                      >
+                        <label
+                          htmlFor={`stage2-seq-slot-${slotIdx}`}
+                          className="wb-mono text-xs font-bold text-[var(--brand-primary)] min-w-[58px] px-1.5 whitespace-nowrap shrink-0"
+                        >
+                          Step {slotIdx + 1}
+                        </label>
+
+                        <div className="wb-select-shell flex-1 min-w-0">
+                          <select
+                            id={`stage2-seq-slot-${slotIdx}`}
+                            aria-label={`Step ${slotIdx + 1} action`}
+                            title={
+                              stage2.sequenceSteps.find((s) => s.id === selectedStepId)?.label ??
+                              `Choose what happens in Step ${slotIdx + 1}`
+                            }
+                            value={selectedStepId ?? ''}
+                            onChange={(e) =>
+                              setSequenceSlot(slotIdx, e.target.value === '' ? null : e.target.value)
+                            }
+                            className="wb-select-native"
+                          >
+                            <option value="">Choose what happens in Step {slotIdx + 1}...</option>
+                            {stage2.sequenceSteps.map((step) => {
+                              const assignedSlot = s2Draft.sequenceOrder.findIndex(
+                                (id, idx) => id === step.id && idx !== slotIdx,
+                              );
+                              const suffix =
+                                assignedSlot !== -1 ? ` [currently Step ${assignedSlot + 1}]` : '';
+                              return (
+                                <option key={step.id} value={step.id}>
+                                  {step.label}
+                                  {suffix}
+                                </option>
+                              );
+                            })}
+                          </select>
+                          <ChevronDown
+                            className="w-4 h-4 text-[var(--text-muted)] absolute right-3 pointer-events-none"
+                            aria-hidden="true"
+                          />
+                        </div>
+
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => moveSequenceSlot(slotIdx, -1)}
+                            disabled={slotIdx === 0}
+                            aria-label={`Move Step ${slotIdx + 1} up`}
+                            title={`Move Step ${slotIdx + 1} up`}
+                            className="wb-btn-secondary inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-sm)] cursor-pointer"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveSequenceSlot(slotIdx, 1)}
+                            disabled={slotIdx === 3}
+                            aria-label={`Move Step ${slotIdx + 1} down`}
+                            title={`Move Step ${slotIdx + 1} down`}
+                            className="wb-btn-secondary inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-sm)] cursor-pointer"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {validation.stage2.hasDuplicateSteps && (
+                  <div
+                    role="alert"
+                    className="wb-status-fail flex items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium"
+                  >
+                    <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      You picked the same action twice. Give each of the 4 steps a different action
+                      before submitting.
+                    </span>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         {/* ================= STEP 3 ================= */}
@@ -753,7 +836,7 @@ export function ExecutionDesk({
               <span>All 3 steps complete — ready to submit.</span>
             </span>
           ) : (
-            <span className="font-medium text-[var(--text-secondary)] whitespace-nowrap">
+            <span className="font-medium text-[var(--text-secondary)] truncate block">
               {formatPendingSteps(validation)}
             </span>
           )}

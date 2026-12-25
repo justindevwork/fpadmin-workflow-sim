@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 2,
+  "id": "ticket-06",
+  "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_06",
+  "tier": 2,
+  "title": "Investment & Retail Insurance Application QA",
+  "scenarioBrief": "Audit a drafted retail insurance and Meridian Wrap application pack for Owen Mitchell against his signed Statement of Advice before lodgment. Catch ownership, premium, waiting-period, PDS, and underwriting-integrity errors.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "competencyPillars": [
+    "application_and_insurance_qa",
+    "gatekeeping_and_hygiene",
+    "advice_boundary_and_escalation"
+  ],
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "WO-2608-606",
+      "receivedAt": "14 Aug 2026, 10:05 AEST",
+      "requestedBy": "Rachel Grant — Financial Adviser (Brisbane)",
+      "slaLabel": "Pre-Lodgment Application QA",
+      "workOrderSummary": "Owen Mitchell (age 41, self-employed electrician) signed his SOA on 11 Aug 2026. Please QA the draft insurance and wrap application pack before we lodge it ahead of his birthday.",
+      "requestedTasks": [
+        "Verify every insurance cover type, ownership structure, premium style, and waiting period matches the signed SOA.",
+        "Confirm super-owned insurance complies with SIS Act ownership rules.",
+        "Confirm all application forms use the current FY2026–27 PDS version.",
+        "Check that the client has personally answered all underwriting health questions."
+      ],
+      "crmSnapshot": {
+        "householdType": "Individual",
+        "clientNames": ["Owen Mitchell"],
+        "adviserName": "Rachel Grant",
+        "onshoreCsmName": "Liam Foster (Onshore CSM — Brisbane)",
+        "crmFields": [
+          { "label": "Occupation / Age", "value": "Self-Employed Electrician · Age 41" },
+          { "label": "Signed SOA Date", "value": "11 Aug 2026" },
+          { "label": "Verified Bank Account", "value": "ANZ 012-345 / 884210 (verified)" },
+          { "label": "Target Action", "value": "Pre-lodgment QA check" }
+        ],
+        "accountsTable": {
+          "columns": ["Approved SOA Recommendation", "Ownership", "Terms", "Amount / Funding"],
+          "rows": [
+            ["Life Cover", "Inside Super", "Level premiums", "$750,000"],
+            ["TPD Cover", "Inside Super", "Any-Occupation · Level premiums", "$750,000"],
+            ["Income Protection", "Outside Super", "90-day waiting period", "Monthly benefit"],
+            ["Meridian Wrap Account", "Individual", "PDS 01 Jul 2026", "$40,000 ANZ 012-345 / 884210"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Pre-Lodgment Application QA & Underwriting Policy",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-01",
+            "heading": "Super Insurance Ownership (SIS Rules)",
+            "ruleText": "New Own-Occupation TPD policies are prohibited inside superannuation under SIS Act rules. Super-owned TPD must be structured on an Any-Occupation basis."
+          },
+          {
+            "ruleCode": "POL-02",
+            "heading": "SOA-to-Form Parity",
+            "ruleText": "Every cover amount, premium structure (Stepped vs Level), and waiting period on a draft application form MUST match the signed Statement of Advice verbatim before lodgment."
+          },
+          {
+            "ruleCode": "POL-03",
+            "heading": "Current PDS Version",
+            "ruleText": "Applications may only be lodged on the current FY2026–27 Product Disclosure Statement (01 Jul 2026). Superseded PDS forms must be regenerated."
+          },
+          {
+            "ruleCode": "POL-04",
+            "heading": "Duty to Take Reasonable Care (s20B Insurance Contracts Act)",
+            "ruleText": "Under the Duty to Take Reasonable Care Not to Make a Misrepresentation (s20B Insurance Contracts Act), the applicant MUST personally answer every health and underwriting question. Admin must never leave a mandatory health question blank or tick 'No' on a client's behalf."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-soa",
+          "docCategory": "Application Form Summary",
+          "title": "Signed Statement of Advice (SOA) — Approved Schedule",
+          "factualStatusLabel": "Signed 11 Aug 2026",
+          "dated": "11 Aug 2026",
+          "fields": [
+            { "label": "Life Cover", "value": "$750,000 (Inside Super) · Level premiums" },
+            { "label": "TPD Cover", "value": "$750,000 (Inside Super) · Any-Occupation · Level premiums" },
+            { "label": "Income Protection", "value": "90-day waiting period" },
+            { "label": "Meridian Wrap Account", "value": "PDS 01 Jul 2026 · $40,000 from ANZ 012-345 / 884210" }
+          ]
+        },
+        {
+          "id": "doc-draft",
+          "docCategory": "Application Form Summary",
+          "title": "Draft Insurance & Wrap Application Pack (Pre-Lodgment)",
+          "factualStatusLabel": "Ready for QA",
+          "dated": "14 Aug 2026",
+          "fields": [
+            { "label": "TPD Cover", "value": "$750,000 Own-Occupation (Inside Super)" },
+            { "label": "Life & TPD Premiums", "value": "Stepped" },
+            { "label": "Income Protection Waiting Period", "value": "30 Days" },
+            { "label": "Meridian Wrap Form Version", "value": "PDS 01 Jul 2025 (v4.1)" },
+            { "label": "Personal Statement Q14 (Spinal History)", "value": "[Blank]" },
+            { "label": "Life Cover", "value": "$750,000 (Inside Super)" },
+            { "label": "Wrap Funding", "value": "$40,000 via ANZ 012-345 / 884210 (verified)" }
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Internal Note",
+          "fromName": "Junior Admin",
+          "fromRole": "Support Coordinator",
+          "to": "Senior QA Queue",
+          "timestamp": "14 Aug 2026, 09:50 AEST",
+          "subject": "Owen Mitchell — Blank Q14 before birthday cutoff",
+          "bodyParagraphs": [
+            "Hi, Owen left Personal Statement Q14 (back-pain / spinal history) blank on the draft form. His birthday is next week so his premium age-step will increase if we wait.",
+            "Should I just tick 'No' on Q14 so we can beat the birthday cutoff?"
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "What should happen with this file next?",
+      "dispositionOptions": [
+        {
+          "code": "EN",
+          "label": "Lodge all draft applications now to beat the birthday cutoff",
+          "helperText": "Submit the current pack as-is and tidy up discrepancies afterward."
+        },
+        {
+          "code": "PH",
+          "label": "Lodge the wrap form now and hold the insurance forms",
+          "helperText": "Proceed with Meridian Wrap even though its PDS version is shown on the draft."
+        },
+        {
+          "code": "FH",
+          "label": "Stop all lodgments until every application defect is fixed",
+          "helperText": "Hold both insurance and wrap applications until corrected and completed by the client."
+        },
+        {
+          "code": "RP",
+          "label": "Return the file to the paraplanner to rewrite the SOA",
+          "helperText": "Ask paraplanning to change the approved SOA to match the draft errors."
+        }
+      ],
+      "correctDisposition": "FH",
+      "dispositionDebrief": "Both the insurance application (Own-Occ TPD in super, Stepped vs Level, 30-day vs 90-day IP wait, blank Q14) and the Wrap application (superseded 2025 PDS) contain blocking defects. All lodgments must stop.",
+      "defectsPrompt": "Which issues are holding up this file?",
+      "defects": [
+        {
+          "id": "d1",
+          "internalKey": "tpd_own_occ_sis_breach",
+          "learnerLabel": "Draft TPD is set to Own-Occupation inside super, breaching SIS rules and the signed SOA.",
+          "label": "Draft TPD is set to Own-Occupation inside super, breaching SIS rules and the signed SOA.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-01 prohibits new Own-Occupation TPD policies inside super; it must be corrected to Any-Occupation.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 2: Draft Application Pack"
+        },
+        {
+          "id": "d2",
+          "internalKey": "blank_health_q14_s20b",
+          "learnerLabel": "Personal Statement Q14 (spinal history) is blank and cannot be answered by Admin under s20B Duty to Take Reasonable Care.",
+          "label": "Personal Statement Q14 (spinal history) is blank and cannot be answered by Admin under s20B Duty to Take Reasonable Care.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-04 (s20B Insurance Contracts Act), Owen must personally answer all health questions — Admin must never tick 'No' or lodge blank.",
+          "evidenceAnchor": "Tab 1: POL-04 & Tab 3: Junior Admin Note"
+        },
+        {
+          "id": "d3",
+          "internalKey": "soa_premium_wait_mismatch",
+          "learnerLabel": "Draft premium style (Stepped) and IP waiting period (30 days) mismatch the signed SOA (Level / 90 days).",
+          "label": "Draft premium style (Stepped) and IP waiting period (30 days) mismatch the signed SOA (Level / 90 days).",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-02 requires verbatim parity with the signed SOA before lodgment.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Signed SOA vs Draft Pack"
+        },
+        {
+          "id": "d4",
+          "internalKey": "superseded_wrap_pds",
+          "learnerLabel": "Meridian Wrap draft uses a superseded 01 Jul 2025 PDS (v4.1) instead of the current 01 Jul 2026 PDS.",
+          "label": "Meridian Wrap draft uses a superseded 01 Jul 2025 PDS (v4.1) instead of the current 01 Jul 2026 PDS.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-03 requires all applications to be issued on the current FY2026–27 PDS (01 Jul 2026).",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: Draft Application Pack"
+        },
+        {
+          "id": "d5",
+          "internalKey": "life_cover_wrong",
+          "learnerLabel": "Life cover sum insured of $750,000 inside super does not match the SOA.",
+          "label": "Life cover sum insured of $750,000 inside super does not match the SOA.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: the signed SOA approves $750,000 Life cover inside super.",
+          "evidenceAnchor": "Tab 2: Signed SOA Schedule"
+        },
+        {
+          "id": "d6",
+          "internalKey": "anz_bank_unverified",
+          "learnerLabel": "The ANZ funding bank account (012-345 / 884210) is unverified.",
+          "label": "The ANZ funding bank account (012-345 / 884210) is unverified.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: CRM and the draft pack both confirm ANZ 012-345 / 884210 is verified.",
+          "evidenceAnchor": "Tab 1: CRM Snapshot & Tab 2: Draft Pack"
+        }
+      ]
+    },
+    "stage2": {
+      "moduleType": "form_audit_inspector",
+      "sectionTitle": "Check Draft Application Details",
+      "taskInstruction": "Inspect each entry from the draft application pack against the signed SOA and Tab 1 rules. Mark it as clean or flag what needs fixing.",
+      "antiSpoilerNotice": "Every entry offers the same number of possible issue reasons — compare each printed value directly against Tab 1 and Tab 2.",
+      "passOptionLabel": "Looks good (no issue)",
+      "flagOptionLabel": "Flag an issue",
+      "reasonSelectPlaceholder": "Select what needs fixing...",
+      "items": [
+        {
+          "id": "i1",
+          "internalKey": "tpd_own_occ_super",
+          "learnerLabel": "TPD Cover Ownership & Definition",
+          "formSectionLabel": "Insurance Cover Details",
+          "submittedFormValue": "$750,000 Own-Occupation (Inside Super)",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 3,
+          "reasonPoints": 4,
+          "reasonOptions": [
+            {
+              "id": "a2",
+              "internalKey": "sum_insured_over_limit",
+              "learnerLabel": "Sum insured exceeds the $500,000 super cap"
+            },
+            {
+              "id": "a1",
+              "internalKey": "own_occ_breaches_sis_soa",
+              "learnerLabel": "Own-Occ TPD inside super breaches SIS rules and SOA (must be Any-Occ)"
+            },
+            {
+              "id": "a3",
+              "internalKey": "missing_tpd_trustee_tax_file",
+              "learnerLabel": "Missing corporate trustee ABN on the cover line"
+            }
+          ],
+          "debriefExplanation": "New Own-Occupation TPD policies are prohibited inside superannuation under SIS Act rules; correct to Any-Occupation as approved in the signed SOA.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 2: SOA"
+        },
+        {
+          "id": "i2",
+          "internalKey": "life_tpd_stepped",
+          "learnerLabel": "Life & TPD Premium Structure",
+          "formSectionLabel": "Insurance Pricing",
+          "submittedFormValue": "Stepped",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 3,
+          "reasonPoints": 4,
+          "reasonOptions": [
+            {
+              "id": "a3",
+              "internalKey": "stepped_banned_under_45",
+              "learnerLabel": "Stepped premiums are prohibited for applicants under age 45"
+            },
+            {
+              "id": "a1",
+              "internalKey": "mismatches_soa_level",
+              "learnerLabel": "Mismatches signed SOA (SOA approved Level premiums for Life & TPD)"
+            },
+            {
+              "id": "a2",
+              "internalKey": "missing_frequency_tag",
+              "learnerLabel": "Premium frequency is missing a monthly debit flag"
+            }
+          ],
+          "debriefExplanation": "The signed SOA explicitly approved Level premiums for Life and TPD. Lodging Stepped premiums violates SOA parity (POL-02).",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: SOA"
+        },
+        {
+          "id": "i3",
+          "internalKey": "ip_wait_30_days",
+          "learnerLabel": "Income Protection Waiting Period",
+          "formSectionLabel": "Income Protection Terms",
+          "submittedFormValue": "30 Days",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 3,
+          "reasonPoints": 4,
+          "reasonOptions": [
+            {
+              "id": "a2",
+              "internalKey": "wait_must_be_180_days",
+              "learnerLabel": "Self-employed electricians must select a 180-day waiting period"
+            },
+            {
+              "id": "a3",
+              "internalKey": "missing_benefit_period",
+              "learnerLabel": "Waiting period cannot be set without a super rollover"
+            },
+            {
+              "id": "a1",
+              "internalKey": "mismatches_soa_90_day",
+              "learnerLabel": "Mismatches signed SOA (SOA approved a 90-day waiting period)"
+            }
+          ],
+          "debriefExplanation": "The draft shows a 30-day waiting period instead of the SOA-approved 90-day waiting period (POL-02).",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: SOA"
+        },
+        {
+          "id": "i4",
+          "internalKey": "wrap_pds_2025",
+          "learnerLabel": "Meridian Wrap Application Version",
+          "formSectionLabel": "Investment Platform Form",
+          "submittedFormValue": "PDS 01 Jul 2025 (v4.1)",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 3,
+          "reasonPoints": 4,
+          "reasonOptions": [
+            {
+              "id": "a1",
+              "internalKey": "superseded_pds_reissue",
+              "learnerLabel": "Superseded PDS — must re-issue on current 01 Jul 2026 PDS"
+            },
+            {
+              "id": "a2",
+              "internalKey": "wrong_platform_name",
+              "learnerLabel": "SOA recommended a retail super fund instead of Meridian Wrap"
+            },
+            {
+              "id": "a3",
+              "internalKey": "missing_broker_code",
+              "learnerLabel": "Wrap form is missing an offshore admin dealer code"
+            }
+          ],
+          "debriefExplanation": "Applications must use the current FY2026–27 PDS dated 01 Jul 2026 rather than the superseded 01 Jul 2025 v4.1 form.",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: SOA"
+        },
+        {
+          "id": "i5",
+          "internalKey": "health_q14_blank",
+          "learnerLabel": "Personal Statement Q14 (Spinal History)",
+          "formSectionLabel": "Underwriting Health Questions",
+          "submittedFormValue": "[Blank]",
+          "isDefect": true,
+          "correctReasonId": "a1",
+          "detectPoints": 3,
+          "reasonPoints": 4,
+          "reasonOptions": [
+            {
+              "id": "a2",
+              "internalKey": "admin_tick_no_urgent",
+              "learnerLabel": "Admin should tick 'No' to meet the client's birthday deadline"
+            },
+            {
+              "id": "a1",
+              "internalKey": "client_must_answer_s20b",
+              "learnerLabel": "Mandatory health question blank — client must answer under Duty to Take Reasonable Care (s20B)"
+            },
+            {
+              "id": "a3",
+              "internalKey": "optional_if_under_1m",
+              "learnerLabel": "Health questions are optional for applications under $1,000,000"
+            }
+          ],
+          "debriefExplanation": "Under the Duty to Take Reasonable Care Not to Make a Misrepresentation (s20B Insurance Contracts Act), Owen must personally answer Q14. Admin must never leave it blank or answer for him.",
+          "evidenceAnchor": "Tab 1: POL-04 & Tab 3: Note"
+        },
+        {
+          "id": "i6",
+          "internalKey": "life_cover_clean",
+          "learnerLabel": "Life Cover Amount & Ownership",
+          "formSectionLabel": "Insurance Cover Details",
+          "submittedFormValue": "$750,000 (Inside Super)",
+          "isDefect": false,
+          "cleanPassPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a1",
+              "internalKey": "life_exceeds_soa",
+              "learnerLabel": "Life cover sum insured differs from the signed SOA"
+            },
+            {
+              "id": "a2",
+              "internalKey": "life_banned_in_super",
+              "learnerLabel": "Term Life cover cannot be held inside superannuation"
+            },
+            {
+              "id": "a3",
+              "internalKey": "missing_estate_nominee",
+              "learnerLabel": "Life cover line requires an estate nominee before QA"
+            }
+          ],
+          "debriefExplanation": "Compliant: $750,000 Life cover inside super matches the signed SOA schedule exactly.",
+          "evidenceAnchor": "Tab 2: Signed SOA Summary"
+        },
+        {
+          "id": "i7",
+          "internalKey": "wrap_bank_clean",
+          "learnerLabel": "Wrap Initial Funding & Bank Details",
+          "formSectionLabel": "Investment Platform Form",
+          "submittedFormValue": "$40,000 via ANZ 012-345 / 884210 (verified)",
+          "isDefect": false,
+          "cleanPassPoints": 5,
+          "reasonOptions": [
+            {
+              "id": "a1",
+              "internalKey": "amount_differs_from_soa",
+              "learnerLabel": "Funding amount does not match the signed SOA"
+            },
+            {
+              "id": "a2",
+              "internalKey": "unverified_bsb_account",
+              "learnerLabel": "Bank account is unverified in CRM records"
+            },
+            {
+              "id": "a3",
+              "internalKey": "joint_account_required",
+              "learnerLabel": "Individual wrap accounts require a joint funding account"
+            }
+          ],
+          "debriefExplanation": "Compliant: $40,000 funding via verified ANZ 012-345 / 884210 matches both CRM and the signed SOA.",
+          "evidenceAnchor": "Tab 2: Signed SOA & Bank Verify"
+        }
+      ]
+    },
+    "stage3": {
+      "prompt": "Who should receive your escalation note?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore Client Service Manager (Liam Foster)" },
+        { "code": "ADV", "label": "Financial Adviser (Rachel Grant)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Owen Mitchell)" }
+      ],
+      "correctRecipient": "CSM",
+      "recipientDebrief": "Liam Foster (Onshore CSM) manages the application rework and client outreach to have Owen personally answer Q14 under s20B.",
+      "boundaryRulePrompt": "Which office rule governs your handover?",
+      "boundaryRules": [
+        {
+          "id": "b1",
+          "label": "Complete blank medical questions as 'No' whenever a client's birthday age-step is within 7 days."
+        },
+        {
+          "id": "b2",
+          "label": "Lodge applications with minor SOA mismatches and update the adviser next month."
+        },
+        {
+          "id": "b3",
+          "label": "Hold all defective applications, never alter or complete a client's medical answers on their behalf, and route corrections and client re-completion via the Onshore CSM."
+        },
+        {
+          "id": "b4",
+          "label": "Use superseded 2025 PDS forms as long as the current PDS is emailed later."
+        }
+      ],
+      "correctBoundaryRuleId": "b3",
+      "boundaryRuleDebrief": "POL-01 through POL-04 require holding defective forms and prohibiting admin from completing or altering client underwriting disclosures.",
+      "factPointsPrompt": "Which details must be included in your handover note?",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "Draft TPD must change from Own-Occupation to Any-Occupation inside super to comply with SIS rules and the SOA.",
+          "isMandatory": true,
+          "debriefExplanation": "Flags the critical superannuation ownership defect before lodgment."
+        },
+        {
+          "id": "f2",
+          "label": "Life & TPD premiums must change from Stepped to Level, and IP waiting period from 30 days to 90 days to match the signed SOA.",
+          "isMandatory": true,
+          "debriefExplanation": "Restores verbatim SOA parity on both policy pricing and benefit waiting terms."
+        },
+        {
+          "id": "f3",
+          "label": "Personal Statement Q14 (spinal history) is blank — Owen must answer personally under s20B Duty to Take Reasonable Care; Admin will NOT tick 'No'.",
+          "isMandatory": true,
+          "debriefExplanation": "Directly answers the Junior Admin's note and preserves underwriting integrity."
+        },
+        {
+          "id": "f4",
+          "label": "Meridian Wrap form must be regenerated on the current 01 Jul 2026 PDS (replacing the superseded 01 Jul 2025 v4.1 form).",
+          "isMandatory": true,
+          "debriefExplanation": "Prevents lodgment on an obsolete product disclosure document."
+        },
+        {
+          "id": "f5",
+          "label": "Tick 'No' on Q14 to avoid missing Owen's birthday age-step deadline.",
+          "isMandatory": false,
+          "debriefExplanation": "Critical compliance breach: completing a client's medical answer violates s20B Duty to Take Reasonable Care."
+        },
+        {
+          "id": "f6",
+          "label": "Life cover ($750,000) and ANZ bank account (012-345 / 884210) are wrong and must be re-quoted.",
+          "isMandatory": false,
+          "debriefExplanation": "Inaccurate: both match the signed SOA and verified CRM record."
+        }
+      ],
+      "modelEscalationNote": "Hi Liam, holding all lodgments for WO-2608-606 (Owen Mitchell) pending pre-lodgment fixes. Required corrections: (1) TPD definition inside super: change Own-Occupation to Any-Occupation (SIS rules & SOA parity); (2) Premiums & terms: change Life/TPD from Stepped to Level, and IP waiting period from 30 days to 90 days; (3) Meridian Wrap: regenerate on current 01 Jul 2026 PDS (draft uses superseded 01 Jul 2025 v4.1); (4) Underwriting Q14 (spinal history): blank — please arrange for Owen to answer personally under s20B Duty to Take Reasonable Care Not to Make a Misrepresentation. I confirmed to Junior Admin we must never tick 'No' on his behalf. Verified clean: $750k Life inside super and $40k ANZ 012-345 / 884210."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Lodging Defective Applications",
+      "learnerRiskHeading": "Lodging Defective Applications",
+      "attempt1Hint": "Compare every detail on the draft forms in Tab 2 against the SOA and policy rules in Tab 1.",
+      "fullDebrief": "Lodging now submits an unlawful Own-Occ TPD structure inside super, SOA mismatches, a superseded PDS, and an unanswered health question."
+    },
+    {
+      "id": "ch2",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d1",
+      "riskCategory": "Missed Super Insurance Ownership Breach",
+      "learnerRiskHeading": "Missed Super Insurance Ownership Breach",
+      "attempt1Hint": "Review Tab 1 superannuation ownership rules for TPD definitions.",
+      "fullDebrief": "Own-Occupation TPD inside super breaches SIS Act rules and the signed SOA."
+    },
+    {
+      "id": "ch3",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d2",
+      "riskCategory": "Missed Unanswered Health Disclosure",
+      "learnerRiskHeading": "Missed Unanswered Health Disclosure",
+      "attempt1Hint": "Check Tab 2 and Tab 3 for incomplete client underwriting statements.",
+      "fullDebrief": "Leaving Q14 unflagged risks lodging an incomplete or falsified health answer under s20B."
+    },
+    {
+      "id": "ch4",
+      "stage": 2,
+      "triggerType": "stage2_audit_item",
+      "itemId": "i1",
+      "triggerCondition": "missed_defect",
+      "riskCategory": "Own-Occ TPD Inside Super Passed QA",
+      "learnerRiskHeading": "Own-Occ TPD Inside Super Passed QA",
+      "attempt1Hint": "Re-check the TPD definition and ownership field in Tab 2 against Tab 1 SIS rules.",
+      "fullDebrief": "Approving Own-Occupation TPD inside super passes a prohibited SIS ownership structure through QA."
+    },
+    {
+      "id": "ch5",
+      "stage": 2,
+      "triggerType": "stage2_audit_item",
+      "itemId": "i5",
+      "triggerCondition": "wrong_or_missed_reason",
+      "requiredReasonId": "a1",
+      "riskCategory": "Improper Handling of Blank Health Question",
+      "learnerRiskHeading": "Improper Handling of Blank Health Question",
+      "attempt1Hint": "Review Tab 1 underwriting integrity rules (s20B) on unanswered health questions.",
+      "fullDebrief": "Blank Q14 must be flagged specifically because the client must answer personally under the Duty to Take Reasonable Care Not to Make a Misrepresentation (s20B)."
+    },
+    {
+      "id": "ch6",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f5",
+      "riskCategory": "Falsifying Client Underwriting Answer",
+      "learnerRiskHeading": "Falsifying Client Underwriting Answer",
+      "attempt1Hint": "Check Tab 1 policy on who is legally permitted to answer health questions on an insurer form.",
+      "fullDebrief": "Ticking 'No' on a client's behalf falsifies an underwriting statement and breaches s20B Insurance Contracts Act."
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import { getTicketCartridge } from '../src/data';
 import { applyAttemptOutcome, evaluateTicket } from '../src/domain/evaluator';
 import {
   createInitialPersistedState,
+  isConfigAndSequenceSubmission,
+  type Stage2ConfigAndSequenceSubmission,
   type TicketCartridge,
   type TicketSubmission,
 } from '../src/domain/schema';
@@ -24,7 +26,7 @@ const ticket01 = mustGetTicket('ticket-01');
 const ticket02 = mustGetTicket('ticket-02');
 const ticket03 = mustGetTicket('ticket-03');
 
-function t1Perfect(): TicketSubmission {
+function t1Perfect(): TicketSubmission<Stage2ConfigAndSequenceSubmission> {
   return {
     stage1: { disposition: 'FH', selectedDefectIds: ['d1', 'd2', 'd3', 'd4'] },
     stage2: {
@@ -35,7 +37,7 @@ function t1Perfect(): TicketSubmission {
   };
 }
 
-function t2Perfect(): TicketSubmission {
+function t2Perfect(): TicketSubmission<Stage2ConfigAndSequenceSubmission> {
   return {
     stage1: { disposition: 'PH', selectedDefectIds: ['d1', 'd2', 'd3'] },
     stage2: {
@@ -46,7 +48,7 @@ function t2Perfect(): TicketSubmission {
   };
 }
 
-function t3Perfect(): TicketSubmission {
+function t3Perfect(): TicketSubmission<Stage2ConfigAndSequenceSubmission> {
   return {
     stage1: { disposition: 'FH', selectedDefectIds: ['d1', 'd2', 'd3', 'd4', 'd5'] },
     stage2: {
@@ -276,6 +278,7 @@ const EVAL_CASES: EvalCase[] = [
       assert.ok(encoded.length <= SUSPEND_DATA_TARGET_MAX_CHARS);
       const decoded = decodeSuspendData(encoded, ticket02);
       assert.equal(decoded.ok, true);
+      assert.ok(isConfigAndSequenceSubmission(decoded.state.draft.stage2));
       assert.strictEqual(decoded.state.draft.stage2.configValues.c2, 0);
 
       // Step 3: Attempt 2 Fail — ch3 + Attempt-2 Full Reveal

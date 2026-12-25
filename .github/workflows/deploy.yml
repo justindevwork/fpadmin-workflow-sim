@@ -34,10 +34,10 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit
 
-      - name: Run unit and 12-case eval suite
+      - name: Run unit tests, linter & 32-case eval suite
         run: npm test
 
-      - name: Build neutral Standalone Hub bundle
+      - name: Build Portfolio Showcase bundle
         run: npm run build
 
       - name: Verify zero external CDNs in dist

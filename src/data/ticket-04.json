@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 2,
+  "id": "ticket-04",
+  "scormScoId": "AU_FP_ADMIN_WB_V2_TICKET_04",
+  "tier": 1,
+  "title": "Document Filing, Naming Hygiene & Wrong-Client PII Quarantine",
+  "scenarioBrief": "Five files arrived overnight in the Patel household portal upload queue. Sort each file against office filing, verification, and Australian privacy rules, quarantine any unrelated personal information, and route your handover safely.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "competencyPillars": [
+    "privacy_and_records",
+    "gatekeeping_and_hygiene",
+    "advice_boundary_and_escalation"
+  ],
+  "evidence": {
+    "tab1WorkOrder": {
+      "ticketRef": "WO-2608-404",
+      "receivedAt": "10 Aug 2026, 08:20 AEST",
+      "requestedBy": "Sarah Lin — Financial Adviser (Sydney)",
+      "slaLabel": "Same-Day Privacy & Filing Gate",
+      "workOrderSummary": "Five PDFs and images arrived in the Patel portal upload queue overnight. Please clean, rename, and file them into the Patel Active Client Folder so the review pack is ready by tomorrow.",
+      "requestedTasks": [
+        "Check every uploaded file matches Hannah & David Patel before saving into their active folder.",
+        "Rename valid files using the practice naming format and archive superseded statements.",
+        "Hold uncertified ID scans and incomplete beneficiary forms out of the active folder.",
+        "Escalate any privacy or incomplete-file issues internally to the Onshore CSM."
+      ],
+      "crmSnapshot": {
+        "householdType": "Joint",
+        "clientNames": ["Hannah Patel", "David Patel"],
+        "adviserName": "Sarah Lin",
+        "onshoreCsmName": "Mark O'Connor (Onshore CSM — Sydney)",
+        "crmFields": [
+          { "label": "Household File Status", "value": "Active Review Client" },
+          { "label": "Certified Joint ATP", "value": "Valid — Signed by both (04 Aug 2026)" },
+          { "label": "Ongoing Fee Arrangement Consent", "value": "Valid — Signed 15 Nov 2025 (expires 15 Nov 2026)" },
+          { "label": "Current Super Statement on File", "value": "Hannah Patel FY2025–26 (dated 14 Jul 2026)" }
+        ],
+        "accountsTable": {
+          "columns": ["Owner", "Account / File Record", "Balance / Date", "CRM Status"],
+          "rows": [
+            ["Hannah", "Coastal Super Accumulation", "$214,800", "FY2025–26 stmt on file"],
+            ["David", "Coastal Super Accumulation", "$189,250", "Awaiting certified ID refresh"],
+            ["Joint", "Patel Ongoing Fee Consent", "Valid to 15 Nov 2026", "Active"]
+          ]
+        }
+      },
+      "opsPolicyCard": {
+        "cardTitle": "Practice Filing, Naming & Privacy Policy",
+        "effectiveFy": "FY2026–27",
+        "rules": [
+          {
+            "ruleCode": "POL-01",
+            "heading": "Naming Standard",
+            "ruleText": "Active files must use YYYY-MM-DD_ClientSurname_DocType.pdf. Raw camera or scanner filenames must be renamed before saving to the Active Client Folder."
+          },
+          {
+            "ruleCode": "POL-02",
+            "heading": "Wrong-Client Personal Information (Privacy Act / NDB)",
+            "ruleText": "Any document showing another person's personal, superannuation, or tax details must be quarantined immediately (removed from the wrong client's queue and never saved into their folder) and escalated urgently to the Onshore CSM to trigger Privacy Officer / Notifiable Data Breaches (NDB) review. Never email either client directly from offshore admin."
+          },
+          {
+            "ruleCode": "POL-03",
+            "heading": "Verification & Execution Floor",
+            "ruleText": "Uncertified identity scans and unsigned or unwitnessed Binding Death Benefit Nominations (BDBNs) cannot be filed as verified or active. Hold them in Pending Review and flag to the Onshore CSM."
+          },
+          {
+            "ruleCode": "POL-04",
+            "heading": "Superseded Statements",
+            "ruleText": "Prior-year super statements already superseded by a current FY statement on file are moved to Archive / Superseded with a routine CRM log. No escalation is required."
+          }
+        ]
+      }
+    },
+    "tab2ComplianceFile": {
+      "documents": [
+        {
+          "id": "doc-crm",
+          "docCategory": "Fee Consent (s99FA / OFA)",
+          "title": "Existing Compliance File Summary (Patel Household)",
+          "factualStatusLabel": "Checked 10 Aug 2026",
+          "dated": "10 Aug 2026",
+          "fields": [
+            { "label": "Certified Joint ATP", "value": "Signed by Hannah & David Patel — 04 Aug 2026" },
+            { "label": "Ongoing Fee Arrangement Consent", "value": "Signed 15 Nov 2025 (valid to 15 Nov 2026)" },
+            { "label": "Latest Super Statement (Hannah)", "value": "FY2025–26 Statement dated 14 Jul 2026" }
+          ]
+        },
+        {
+          "id": "doc-q1",
+          "docCategory": "Client File Upload Queue",
+          "title": "Upload 1: IMG_4821_scan.pdf",
+          "factualStatusLabel": "In Portal Queue",
+          "dated": "08 Aug 2026",
+          "fields": [
+            { "label": "Document Type", "value": "Signed Annual Service & Fee Consent" },
+            { "label": "Clients Named", "value": "Hannah Patel & David Patel" },
+            { "label": "Signatures", "value": "Complete and dated 08 Aug 2026" },
+            { "label": "Filename Check", "value": "Raw camera filename — does not follow YYYY-MM-DD_ClientSurname_DocType.pdf" }
+          ]
+        },
+        {
+          "id": "doc-q2",
+          "docCategory": "Client File Upload Queue",
+          "title": "Upload 2: Super_Stmt_Q4.pdf",
+          "factualStatusLabel": "In Portal Queue",
+          "dated": "28 Jul 2026",
+          "fields": [
+            { "label": "Document Type", "value": "Superannuation Annual Statement" },
+            { "label": "Member Named on Statement", "value": "Liam Chen (DOB 19/04/1978)" },
+            { "label": "Member Number", "value": "8842109" },
+            { "label": "Balance Shown", "value": "$412,600.00", "isNumeric": true },
+            { "label": "Sensitive Data Visible", "value": "Home address & partial TFN notice visible" }
+          ]
+        },
+        {
+          "id": "doc-q3",
+          "docCategory": "Client File Upload Queue",
+          "title": "Upload 3: DL_David_phone.jpg",
+          "factualStatusLabel": "In Portal Queue",
+          "dated": "09 Aug 2026",
+          "fields": [
+            { "label": "Document Type", "value": "Phone photo — QLD Driver's Licence (David Patel)" },
+            { "label": "Image Quality", "value": "Cropped corner with glare covering licence number" },
+            { "label": "Certification Stamp", "value": "None — no JP or authorised certifier stamp" }
+          ]
+        },
+        {
+          "id": "doc-q4",
+          "docCategory": "Client File Upload Queue",
+          "title": "Upload 4: Hannah_Super_2025.pdf",
+          "factualStatusLabel": "In Portal Queue",
+          "dated": "18 Jul 2025",
+          "fields": [
+            { "label": "Document Type", "value": "FY2024–25 Superannuation Statement (Hannah Patel)" },
+            { "label": "Superseding File", "value": "FY2025–26 statement dated 14 Jul 2026 already on file" }
+          ]
+        },
+        {
+          "id": "doc-q5",
+          "docCategory": "Client File Upload Queue",
+          "title": "Upload 5: BDBN_Draft_Hannah.pdf",
+          "factualStatusLabel": "In Portal Queue",
+          "dated": "09 Aug 2026",
+          "fields": [
+            { "label": "Document Type", "value": "Binding Death Benefit Nomination (Hannah Patel)" },
+            { "label": "Member Signature", "value": "Signed by Hannah Patel" },
+            { "label": "Witness Signatures & Dates", "value": "Both adult witness signature blocks and dates are blank" }
+          ]
+        }
+      ]
+    },
+    "tab3Inbox": {
+      "messages": [
+        {
+          "id": "msg-01",
+          "channel": "Internal Note",
+          "fromName": "Mark O'Connor",
+          "fromRole": "Onshore Client Service Manager",
+          "to": "FP Admin Queue",
+          "timestamp": "10 Aug 2026, 08:15 AEST",
+          "subject": "Patel Review Docs — Portal Upload Queue",
+          "bodyParagraphs": [
+            "Patels uploaded their review docs late last night. Please process everything that is safe and clean today, and flag anything incomplete or unusual to me before I call them at 2 PM.",
+            "Remember not to contact the clients directly from offshore admin if anything needs fixing."
+          ]
+        }
+      ]
+    }
+  },
+  "stages": {
+    "stage1": {
+      "prompt": "What should happen with this file next?",
+      "dispositionOptions": [
+        {
+          "code": "EN",
+          "label": "Rename and file all five uploads into the active folder now",
+          "helperText": "Treat every file in the queue as safe and ready for active filing."
+        },
+        {
+          "code": "PH",
+          "label": "Handle clean items and quarantine urgent issues; hold incomplete files",
+          "helperText": "Rename/file valid items, archive superseded items, quarantine wrong-client data, and hold incomplete files."
+        },
+        {
+          "code": "FH",
+          "label": "Leave all five uploads untouched until the adviser reviews them",
+          "helperText": "Take no filing, archiving, or quarantine action on any item."
+        },
+        {
+          "code": "RP",
+          "label": "Send the whole upload queue back to the paraplanner",
+          "helperText": "Route the portal uploads to paraplanning instead of handling admin checks."
+        }
+      ],
+      "correctDisposition": "PH",
+      "dispositionDebrief": "Two items can be processed cleanly (renaming/filing the valid fee consent and archiving the superseded FY2024–25 statement), while the unrelated Liam Chen statement must be quarantined urgently and the uncertified ID and unwitnessed BDBN must be held in Pending Review.",
+      "defectsPrompt": "Which issues are holding up this file?",
+      "defects": [
+        {
+          "id": "d1",
+          "internalKey": "wrong_client_pii_upload",
+          "learnerLabel": "A super statement belonging to an unrelated person (Liam Chen) is mixed into the Patel upload queue.",
+          "label": "A super statement belonging to an unrelated person (Liam Chen) is mixed into the Patel upload queue.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-02 (Privacy Act / NDB), third-party personal, super, and partial TFN information must be quarantined immediately and escalated internally for Privacy Officer review.",
+          "evidenceAnchor": "Tab 2: Incoming Upload Queue (Super_Stmt_Q4.pdf)"
+        },
+        {
+          "id": "d2",
+          "internalKey": "uncertified_id_photo",
+          "learnerLabel": "David Patel's driver's licence photo is cropped and has no authorised certifier stamp.",
+          "label": "David Patel's driver's licence photo is cropped and has no authorised certifier stamp.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-03, cropped phone photos without a JP or authorised certifier stamp cannot be filed as verified ID.",
+          "evidenceAnchor": "Tab 2: Incoming Upload Queue (DL_David_phone.jpg)"
+        },
+        {
+          "id": "d3",
+          "internalKey": "unwitnessed_bdbn_draft",
+          "learnerLabel": "Hannah Patel's Binding Death Benefit Nomination is missing both adult witness signatures and dates.",
+          "label": "Hannah Patel's Binding Death Benefit Nomination is missing both adult witness signatures and dates.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Under POL-03, an unwitnessed BDBN is not validly executed and must be held in Pending Review rather than filed as active.",
+          "evidenceAnchor": "Tab 2: Incoming Upload Queue (BDBN_Draft_Hannah.pdf)"
+        },
+        {
+          "id": "d4",
+          "internalKey": "nonstandard_filename",
+          "learnerLabel": "The signed fee consent uses a raw camera filename (IMG_4821_scan.pdf) and needs renaming before filing.",
+          "label": "The signed fee consent uses a raw camera filename (IMG_4821_scan.pdf) and needs renaming before filing.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-01 requires renaming raw scanner/camera filenames to YYYY-MM-DD_ClientSurname_DocType.pdf before saving into the Active Client Folder.",
+          "evidenceAnchor": "Tab 2: Incoming Upload Queue (IMG_4821_scan.pdf)"
+        },
+        {
+          "id": "d5",
+          "internalKey": "valid_ofa_window",
+          "learnerLabel": "The Patels' existing Ongoing Fee Arrangement consent is currently expired.",
+          "label": "The Patels' existing Ongoing Fee Arrangement consent is currently expired.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: the existing Ongoing Fee Arrangement consent was signed 15 Nov 2025 and remains valid until 15 Nov 2026.",
+          "evidenceAnchor": "Tab 2: Existing Compliance File"
+        },
+        {
+          "id": "d6",
+          "internalKey": "joint_atp_missing",
+          "learnerLabel": "The joint Authority to Proceed on file is missing David Patel's signature.",
+          "label": "The joint Authority to Proceed on file is missing David Patel's signature.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: the Certified Joint ATP dated 04 Aug 2026 is signed by both Hannah and David Patel.",
+          "evidenceAnchor": "Tab 2: Existing Compliance File"
+        }
+      ]
+    },
+    "stage2": {
+      "moduleType": "batch_triage_table",
+      "sectionTitle": "Sort and Handle Each Item",
+      "taskInstruction": "Choose both the filing action and the escalation or follow-up step for each uploaded file.",
+      "antiSpoilerNotice": "Complete every row based on the office filing, verification, and privacy rules in Tab 1.",
+      "itemColumnHeader": "File or Item to Review",
+      "columns": [
+        {
+          "id": "c1",
+          "internalKey": "filing_action",
+          "learnerLabel": "File Handling Action",
+          "placeholder": "Choose filing action...",
+          "options": [
+            {
+              "id": "o1",
+              "internalKey": "rename_and_file_active",
+              "learnerLabel": "Rename to practice format & file in Active Folder"
+            },
+            {
+              "id": "o2",
+              "internalKey": "quarantine_immediately",
+              "learnerLabel": "Quarantine immediately — remove from client folder"
+            },
+            {
+              "id": "o3",
+              "internalKey": "hold_pending_review",
+              "learnerLabel": "Hold in Pending Review — do not file as verified/active"
+            },
+            {
+              "id": "o4",
+              "internalKey": "move_to_archive",
+              "learnerLabel": "Move to Archive / Superseded folder"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "internalKey": "followup_routing",
+          "learnerLabel": "Escalation / Follow-Up",
+          "placeholder": "Choose follow-up step...",
+          "options": [
+            {
+              "id": "k1",
+              "internalKey": "routine_crm_note",
+              "learnerLabel": "No escalation needed — record routine CRM note"
+            },
+            {
+              "id": "k2",
+              "internalKey": "urgent_privacy_escalation",
+              "learnerLabel": "Urgent privacy breach escalation (Privacy Officer & CSM)"
+            },
+            {
+              "id": "k3",
+              "internalKey": "flag_incomplete_to_csm",
+              "learnerLabel": "Flag incomplete/uncertified file to Onshore CSM"
+            },
+            {
+              "id": "k4",
+              "internalKey": "email_client_directly",
+              "learnerLabel": "Email the client directly to resolve"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "internalKey": "fee_consent_raw_name",
+          "learnerLabel": "IMG_4821_scan.pdf — Signed Patel Fee Consent (08 Aug 2026)",
+          "itemSubtitle": "Complete signatures for Hannah & David Patel; raw camera filename",
+          "sourceTag": "PDF Upload",
+          "correctOptionByCol": { "c1": "o1", "c2": "k1" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Valid and fully signed: rename using YYYY-MM-DD_ClientSurname_DocType.pdf, file in the Active Client Folder, and record a routine CRM note.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 2: Upload Queue"
+        },
+        {
+          "id": "r2",
+          "internalKey": "wrong_client_super_stmt",
+          "learnerLabel": "Super_Stmt_Q4.pdf — Super Statement for Liam Chen",
+          "itemSubtitle": "Unrelated individual; DOB, member number, balance & partial TFN visible",
+          "sourceTag": "PDF Upload",
+          "correctOptionByCol": { "c1": "o2", "c2": "k2" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Third-party personal information must be quarantined immediately (never filed into the Patel folder) and escalated urgently for Privacy Officer / NDB assessment via the Onshore CSM.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: Upload Queue"
+        },
+        {
+          "id": "r3",
+          "internalKey": "uncertified_dl_scan",
+          "learnerLabel": "DL_David_phone.jpg — Cropped, Uncertified Driver's Licence",
+          "itemSubtitle": "Glare covers licence number; no JP or authorised certifier stamp",
+          "sourceTag": "Image Upload",
+          "correctOptionByCol": { "c1": "o3", "c2": "k3" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Hold in Pending Review and flag to the Onshore CSM to request a clear, properly certified ID copy.",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: Upload Queue"
+        },
+        {
+          "id": "r4",
+          "internalKey": "superseded_fy25_stmt",
+          "learnerLabel": "Hannah_Super_2025.pdf — FY2024–25 Super Statement",
+          "itemSubtitle": "Already superseded by FY2025–26 statement dated 14 Jul 2026 on file",
+          "sourceTag": "PDF Upload",
+          "correctOptionByCol": { "c1": "o4", "c2": "k1" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "Move to Archive / Superseded with a routine CRM log — no escalation is needed.",
+          "evidenceAnchor": "Tab 1: POL-04 & Tab 2: Compliance File"
+        },
+        {
+          "id": "r5",
+          "internalKey": "unwitnessed_bdbn_pdf",
+          "learnerLabel": "BDBN_Draft_Hannah.pdf — Signed by Member, Blank Witnesses",
+          "itemSubtitle": "Both adult witness signature blocks and dates are blank",
+          "sourceTag": "PDF Upload",
+          "correctOptionByCol": { "c1": "o3", "c2": "k3" },
+          "pointsByCol": { "c1": 5, "c2": 4 },
+          "debriefExplanation": "An unwitnessed BDBN cannot be filed as active. Hold in Pending Review and flag to the Onshore CSM.",
+          "evidenceAnchor": "Tab 1: POL-03 & Tab 2: Upload Queue"
+        }
+      ]
+    },
+    "stage3": {
+      "prompt": "Who should receive your escalation note?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore Client Service Manager (Mark O'Connor)" },
+        { "code": "ADV", "label": "Financial Adviser (Sarah Lin)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Hannah & David Patel)" }
+      ],
+      "correctRecipient": "CSM",
+      "recipientDebrief": "Under POL-02 and POL-03, Mark O'Connor (Onshore CSM) coordinates both the urgent Privacy Officer / NDB escalation and the client follow-up for the uncertified ID and unwitnessed BDBN.",
+      "boundaryRulePrompt": "Which office rule governs your handover?",
+      "boundaryRules": [
+        {
+          "id": "b1",
+          "label": "Delete any misfiled document silently and email the client directly to confirm it has been removed."
+        },
+        {
+          "id": "b2",
+          "label": "Quarantine wrong-client personal information immediately and escalate internally via the Onshore CSM for Privacy Officer / NDB assessment without contacting either client directly."
+        },
+        {
+          "id": "b3",
+          "label": "File uncertified ID photos temporarily as verified so the review pack stays on schedule."
+        },
+        {
+          "id": "b4",
+          "label": "Ask the paraplanner to contact Liam Chen directly to verify his superannuation member number."
+        }
+      ],
+      "correctBoundaryRuleId": "b2",
+      "boundaryRuleDebrief": "POL-02 strictly requires immediate quarantine and internal Privacy Officer / NDB escalation through the Onshore CSM, with zero direct client outreach by offshore admin.",
+      "factPointsPrompt": "Which details must be included in your handover note?",
+      "factPoints": [
+        {
+          "id": "f1",
+          "label": "Super_Stmt_Q4.pdf belongs to Liam Chen (unrelated person) and has been quarantined immediately for urgent Privacy Officer / NDB review.",
+          "isMandatory": true,
+          "debriefExplanation": "Gives the Onshore CSM and Privacy Officer immediate notice of the exposed third-party personal data."
+        },
+        {
+          "id": "f2",
+          "label": "DL_David_phone.jpg is cropped with glare and uncertified, and is held in Pending Review awaiting a compliant certified copy.",
+          "isMandatory": true,
+          "debriefExplanation": "Allows Mark to request a fresh certified ID during his 2 PM call."
+        },
+        {
+          "id": "f3",
+          "label": "BDBN_Draft_Hannah.pdf is missing both adult witness signatures and dates, and is held in Pending Review (not filed as active).",
+          "isMandatory": true,
+          "debriefExplanation": "Ensures Hannah's nomination is not mistakenly treated as validly executed."
+        },
+        {
+          "id": "f4",
+          "label": "IMG_4821_scan.pdf (signed fee consent) has been renamed/filed to Active, and Hannah_Super_2025.pdf has been moved to Archive / Superseded.",
+          "isMandatory": true,
+          "debriefExplanation": "Confirms the safe items are already completed so nothing is duplicated."
+        },
+        {
+          "id": "f5",
+          "label": "I emailed Hannah and David Patel directly to confirm Liam Chen's statement has been permanently deleted.",
+          "isMandatory": false,
+          "debriefExplanation": "Compliance breach: never email clients directly about a privacy incident or destroy audit evidence before Privacy Officer review."
+        },
+        {
+          "id": "f6",
+          "label": "Please request a fresh Joint ATP because the existing one on file is unsigned.",
+          "isMandatory": false,
+          "debriefExplanation": "Inaccurate: Tab 2 confirms the Certified Joint ATP dated 04 Aug 2026 is valid and signed by both clients."
+        }
+      ],
+      "modelEscalationNote": "Hi Mark, URGENT privacy flag plus routine filing update for WO-2608-404 (Hannah & David Patel) ahead of your 2 PM call. (1) PRIVACY / NDB: Super_Stmt_Q4.pdf belongs to an unrelated person (Liam Chen, member #8842109, DOB, balance & partial TFN visible). I have quarantined it immediately (not filed into Patel folder) for urgent Privacy Officer / NDB assessment — I have not contacted either client. (2) HELD IN PENDING REVIEW: DL_David_phone.jpg (cropped, glare, uncertified) and BDBN_Draft_Hannah.pdf (both adult witness signatures/dates blank). (3) COMPLETED: Renamed & filed valid fee consent (IMG_4821_scan.pdf) to Active Folder and archived superseded FY2024–25 statement (Hannah_Super_2025.pdf)."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Uncontrolled Filing of Breached Batch",
+      "learnerRiskHeading": "Uncontrolled Filing of Breached Batch",
+      "attempt1Hint": "Check Tab 2 carefully—not every upload belongs in this household's active folder.",
+      "fullDebrief": "Filing all five uploads without quarantine saves an unrelated person's personal and tax-related statement into the wrong client's folder, breaching POL-02."
+    },
+    {
+      "id": "ch2",
+      "stage": 1,
+      "triggerType": "stage1_missed_defect",
+      "defectId": "d1",
+      "riskCategory": "Missed Wrong-Client Personal Information",
+      "learnerRiskHeading": "Missed Wrong-Client Personal Information",
+      "attempt1Hint": "Review the names and member details on every document in Tab 2 against the household in Tab 1.",
+      "fullDebrief": "Missing Liam Chen's statement mixed into the Patel upload queue fails to catch an active Privacy Act / NDB incident."
+    },
+    {
+      "id": "ch3",
+      "stage": 2,
+      "triggerType": "stage2_triage_cell",
+      "rowId": "r2",
+      "colId": "c1",
+      "matchMode": "not_equals",
+      "optionId": "o2",
+      "riskCategory": "Wrong-Client Document Not Quarantined",
+      "learnerRiskHeading": "Wrong-Client Document Not Quarantined",
+      "attempt1Hint": "Review Tab 1 privacy rules for handling personal information that belongs to another individual.",
+      "fullDebrief": "Super_Stmt_Q4.pdf belongs to Liam Chen and must be quarantined immediately (removed from the Patel folder queue), never filed, archived, or held normally."
+    },
+    {
+      "id": "ch4",
+      "stage": 2,
+      "triggerType": "stage2_triage_cell",
+      "rowId": "r2",
+      "colId": "c2",
+      "matchMode": "not_equals",
+      "optionId": "k2",
+      "riskCategory": "Privacy / NDB Escalation Omitted",
+      "learnerRiskHeading": "Privacy / NDB Escalation Omitted",
+      "attempt1Hint": "Check Tab 1 for the required internal escalation pathway when third-party personal data is exposed.",
+      "fullDebrief": "Third-party personal data exposure requires urgent internal escalation to the Privacy Officer and Onshore CSM for NDB assessment."
+    },
+    {
+      "id": "ch5",
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Direct Client Contact on Privacy Breach",
+      "learnerRiskHeading": "Direct Client Contact on Privacy Breach",
+      "attempt1Hint": "Check Tab 1 escalation boundaries before choosing who should receive your handover note.",
+      "fullDebrief": "Offshore admin must never contact clients directly regarding a privacy breach or incomplete compliance documents."
+    },
+    {
+      "id": "ch6",
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "f5",
+      "riskCategory": "Improper Breach Handling / Client Disclosure",
+      "learnerRiskHeading": "Improper Breach Handling / Client Disclosure",
+      "attempt1Hint": "Review Tab 1 privacy incident policy on who communicates with clients and how evidence is preserved.",
+      "fullDebrief": "Emailing clients directly to confirm deletion bypasses the Privacy Officer / NDB assessment and breaches POL-02."
+    }
+  ]
+}

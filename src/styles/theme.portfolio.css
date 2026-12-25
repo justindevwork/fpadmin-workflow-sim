@@ -1,0 +1,33 @@
+/**
+ * Personal Portfolio Brand Token Sheet — Editorial Midnight & Champagne
+ *
+ * Committed public/GitHub Pages default palette (DEC-02, DEC-19).
+ * Swapped out for gitignored src/styles/theme.scorm.local.css when
+ * VITE_BUILD_TARGET=scorm and the local file is present.
+ * Zero external CDN fonts or stylesheets.
+ */
+
+:root {
+  /* Core Brand & Accent Palette */
+  --brand-ink: #1e1b2e;                 /* Deep Midnight Ink — primary ink, dark header bars (16.7:1 on #FFF) */
+  --brand-primary: #43307a;             /* Plum-Indigo — primary CTAs, section headings (10.6:1 with #FFF) */
+  --brand-accent: #6d4cc2;              /* Iris-Violet — hover, active tabs, links, focus rings (6.0:1 on #FFF) */
+  --brand-highlight: #fde68a;           /* Warm Champagne Gold — dark --brand-ink / --brand-primary surfaces ONLY */
+  --brand-highlight-muted: #a78bfa;     /* Subtle badge & dark-bar divider accent */
+  --brand-muted: #5b586e;               /* Secondary / muted copy (6.8:1 on #FFF) */
+
+  /* 90/10 Whisper-Neutral Paper Surfaces & Elevation */
+  --brand-paper: #ffffff;
+  --brand-canvas: #f9f8fc;
+  --brand-surface: #f3f2f7;
+  --brand-border: #e4e2ec;
+  --brand-hover-tint: #f5f3ff;
+  --brand-card-hover: #faf9ff;
+  --brand-shadow-cta: 0 4px 12px rgba(67, 48, 122, 0.22);
+  --brand-shadow-card: 0 4px 14px rgba(67, 48, 122, 0.08);
+
+  /* Protected Semantic Status Palette (never overridden by decorative branding) */
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-error: #b91c1c;
+}

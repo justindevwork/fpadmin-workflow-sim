@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getTicketCartridge } from '../src/data';
 import { applyAttemptOutcome } from '../src/domain/evaluator';
-import { createEmptySubmission, type TicketSubmission } from '../src/domain/schema';
+import {
+  createEmptySubmission,
+  type Stage2ConfigAndSequenceSubmission,
+  type TicketSubmission,
+} from '../src/domain/schema';
 import { decodeSuspendData } from '../src/domain/suspendCodec';
 import type { Scorm12Api, WindowLike } from '../src/scorm/scormAdapter';
 import { getTicketStorageKey } from '../src/storage/localStore';
@@ -98,7 +102,7 @@ function createSpyStorage() {
   };
 }
 
-function t1Perfect(): TicketSubmission {
+function t1Perfect(): TicketSubmission<Stage2ConfigAndSequenceSubmission> {
   return {
     stage1: { disposition: 'FH', selectedDefectIds: ['d1', 'd2', 'd3', 'd4'] },
     stage2: {

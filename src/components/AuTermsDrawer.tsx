@@ -1,158 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Search, X } from 'lucide-react';
-
-interface GlossaryEntry {
-  term: string;
-  definition: string;
-}
-
-interface GlossaryGroup {
-  heading: string;
-  entries: GlossaryEntry[];
-}
-
-const AU_FP_GLOSSARY_GROUPS: GlossaryGroup[] = [
-  {
-    heading: 'Client & ID',
-    entries: [
-      {
-        term: 'CRM (Client Relationship Management)',
-        definition:
-          'The practice’s central client database holding contact details, verified legal names, account records, insurance registers, and file notes used by advisers, paraplanners, and admin staff.',
-      },
-      {
-        term: 'AML/CTF Certified ID',
-        definition:
-          'Identity verification documents (such as a passport or driver licence) certified by an authorised certifier to meet Australian Anti-Money Laundering and Counter-Terrorism Financing rules.',
-      },
-      {
-        term: 'JP (Justice of the Peace)',
-        definition:
-          'An authorised community volunteer in Australia who can legally witness signatures and certify true copies of original identity documents for financial services compliance.',
-      },
-      {
-        term: 'TFN (Tax File Number)',
-        definition:
-          'A unique personal reference number issued by the Australian Taxation Office (ATO). Super funds and platforms use a verified TFN to tax contributions accurately and link super records.',
-      },
-      {
-        term: 'Onshore CSM (Client Services Manager)',
-        definition:
-          'An Australia-based client support team member who coordinates day-to-day client communication, gathers missing documents or signatures, and liaises with advisers and offshore admin staff.',
-      },
-      {
-        term: 'Paraplanner',
-        definition:
-          'A technical specialist who assists the financial adviser by researching products, preparing strategy projections, and drafting the Statement of Advice once client data is verified.',
-      },
-    ],
-  },
-  {
-    heading: 'Super & Tax',
-    entries: [
-      {
-        term: 'SuperStream',
-        definition:
-          'The Australian electronic data standard used by super funds, employers, and platforms to process rollovers and contributions. Member details must match accurately to avoid automated rejections.',
-      },
-      {
-        term: 'SuperMatch',
-        definition:
-          'An ATO electronic lookup service that authorised super funds and practices use (with client consent and TFN) to locate a client’s existing or unclaimed super accounts.',
-      },
-      {
-        term: 'USI (Unique Superannuation Identifier)',
-        definition:
-          'A fund-specific code that identifies a particular superannuation product in Australia so rollovers and employer contributions are routed to the exact right super account.',
-      },
-      {
-        term: 's290-170 NOI (Notice of Intent)',
-        definition:
-          'A tax form lodged with a super fund notifying the trustee that a member intends to claim a personal tax deduction for eligible personal super contributions, which must be acknowledged before certain withdrawals or rollovers.',
-      },
-      {
-        term: 'BDBN (Binding Death Benefit Nomination)',
-        definition:
-          'A formal super fund instruction directing the trustee on who must receive a member’s super balance and insurance proceeds upon death, provided the form meets legal execution and eligibility rules.',
-      },
-      {
-        term: 'SIS Dependant',
-        definition:
-          'A person legally eligible under the Superannuation Industry (Supervision) Act to receive a super death benefit directly—typically a spouse, child, financial dependant, or someone in an interdependency relationship.',
-      },
-      {
-        term: 'LPR (Legal Personal Representative / Estate)',
-        definition:
-          'The executor of a deceased person’s Will (or court-appointed administrator), who can receive a super death benefit on behalf of the member’s estate to be distributed under the Will.',
-      },
-      {
-        term: 'CGT (Capital Gains Tax)',
-        definition:
-          'Australian tax that may apply to the profit made when selling or disposing of capital assets such as shares or managed funds outside super, depending on ownership structure and holding period.',
-      },
-      {
-        term: 'In-Specie Transfer',
-        definition:
-          'Moving existing investments (such as shares or managed funds) directly from one account or platform to another without selling them down to cash first.',
-      },
-    ],
-  },
-  {
-    heading: 'Advice & Insurance',
-    entries: [
-      {
-        term: 'SOA (Statement of Advice)',
-        definition:
-          'A formal written document prepared for an Australian financial planning client that sets out the financial adviser’s personal recommendations, reasoning, risks, and fees.',
-      },
-      {
-        term: 'ATP (Authority to Proceed)',
-        definition:
-          'The signed instruction from a client confirming they have received and understood the Statement of Advice and authorise the practice to carry out the agreed implementation steps.',
-      },
-      {
-        term: 'FSG (Financial Services Guide)',
-        definition:
-          'A mandatory Australian disclosure document given to retail clients explaining who the advice licensee is, what services they offer, how they are paid, and how complaints are handled.',
-      },
-      {
-        term: 'Written Ongoing Fee Consent',
-        definition:
-          'A client’s signed written agreement authorising ongoing advice fees to be deducted for a set period, required under Australian financial services law before fees can be charged or renewed.',
-      },
-      {
-        term: 'Wrap Cash Reserve',
-        definition:
-          'The minimum cash balance held inside an investment or super wrap platform account to cover ongoing platform administration fees, advice fees, insurance premiums, or pension payments.',
-      },
-      {
-        term: 'TPD (Total & Permanent Disability Cover)',
-        definition:
-          'Insurance that pays a lump sum if the insured person becomes totally and permanently unable to work due to illness or injury, subject to the policy’s specific definition.',
-      },
-      {
-        term: 'Trauma Cover',
-        definition:
-          'Also called critical illness insurance, this policy pays a lump sum if the insured person is diagnosed with a specified serious medical condition (such as cancer, stroke, or heart attack).',
-      },
-      {
-        term: 'Underwriting',
-        definition:
-          'The insurer’s assessment of an applicant’s health, occupation, and lifestyle to decide whether to offer new or increased insurance cover and on what terms, loadings, or exclusions.',
-      },
-      {
-        term: "PMAR (Personal Medical Attendant's Report)",
-        definition:
-          'A confidential medical report requested by an insurer directly from the applicant’s doctor during underwriting to clarify medical history before issuing a final cover decision.',
-      },
-    ],
-  },
-];
-
-const TOTAL_GLOSSARY_COUNT = AU_FP_GLOSSARY_GROUPS.reduce(
-  (sum, group) => sum + group.entries.length,
-  0,
-);
+import { AU_FP_GLOSSARY_GROUPS, TOTAL_GLOSSARY_COUNT } from '../data/auTerms';
 
 interface AuTermsDrawerProps {
   isOpen: boolean;
@@ -210,7 +58,10 @@ export function AuTermsDrawer({ isOpen, onClose }: AuTermsDrawerProps) {
         {/* Header */}
         <div className="wb-header px-5 py-4 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <BookOpen className="w-4 h-4 text-[var(--brand-mint)] shrink-0" aria-hidden="true" />
+            <BookOpen
+              className="w-4 h-4 wb-text-highlight-on-dark shrink-0"
+              aria-hidden="true"
+            />
             <h2
               id="au-terms-drawer-title"
               className="text-sm font-bold tracking-tight text-[var(--text-on-dark)] whitespace-nowrap"
@@ -243,7 +94,7 @@ export function AuTermsDrawer({ isOpen, onClose }: AuTermsDrawerProps) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter terms (e.g. BDBN, SuperStream, TPD)..."
+              placeholder="Filter terms (e.g. NDB, ATOI, OMT, s26AH)..."
               aria-label="Filter glossary terms"
               className="wb-input-number w-full pl-8 pr-3 py-1.5 text-xs"
             />

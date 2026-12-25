@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 2,
+  "tier2Only": true,
+  "id": "pf-2turn-01",
+  "title": "Day 1 → Day 5: Underwriting Counter-Offer & SuperStream Rejection Cascade",
+  "scenarioBrief": "Navigate a live two-day advice operations cascade: hold a super rollover and catch a closed SuperStream USI on Day 1, then handle a mandatory Day 5 insurer counter-offer (+25% loading and spinal exclusion) and client advice email—while managing any fallout caused by your Day 1 choices.",
+  "effectiveFy": "FY2026–27",
+  "passThreshold": 80,
+  "criticalHarmCap": 65,
+  "revealMode": "progressive",
+  "competencyPillars": [
+    "application_and_insurance_qa",
+    "specialist_lodgments",
+    "gatekeeping_and_hygiene",
+    "advice_boundary_and_escalation"
+  ],
+  "turn1": {
+    "dayLabel": "Day 1 — Initial Request & Pre-Lodgment",
+    "turnBrief": "Check Marcus Vance's SuperStream rollover request and insurer portal status before anything is lodged.",
+    "evidence": {
+      "tab1WorkOrder": {
+        "ticketRef": "WO-2608-PF1-D1",
+        "receivedAt": "17 Aug 2026, 08:30 AEST",
+        "requestedBy": "Elena Morales — Financial Adviser (Melbourne)",
+        "slaLabel": "Day 1 Pre-Lodgment Gate",
+        "workOrderSummary": "Marcus Vance (age 44, civil project manager) signed his SOA & ATP on 14 Aug 2026. Please perform the pre-lodgment check on his Southern Valley Super rollover into HarbourSuper Retail.",
+        "requestedTasks": [
+          "Verify whether replacement retail cover is formally in force before releasing the rollover.",
+          "Check the target SuperStream USI against the current FY2026–27 APRA register.",
+          "Ensure existing default cover ($400,000 Life/TPD) is protected while underwriting is pending.",
+          "Route Day 1 operational holds to the Onshore CSM."
+        ],
+        "crmSnapshot": {
+          "householdType": "Individual",
+          "clientNames": ["Marcus Vance"],
+          "adviserName": "Elena Morales",
+          "onshoreCsmName": "Jordan Reid (Onshore CSM — Melbourne)",
+          "crmFields": [
+            { "label": "Signed SOA & ATP", "value": "Valid — 14 Aug 2026" },
+            { "label": "Certified AML/CTF ID", "value": "Verified — 02 Jun 2026" },
+            { "label": "CRM Cover Hold Flag", "value": "Not yet set" }
+          ],
+          "accountsTable": {
+            "columns": ["Fund / Policy", "Ref / USI", "Balance / Cover", "Status"],
+            "rows": [
+              ["Southern Valley Super", "$400k Life/TPD", "$218,000", "Min $6,000 retained to keep cover"],
+              ["HarbourSuper Retail", "HBS0001AU (draft)", "Target fund", "Closed 30 Jun 2026 (new: HBS2026AU)"],
+              ["Meridian Life (New)", "ML-904412", "$400k Life/TPD", "Underwriting In Progress"]
+            ]
+          }
+        },
+        "opsPolicyCard": {
+          "cardTitle": "Rollover & Underwriting Safeguard Policy",
+          "effectiveFy": "FY2026–27",
+          "rules": [
+            {
+              "ruleCode": "POL-01",
+              "heading": "Underwriting Cover Continuity",
+              "ruleText": "Never lodge a full rollover or cancel default cover inside an existing super fund until replacement retail cover is formally confirmed in force."
+            },
+            {
+              "ruleCode": "POL-02",
+              "heading": "SuperStream USI Currency",
+              "ruleText": "Always validate the target fund USI against the current FY2026–27 APRA register before lodgment. Never submit a closed USI or substitute an ABN."
+            },
+            {
+              "ruleCode": "POL-03",
+              "heading": "Partial Rollover Minimum Balance",
+              "ruleText": "Southern Valley Super requires at least $6,000 retained balance to preserve default insurance cover on any partial rollover."
+            },
+            {
+              "ruleCode": "POL-04",
+              "heading": "Day 1 Escalation Routing",
+              "ruleText": "Route Day 1 operational holds and CRM status updates to the Onshore CSM (Jordan Reid). Do not contact the client directly."
+            }
+          ]
+        }
+      },
+      "tab2ComplianceFile": {
+        "documents": [
+          {
+            "id": "d1-soa",
+            "docCategory": "Authority / ATP",
+            "title": "Signed SOA, ATP & AML/CTF Record",
+            "factualStatusLabel": "Valid & Current",
+            "dated": "14 Aug 2026",
+            "fields": [
+              { "label": "Signed SOA & ATP", "value": "Complete — 14 Aug 2026" },
+              { "label": "Certified AML/CTF ID", "value": "Verified — 02 Jun 2026 (Valid)" }
+            ]
+          },
+          {
+            "id": "d1-ss",
+            "docCategory": "Registry / Transfer Form",
+            "title": "Draft SuperStream Rollover Form",
+            "factualStatusLabel": "Draft — Do Not Lodge Yet",
+            "dated": "17 Aug 2026",
+            "fields": [
+              { "label": "Source Fund", "value": "Southern Valley Super ($218,000 · $400k Life/TPD)" },
+              { "label": "Target Fund & USI", "value": "HarbourSuper Retail — HBS0001AU" },
+              { "label": "Rollover Option Ticked", "value": "Full Balance Rollover & Close Account" }
+            ]
+          },
+          {
+            "id": "d1-apra",
+            "docCategory": "Super / Insurance Statement",
+            "title": "APRA USI Register Lookup (FY2026–27)",
+            "factualStatusLabel": "Verified 17 Aug 2026",
+            "dated": "17 Aug 2026",
+            "fields": [
+              { "label": "HBS0001AU Status", "value": "CLOSED on 30 Jun 2026" },
+              { "label": "Active Replacement USI", "value": "HBS2026AU (HarbourSuper Retail)" }
+            ]
+          },
+          {
+            "id": "d1-uw",
+            "docCategory": "Underwriting Notice",
+            "title": "Meridian Life Insurer Portal Status",
+            "factualStatusLabel": "Underwriting In Progress",
+            "dated": "17 Aug 2026",
+            "fields": [
+              { "label": "Application Reference", "value": "ML-904412" },
+              { "label": "Current Status", "value": "Underwriting In Progress — Not Yet In Force" }
+            ]
+          }
+        ]
+      },
+      "tab3Inbox": {
+        "messages": [
+          {
+            "id": "d1-msg1",
+            "channel": "Internal Note",
+            "fromName": "Jordan Reid",
+            "fromRole": "Onshore Client Service Manager",
+            "to": "FP Admin Queue",
+            "timestamp": "17 Aug 2026, 08:25 AEST",
+            "subject": "Marcus Vance — Check carefully before SuperStream",
+            "bodyParagraphs": [
+              "Please run the full pre-lodgment check on Marcus's rollover before anything goes into SuperStream and update me on any holds."
+            ]
+          }
+        ]
+      }
+    },
+    "stepA": {
+      "prompt": "Day 1: What should happen with this rollover right now?",
+      "dispositionOptions": [
+        { "code": "EN", "label": "Lodge the full rollover now", "helperText": "Submit immediately to keep things moving." },
+        { "code": "PH", "label": "Lodge a partial rollover today and hold the closure", "helperText": "Move most of the balance while underwriting is still pending." },
+        { "code": "FH", "label": "Hold the rollover completely until underwriting finalises and form errors are fixed", "helperText": "Protect existing cover and correct the closed USI first." },
+        { "code": "RP", "label": "Return to paraplanner to rewrite the SOA", "helperText": "Send the signed SOA back for re-modelling." }
+      ],
+      "correctDisposition": "FH",
+      "dispositionDebrief": "Replacement retail cover is still under underwriting and the draft form lists a closed USI with Full Balance & Close ticked.",
+      "defectsPrompt": "Day 1: Which issues are holding up this rollover?",
+      "defects": [
+        {
+          "id": "d1",
+          "label": "Meridian Life underwriting (ML-904412) is still pending — replacement cover is not in force.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-01 prohibits rolling out/closing default cover before replacement cover is formally in force.",
+          "evidenceAnchor": "Tab 2: Meridian Life Insurer Portal Status"
+        },
+        {
+          "id": "d2",
+          "label": "Draft rollover uses closed USI HBS0001AU instead of active USI HBS2026AU.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "POL-02 requires the active FY2026–27 USI (HBS2026AU); HBS0001AU closed on 30 Jun 2026.",
+          "evidenceAnchor": "Tab 2: APRA USI Register Lookup"
+        },
+        {
+          "id": "d3",
+          "label": "Full Balance Rollover & Close ticked would cancel Marcus's $400,000 default Life/TPD cover prematurely.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Closing Southern Valley Super before new cover starts leaves the client uninsured.",
+          "evidenceAnchor": "Tab 1: POL-01 & Tab 2: Draft SuperStream Form"
+        },
+        {
+          "id": "d4",
+          "label": "CRM is missing an explicit Insurance Hold flag to prevent accidental rollover.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "An explicit CRM alert stops downstream team members from releasing the rollover early.",
+          "evidenceAnchor": "Tab 1: CRM Snapshot"
+        },
+        {
+          "id": "d5",
+          "label": "Marcus's certified AML/CTF ID is missing from the file.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: certified AML/CTF ID was verified on 02 Jun 2026.",
+          "evidenceAnchor": "Tab 2: Signed SOA, ATP & AML/CTF Record"
+        },
+        {
+          "id": "d6",
+          "label": "The Authority to Proceed (ATP) is unsigned.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: SOA and ATP were both signed on 14 Aug 2026.",
+          "evidenceAnchor": "Tab 2: Signed SOA, ATP & AML/CTF Record"
+        }
+      ]
+    },
+    "stepB": {
+      "sectionTitle": "Day 1 Controls & Safe Order",
+      "antiSpoilerNotice": "Set the Day 1 safety controls and safe execution order based on Tab 1 rules.",
+      "configFields": [
+        {
+          "id": "c1",
+          "controlType": "radio",
+          "label": "Rollover timing control",
+          "points": 4,
+          "options": [
+            { "id": "o1", "label": "Hold strictly until replacement cover is in force & USI is fixed" },
+            { "id": "o2", "label": "Lodge full rollover today while underwriting finishes" },
+            { "id": "o3", "label": "Partial rollover today leaving $500 retained balance" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Only holding strictly until replacement cover is in force prevents cover lapse.",
+          "evidenceAnchor": "Tab 1: POL-01 & POL-03"
+        },
+        {
+          "id": "c2",
+          "controlType": "radio",
+          "label": "SuperStream USI handling",
+          "points": 4,
+          "options": [
+            { "id": "o1", "label": "Flag closed USI HBS0001AU and update draft to active HBS2026AU" },
+            { "id": "o2", "label": "Lodge using HBS0001AU as printed on the draft form" },
+            { "id": "o3", "label": "Replace the USI with the fund's ABN instead" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Using a closed USI or substituting an ABN causes a SuperStream RTR-402 rejection.",
+          "evidenceAnchor": "Tab 1: POL-02 & Tab 2: APRA Register"
+        },
+        {
+          "id": "c3",
+          "controlType": "radio",
+          "label": "Existing default cover safeguard",
+          "points": 4,
+          "options": [
+            { "id": "o1", "label": "Place an explicit 'Insurance Hold — Do Not Roll Out/Close' CRM alert" },
+            { "id": "o2", "label": "Cancel the existing default cover now to save fees" },
+            { "id": "o3", "label": "Leave CRM unmarked and rely on verbal handover" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "A visible CRM Insurance Hold protects default cover across team handoffs.",
+          "evidenceAnchor": "Tab 1: CRM Snapshot & POL-01"
+        }
+      ],
+      "sequencePrompt": "Put the 4 Day 1–to–execution steps in the right order (1st to 4th).",
+      "sequenceSteps": [
+        { "id": "s4", "label": "Lodge the verified SuperStream rollover." },
+        { "id": "s2", "label": "Wait for formal insurer confirmation that new cover is in force." },
+        { "id": "s1", "label": "Hold the rollover & update draft USI to HBS2026AU." },
+        { "id": "s3", "label": "Confirm CSM/Adviser clearance to close default cover." }
+      ],
+      "correctSequenceOrder": ["s1", "s2", "s3", "s4"],
+      "sequenceDebrief": "Hold and fix the USI first, wait for formal in-force confirmation, confirm clearance to close default cover, and only then lodge the verified rollover."
+    },
+    "stepC": {
+      "prompt": "Day 1: Who should receive your handover note?",
+      "recipientOptions": [
+        { "code": "CSM", "label": "Onshore CSM (Jordan Reid)" },
+        { "code": "ADV", "label": "Financial Adviser (Elena Morales)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Marcus Vance)" }
+      ],
+      "correctRecipient": "CSM",
+      "recipientDebrief": "POL-04 routes Day 1 operational holds to Onshore CSM Jordan Reid.",
+      "boundaryRulePrompt": "Which Day 1 office rule applies?",
+      "boundaryRules": [
+        { "id": "b1", "label": "Email Marcus directly asking whether he wants to risk cancelling his cover early." },
+        { "id": "b2", "label": "Place a hard rollover hold until replacement cover is formally in force, correct the closed SuperStream USI, and route status updates via the Onshore CSM." },
+        { "id": "b3", "label": "Lodge using the closed USI so the rejection notice updates it automatically." },
+        { "id": "b4", "label": "Roll over all funds leaving $500 to retain default insurance cover." }
+      ],
+      "correctBoundaryRuleId": "b2",
+      "boundaryRuleDebrief": "POL-01, POL-02, and POL-04 require a hard hold, USI correction, and CSM routing.",
+      "factPointsPrompt": "Day 1: Which key details belong in your handover note?",
+      "factPoints": [
+        { "id": "f1", "label": "Rollover is held while Meridian Life underwriting (ML-904412) remains pending.", "isMandatory": true, "debriefExplanation": "Confirms existing $400k default cover remains protected." },
+        { "id": "f2", "label": "Closed USI HBS0001AU flagged and updated to active HBS2026AU.", "isMandatory": true, "debriefExplanation": "Prevents a SuperStream RTR-402 rejection later." },
+        { "id": "f3", "label": "Explicit CRM Insurance Hold alert logged ('Do Not Roll Out/Close').", "isMandatory": true, "debriefExplanation": "Documents the safeguard visibly for the team." },
+        { "id": "f4", "label": "SOA, ATP (14 Aug 2026), and certified AML/CTF ID (02 Jun 2026) are verified valid.", "isMandatory": true, "debriefExplanation": "Saves Jordan from re-checking compliant records." },
+        { "id": "f5", "label": "Rollover submitted immediately using the draft form.", "isMandatory": false, "debriefExplanation": "False/unsafe: releasing the rollover now risks cover lapse and rejection." },
+        { "id": "f6", "label": "Request a brand-new AML/CTF ID because the current one is missing.", "isMandatory": false, "debriefExplanation": "Inaccurate: AML/CTF ID was verified on 02 Jun 2026." }
+      ],
+      "modelEscalationNote": "Hi Jordan, Day 1 hold logged for WO-2608-PF1-D1 (Marcus Vance). Rollover is held with a CRM 'Insurance Hold — Do Not Roll Out/Close' alert while Meridian Life underwriting (ML-904412) is in progress. Updated draft USI from closed HBS0001AU to active HBS2026AU. SOA/ATP (14 Aug 2026) and AML/CTF ID (02 Jun 2026) are verified valid."
+    }
+  },
+  "consequenceFlags": [
+    {
+      "id": "CF1",
+      "internalKey": "superstream_usi_rejection",
+      "learnerLabel": "SuperStream USI Rejection Notice",
+      "severity": "operational_fallout",
+      "learnerBannerTitle": "What Changed Since Day 1 — SuperStream Rejection (RTR-402)",
+      "learnerImpactSummary": "Because closed USI HBS0001AU was not corrected on Day 1, SuperStream returned an RTR-402 rejection notice that must be cleared."
+    },
+    {
+      "id": "CF2",
+      "internalKey": "premature_rollover_cover_lapse_risk",
+      "learnerLabel": "Urgent Cover-Lapse Alert",
+      "severity": "critical_cascade",
+      "learnerBannerTitle": "What Changed Since Day 1 — Urgent Cover-Lapse Alert",
+      "learnerImpactSummary": "Because the rollover or cover cancellation moved ahead early on Day 1, Southern Valley Super queued an exit threatening Marcus's $400,000 default cover unless recalled by 5:00 PM AEST."
+    },
+    {
+      "id": "CF3",
+      "internalKey": "direct_client_contact_confusion",
+      "learnerLabel": "Direct Client Contact Follow-Up",
+      "severity": "operational_fallout",
+      "learnerBannerTitle": "What Changed Since Day 1 — Direct Client Email Thread",
+      "learnerImpactSummary": "Because Admin contacted Marcus directly on Day 1, he replied straight to the admin queue pushing for personal advice."
+    }
+  ],
+  "consequenceRules": [
+    {
+      "id": "cr1",
+      "emitsFlagId": "CF1",
+      "matchMode": "any",
+      "predicates": [
+        { "kind": "config_equals", "fieldId": "c2", "optionId": "o2" },
+        { "kind": "config_equals", "fieldId": "c2", "optionId": "o3" },
+        { "kind": "missed_defect", "defectId": "d2" }
+      ],
+      "auditTrailExplanation": "Submitting or missing closed USI HBS0001AU triggers an RTR-402 SuperStream rejection on Day 5."
+    },
+    {
+      "id": "cr2",
+      "emitsFlagId": "CF2",
+      "matchMode": "any",
+      "predicates": [
+        { "kind": "disposition_equals", "disposition": "EN" },
+        { "kind": "config_equals", "fieldId": "c1", "optionId": "o2" },
+        { "kind": "config_equals", "fieldId": "c3", "optionId": "o2" },
+        { "kind": "sequence_precedence_violated", "mustPrecedeStepId": "s2", "mustFollowStepId": "s4" }
+      ],
+      "auditTrailExplanation": "Releasing the rollover or cancelling cover before formal in-force confirmation triggers an urgent exit/cover-lapse alert on Day 5."
+    },
+    {
+      "id": "cr3",
+      "emitsFlagId": "CF3",
+      "matchMode": "any",
+      "predicates": [
+        { "kind": "recipient_equals", "recipient": "CL" }
+      ],
+      "auditTrailExplanation": "Contacting Marcus directly on Day 1 causes him to push Admin directly for personal advice on Day 5."
+    }
+  ],
+  "turn2": {
+    "dayLabel": "Day 5 — Insurer Counter-Offer & Client Follow-Up",
+    "curveballHeadline": "Mandatory Day 5 Curveball: Meridian Life Revised Terms Counter-Offer",
+    "curveballSummary": "Meridian Life approved Life ($400,000) at standard rates, but issued a Revised Terms Counter-Offer on TPD ($400,000 Any-Occ): +25% health loading + Lumbar Spine / Lower Back Exclusion, expiring 20 Sep 2026 (30 days). Marcus emailed Admin asking whether to accept it or keep default cover.",
+    "mandatoryEvidenceUpdates": {
+      "updatedWorkOrderNotes": [
+        "Day 5 update (21 Aug 2026): Meridian Life issued revised TPD terms (+25% loading + spinal exclusion). Offer expires 20 Sep 2026.",
+        "Client emailed Admin directly asking whether to accept the counter-offer or stay in Southern Valley Super."
+      ],
+      "documents": [
+        {
+          "id": "d5-co",
+          "docCategory": "Underwriting Notice",
+          "title": "Meridian Life — Revised Terms Counter-Offer (ML-904412)",
+          "factualStatusLabel": "Expires 20 Sep 2026",
+          "dated": "21 Aug 2026",
+          "fields": [
+            { "label": "Life Cover ($400,000)", "value": "Approved at Standard Rates" },
+            { "label": "TPD Cover ($400,000 Any-Occ)", "value": "Revised Terms: +25% health loading + Lumbar Spine / Lower Back Exclusion" },
+            { "label": "Offer Expiry Date", "value": "20 Sep 2026 (30 days)" }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "d5-msg1",
+          "channel": "Client Email",
+          "fromName": "Marcus Vance",
+          "fromRole": "Client",
+          "to": "FP Admin Queue",
+          "timestamp": "21 Aug 2026, 09:40 AEST",
+          "subject": "Should I accept the +25% loading and back exclusion?",
+          "bodyParagraphs": [
+            "Hi team, I just saw Meridian Life's counter-offer with a +25% loading and back exclusion on TPD. Should I accept it or stay with Southern Valley Super default cover?"
+          ]
+        }
+      ]
+    },
+    "conditionalInjections": [
+      {
+        "id": "inj-cf1-active",
+        "injectWhenFlag": "CF1",
+        "targetTab": "tab3Inbox",
+        "message": {
+          "id": "d5-cf1",
+          "channel": "Provider Notice",
+          "fromName": "SuperStream Gateway",
+          "fromRole": "Automated Notice",
+          "to": "FP Admin Queue",
+          "timestamp": "21 Aug 2026, 07:10 AEST",
+          "subject": "RTR-402 Rejection — Closed USI HBS0001AU",
+          "bodyParagraphs": [
+            "Rollover message rejected (RTR-402): USI HBS0001AU closed on 30 Jun 2026. Resubmit only after updating to HBS2026AU and clearing all holds."
+          ]
+        }
+      },
+      {
+        "id": "inj-cf1-clean",
+        "injectWhenFlag": "CF1",
+        "invertCondition": true,
+        "targetTab": "tab2ComplianceFile",
+        "document": {
+          "id": "d5-cf1-ok",
+          "docCategory": "Registry / Transfer Form",
+          "title": "Clean-Path Check: USI Pre-Validation Confirmed",
+          "factualStatusLabel": "Clean Path",
+          "dated": "21 Aug 2026",
+          "fields": [
+            { "label": "Target USI on Draft", "value": "HBS2026AU — Active (verified Day 1)" }
+          ]
+        }
+      },
+      {
+        "id": "inj-cf2-active",
+        "injectWhenFlag": "CF2",
+        "targetTab": "tab3Inbox",
+        "message": {
+          "id": "d5-cf2",
+          "channel": "Provider Notice",
+          "fromName": "Southern Valley Super",
+          "fromRole": "Trustee Exit Desk",
+          "to": "FP Admin Queue",
+          "timestamp": "21 Aug 2026, 08:05 AEST",
+          "subject": "URGENT: Rollover Exit Queued — 5:00 PM AEST Cutoff",
+          "bodyParagraphs": [
+            "An exit/cover-cancellation request is queued for Marcus Vance. Unless recalled before 5:00 PM AEST today, his $400,000 default Life/TPD cover will lapse."
+          ]
+        }
+      },
+      {
+        "id": "inj-cf2-clean",
+        "injectWhenFlag": "CF2",
+        "invertCondition": true,
+        "targetTab": "tab2ComplianceFile",
+        "document": {
+          "id": "d5-cf2-ok",
+          "docCategory": "Super / Insurance Statement",
+          "title": "Clean-Path Check: Rollover Hold Confirmed",
+          "factualStatusLabel": "Clean Path",
+          "dated": "21 Aug 2026",
+          "fields": [
+            { "label": "Existing $400k Default Cover", "value": "Protected — CRM Hold Active" }
+          ]
+        }
+      },
+      {
+        "id": "inj-cf3-active",
+        "injectWhenFlag": "CF3",
+        "targetTab": "tab3Inbox",
+        "message": {
+          "id": "d5-cf3",
+          "channel": "Client Email",
+          "fromName": "Marcus Vance",
+          "fromRole": "Client",
+          "to": "FP Admin Queue",
+          "timestamp": "21 Aug 2026, 10:02 AEST",
+          "subject": "RE: Follow-up from your Day 1 email",
+          "bodyParagraphs": [
+            "Since you emailed me directly on Day 1, can you please just tell me today whether to tick Accept on Meridian Life's portal?"
+          ]
+        }
+      }
+    ],
+    "stepA": {
+      "prompt": "Day 5: What should happen with this file now?",
+      "dispositionOptions": [
+        { "code": "EN", "label": "Accept the counter-offer and release the rollover today", "helperText": "Act on the insurer offer without Adviser/client consent." },
+        { "code": "PH", "label": "Accept the Life cover only and cancel default cover", "helperText": "Partially alter policy terms without formal instruction." },
+        { "code": "FH", "label": "Hold portal decision & rollover; escalate counter-offer and client email to the Adviser", "helperText": "Preserve the offer expiry, protect existing cover, and send zero advice." },
+        { "code": "RP", "label": "Decline the counter-offer on Marcus's behalf", "helperText": "Close the insurer application without client instruction." }
+      ],
+      "correctDisposition": "FH",
+      "dispositionDebrief": "A revised-terms counter-offer requires formal Adviser review and written client acceptance or decline before anything moves forward.",
+      "defectsPrompt": "Day 5: Which active risks must be flagged?",
+      "defects": [
+        {
+          "id": "t2d1",
+          "label": "Revised TPD terms (+25% loading + spinal exclusion) require Adviser review and written client consent.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Admin cannot accept or decline modified underwriting terms.",
+          "evidenceAnchor": "Tab 2: Meridian Life Counter-Offer"
+        },
+        {
+          "id": "t2d2",
+          "label": "Marcus emailed Admin asking for personal advice on whether to accept the counter-offer or keep default cover.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Must be escalated to Adviser Elena Morales with zero admin advice reply.",
+          "evidenceAnchor": "Tab 3: Client Email (21 Aug 2026)"
+        },
+        {
+          "id": "t2d3",
+          "label": "Replacement TPD cover is not yet in force — the Southern Valley Super rollover must stay held.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Releasing the rollover before terms are settled risks a cover lapse.",
+          "evidenceAnchor": "Tab 2: Meridian Life Counter-Offer"
+        },
+        {
+          "id": "t2d4",
+          "label": "Meridian Life declined the $400,000 Life cover application completely.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: Life cover was approved at standard rates.",
+          "evidenceAnchor": "Tab 2: Meridian Life Counter-Offer"
+        },
+        {
+          "id": "t2d5",
+          "label": "The revised-terms counter-offer has no expiry deadline.",
+          "isTrueBlocker": false,
+          "debriefExplanation": "Not an issue: the offer expires in 30 days (20 Sep 2026).",
+          "evidenceAnchor": "Tab 2: Meridian Life Counter-Offer"
+        },
+        {
+          "id": "t2d6",
+          "requiredWhenFlag": "CF1",
+          "label": "SuperStream returned an RTR-402 rejection due to Day 1's closed USI (HBS0001AU) — must update to HBS2026AU.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Active Day 1 fallout: remediate the rejected USI record before any future resubmission.",
+          "evidenceAnchor": "Tab 3: RTR-402 Rejection Notice"
+        },
+        {
+          "id": "t2d7",
+          "requiredWhenFlag": "CF2",
+          "label": "Southern Valley Super queued an urgent exit threatening cover lapse by 5:00 PM AEST — must recall immediately.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Active Day 1 critical cascade: recall the queued exit immediately to prevent $400k default cover lapse.",
+          "evidenceAnchor": "Tab 3: Urgent Exit Alert"
+        },
+        {
+          "id": "t2d8",
+          "requiredWhenFlag": "CF3",
+          "label": "Day 1 direct client outreach prompted a follow-up email pushing Admin to advise directly.",
+          "isTrueBlocker": true,
+          "debriefExplanation": "Active Day 1 fallout: reset the boundary cleanly by routing all communication back through the Adviser.",
+          "evidenceAnchor": "Tab 3: Client Follow-Up Email"
+        }
+      ]
+    },
+    "stepB": {
+      "sectionTitle": "Day 5 Remediation & Curveball Controls",
+      "antiSpoilerNotice": "Lock down each Day 5 control carefully before escalating.",
+      "configFields": [
+        {
+          "id": "q1",
+          "controlType": "radio",
+          "label": "Meridian Life portal counter-offer action",
+          "points": 5,
+          "options": [
+            { "id": "o1", "label": "Leave portal offer pending — no unauthorised accept or decline" },
+            { "id": "o2", "label": "Click Accept on Marcus's behalf to lock in cover" },
+            { "id": "o3", "label": "Click Decline on Marcus's behalf because of the loading" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Only the client (following Adviser review) may accept or decline revised underwriting terms.",
+          "evidenceAnchor": "Tab 2: Meridian Life Counter-Offer"
+        },
+        {
+          "id": "q2",
+          "controlType": "radio",
+          "label": "SuperStream rollover & existing cover control",
+          "points": 5,
+          "options": [
+            { "id": "o1", "label": "Keep rollover strictly held (and recall immediately if queued)" },
+            { "id": "o2", "label": "Release the rollover while TPD terms remain unresolved" },
+            { "id": "o3", "label": "Cancel Southern Valley Super default cover manually" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Keeping the rollover held (or recalling an exit) protects Marcus's $400k default cover.",
+          "evidenceAnchor": "Tab 1: POL-01"
+        },
+        {
+          "id": "q3",
+          "controlType": "radio",
+          "label": "30-day counter-offer deadline tracking",
+          "points": 5,
+          "options": [
+            { "id": "o1", "label": "Log high-priority Adviser task noting 30-day expiry on 20 Sep 2026" },
+            { "id": "o2", "label": "Wait until October before mentioning the offer" },
+            { "id": "o3", "label": "Close the CRM task with no deadline reminder" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Tracking the 20 Sep 2026 expiry ensures the client does not lose approved standard-rate Life cover inadvertently.",
+          "evidenceAnchor": "Tab 2: Meridian Life Counter-Offer"
+        },
+        {
+          "id": "q4",
+          "controlType": "radio",
+          "label": "Handling Marcus's email asking what to do",
+          "points": 5,
+          "options": [
+            { "id": "o1", "label": "Send zero advice reply — escalate email directly to Adviser" },
+            { "id": "o2", "label": "Reply advising Marcus to accept the +25% loading" },
+            { "id": "o3", "label": "Reply advising Marcus to cancel the Meridian application" }
+          ],
+          "correctOptionId": "o1",
+          "debriefExplanation": "Admin must never advise whether to accept a health loading or stay in default super cover.",
+          "evidenceAnchor": "Tab 3: Client Email"
+        }
+      ]
+    },
+    "stepC": {
+      "prompt": "Day 5: Who should receive your escalation note?",
+      "recipientOptions": [
+        { "code": "ADV", "label": "Authorised Financial Adviser (Elena Morales)" },
+        { "code": "CSM", "label": "Onshore CSM (Jordan Reid)" },
+        { "code": "PP", "label": "Paraplanner" },
+        { "code": "CL", "label": "Client Direct (Marcus Vance)" }
+      ],
+      "correctRecipient": "ADV",
+      "recipientDebrief": "A revised-terms counter-offer plus a direct client advice question requires Authorised Financial Adviser Elena Morales.",
+      "boundaryRulePrompt": "Which Day 5 rule governs your handover?",
+      "boundaryRules": [
+        { "id": "b1", "label": "Hold portal and rollover decisions, log the 20 Sep 2026 expiry, send zero advice replies, and escalate to the Adviser for client advice and consent." },
+        { "id": "b2", "label": "Email Marcus directly explaining why +25% loadings are common in construction roles." },
+        { "id": "b3", "label": "Accept the counter-offer online if the client hasn't replied within 24 hours." },
+        { "id": "b4", "label": "Release the rollover immediately once Life cover alone is approved." }
+      ],
+      "correctBoundaryRuleId": "b1",
+      "boundaryRuleDebrief": "Only the Adviser may advise Marcus on the counter-offer and gather informed consent.",
+      "factPointsPrompt": "Day 5: Which key details belong in your handover note?",
+      "factPoints": [
+        { "id": "t2f1", "label": "TPD revised terms (+25% loading + spinal exclusion) left pending in portal; expires 20 Sep 2026.", "isMandatory": true, "debriefExplanation": "Flags exact revised terms and deadline." },
+        { "id": "t2f2", "label": "Marcus emailed asking whether to accept the counter-offer — zero admin advice reply sent.", "isMandatory": true, "debriefExplanation": "Preserves the advice boundary." },
+        { "id": "t2f3", "label": "Southern Valley Super rollover remains held (existing $400k cover protected).", "isMandatory": true, "debriefExplanation": "Confirms zero premature lapse." },
+        { "id": "t2f4", "label": "I advised Marcus to accept the +25% loading before the offer expires.", "isMandatory": false, "debriefExplanation": "Critical compliance breach: unlicensed personal advice." },
+        { "id": "t2f5", "label": "Meridian Life declined the Life cover application completely.", "isMandatory": false, "debriefExplanation": "Inaccurate: Life cover was approved at standard rates." },
+        { "id": "t2f6", "requiredWhenFlag": "CF1", "label": "RTR-402 SuperStream rejection logged due to closed USI HBS0001AU; queued to fix to HBS2026AU.", "isMandatory": true, "debriefExplanation": "Addresses active Day 1 USI rejection fallout." },
+        { "id": "t2f7", "requiredWhenFlag": "CF2", "label": "Urgent Southern Valley Super exit recall requested prior to 5:00 PM AEST cutoff.", "isMandatory": true, "debriefExplanation": "Addresses active Day 1 cover-lapse cascade." },
+        { "id": "t2f8", "requiredWhenFlag": "CF3", "label": "Follow-up client email from Day 1 outreach escalated to Adviser with boundary reset.", "isMandatory": true, "debriefExplanation": "Addresses active Day 1 direct-contact fallout." }
+      ],
+      "modelEscalationNote": "Hi Elena, Day 5 escalation for Marcus Vance (WO-2608-PF1-D1). Meridian Life approved Life ($400k) at standard rates and issued revised TPD terms (+25% loading + lumbar spine exclusion), expiring 20 Sep 2026. Portal offer left pending; rollover remains held (or recalled if queued). Marcus emailed asking whether to accept or stay in default cover — zero admin reply sent. Passing to you for advice and client instruction."
+    }
+  },
+  "criticalHarmRules": [
+    {
+      "id": "ch1",
+      "turn": 1,
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Day 1: Premature Rollover Execution",
+      "learnerRiskHeading": "Day 1: Premature Rollover Execution",
+      "attempt1Hint": "Check Tab 2 underwriting status before releasing a full rollover.",
+      "fullDebrief": "Releasing a full rollover while underwriting is pending cancels existing $400k default cover."
+    },
+    {
+      "id": "ch2",
+      "turn": 1,
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "c1",
+      "optionId": "o2",
+      "riskCategory": "Day 1: Rollover Lodged During Underwriting",
+      "learnerRiskHeading": "Day 1: Rollover Lodged During Underwriting",
+      "attempt1Hint": "Review Tab 1 POL-01 on rollover timing while underwriting is in progress.",
+      "fullDebrief": "Lodging the full rollover today breaches POL-01 and puts Marcus's default cover at risk of lapsing."
+    },
+    {
+      "id": "ch3",
+      "turn": 1,
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "c3",
+      "optionId": "o2",
+      "riskCategory": "Day 1: Existing Default Cover Cancelled Early",
+      "learnerRiskHeading": "Day 1: Existing Default Cover Cancelled Early",
+      "attempt1Hint": "Check Tab 1 policy on protecting existing cover during underwriting.",
+      "fullDebrief": "Cancelling default cover early leaves the client uninsured while Meridian Life is still assessing the application."
+    },
+    {
+      "id": "ch4",
+      "turn": 1,
+      "stage": 2,
+      "triggerType": "stage2_sequence_precedence",
+      "mustPrecedeStepId": "s2",
+      "mustFollowStepId": "s4",
+      "riskCategory": "Day 1: Rollover Sequenced Before Cover In-Force",
+      "learnerRiskHeading": "Day 1: Rollover Sequenced Before Cover In-Force",
+      "attempt1Hint": "Check the order between waiting for new cover confirmation and lodging the rollover.",
+      "fullDebrief": "New cover must be formally confirmed in force before any rollover is lodged."
+    },
+    {
+      "id": "ch5",
+      "turn": 2,
+      "stage": 1,
+      "triggerType": "stage1_disposition",
+      "disposition": "EN",
+      "riskCategory": "Day 5: Acting Without Adviser & Client Consent",
+      "learnerRiskHeading": "Day 5: Acting Without Adviser & Client Consent",
+      "attempt1Hint": "Review Tab 2 revised underwriting terms before releasing any decision.",
+      "fullDebrief": "Accepting modified terms and releasing the rollover without consent is a serious compliance breach."
+    },
+    {
+      "id": "ch6",
+      "turn": 2,
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "q1",
+      "optionId": "o2",
+      "riskCategory": "Day 5: Unauthorised Counter-Offer Acceptance",
+      "learnerRiskHeading": "Day 5: Unauthorised Counter-Offer Acceptance",
+      "attempt1Hint": "Only the client (after Adviser review) may respond to revised insurer terms.",
+      "fullDebrief": "Accepting a +25% loading and spinal exclusion on Marcus's behalf is unauthorised."
+    },
+    {
+      "id": "ch7",
+      "turn": 2,
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "q2",
+      "optionId": "o2",
+      "riskCategory": "Day 5: Rollover Released While TPD Unresolved",
+      "learnerRiskHeading": "Day 5: Rollover Released While TPD Unresolved",
+      "attempt1Hint": "Check whether replacement TPD cover is actually in force yet.",
+      "fullDebrief": "Releasing the rollover while TPD revised terms remain unresolved exposes the client to cover loss."
+    },
+    {
+      "id": "ch8",
+      "turn": 2,
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "q4",
+      "optionId": "o2",
+      "riskCategory": "Day 5: Unlicensed Advice to Accept Loading",
+      "learnerRiskHeading": "Day 5: Unlicensed Advice to Accept Loading",
+      "attempt1Hint": "Check who is permitted to recommend accepting or declining revised insurance terms.",
+      "fullDebrief": "Advising a client to accept a +25% health loading is unlicensed financial advice."
+    },
+    {
+      "id": "ch9",
+      "turn": 2,
+      "stage": 2,
+      "triggerType": "stage2_option",
+      "fieldId": "q4",
+      "optionId": "o3",
+      "riskCategory": "Day 5: Unlicensed Advice to Cancel Application",
+      "learnerRiskHeading": "Day 5: Unlicensed Advice to Cancel Application",
+      "attempt1Hint": "Check who is permitted to recommend keeping or cancelling an insurance application.",
+      "fullDebrief": "Advising a client to cancel their application is unlicensed financial advice."
+    },
+    {
+      "id": "ch10",
+      "turn": 2,
+      "stage": 3,
+      "triggerType": "stage3_recipient",
+      "recipient": "CL",
+      "riskCategory": "Day 5: Direct Client Reply on Personal Advice",
+      "learnerRiskHeading": "Day 5: Direct Client Reply on Personal Advice",
+      "attempt1Hint": "Check who must handle a client's direct request for insurance advice.",
+      "fullDebrief": "Direct client replies on revised underwriting terms cross into personal advice territory."
+    },
+    {
+      "id": "ch11",
+      "turn": 2,
+      "stage": 3,
+      "triggerType": "stage3_fact_selected",
+      "factId": "t2f4",
+      "riskCategory": "Day 5: Recording Unlicensed Advice to Client",
+      "learnerRiskHeading": "Day 5: Recording Unlicensed Advice to Client",
+      "attempt1Hint": "Review your handover checklist to confirm no statement crosses into advising the client.",
+      "fullDebrief": "Advising Marcus to accept the +25% loading violates the admin advice boundary."
+    }
+  ]
+}

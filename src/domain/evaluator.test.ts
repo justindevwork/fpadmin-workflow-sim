@@ -4,7 +4,9 @@ import ticket01Raw from '../data/ticket-01.json';
 import {
   createEmptySubmission,
   createInitialPersistedState,
+  isConfigAndSequenceSpec,
   type CriticalHarmRule,
+  type Stage2ConfigAndSequenceSubmission,
   type TicketCartridge,
   type TicketSubmission,
 } from './schema';
@@ -18,7 +20,7 @@ import {
 
 const ticket01 = ticket01Raw as TicketCartridge;
 
-function makePerfectSubmission(): TicketSubmission {
+function makePerfectSubmission(): TicketSubmission<Stage2ConfigAndSequenceSubmission> {
   return {
     stage1: {
       disposition: 'FH',
@@ -304,6 +306,7 @@ test('Plain-English ticket copy preserves all internal IDs and excludes banned c
   }
 
   // Verify anti-spoiler neutrality on c1, c2, c3 labels and tightened ch3 hint
+  assert.ok(isConfigAndSequenceSpec(ticket01.stages.stage2));
   const c1 = ticket01.stages.stage2.configFields.find((f) => f.id === 'c1');
   const c2 = ticket01.stages.stage2.configFields.find((f) => f.id === 'c2');
   const c3 = ticket01.stages.stage2.configFields.find((f) => f.id === 'c3');

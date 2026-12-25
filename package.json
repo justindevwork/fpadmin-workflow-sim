@@ -1,7 +1,7 @@
 {
   "name": "au-fp-admin-operations-workbench",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist release",
     "lint": "tsc --noEmit",
-    "test:unit": "node --import tsx --test src/domain/evaluator.test.ts src/domain/suspendCodec.test.ts tests/cartridge-validation.test.ts tests/scorm-isolation.test.ts",
+    "test:unit": "node --import tsx --test src/domain/evaluator.test.ts src/domain/suspendCodec.test.ts tests/cartridge-validation.test.ts tests/scorm-isolation.test.ts tests/eval-v2.test.ts",
     "test:eval": "tsx tests/eval-matrix.ts",
     "test": "npm run test:unit && npm run test:eval",
     "check:cdn": "node scripts/check-zero-cdn.mjs",
