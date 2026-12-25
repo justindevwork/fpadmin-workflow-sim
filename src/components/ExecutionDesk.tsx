@@ -183,6 +183,8 @@ export function ExecutionDesk({
   };
 
   const setAuditItem = (itemId: string, decision: FormAuditItemDecision) => {
+    const normalized: FormAuditItemDecision =
+      decision.status === 'ok' ? { status: 'ok', reasonId: null } : decision;
     onChangeDraft((prev) => {
       if (!isFormAuditSubmission(prev.stage2)) return prev;
       return {
@@ -191,7 +193,7 @@ export function ExecutionDesk({
           ...prev.stage2,
           itemDecisions: {
             ...prev.stage2.itemDecisions,
-            [itemId]: decision,
+            [itemId]: normalized,
           },
         },
       };

@@ -251,7 +251,9 @@ function main() {
     throw new Error(`Vite CLI not found at ${VITE_BIN}. Run npm install first.`);
   }
 
-  const requireBrand = process.argv.includes('--require-brand');
+  // Default to branded safety ON for SCORM builds; pass --allow-unbranded only for explicit neutral fallback
+  const allowUnbranded = process.argv.includes('--allow-unbranded');
+  const requireBrand = process.argv.includes('--require-brand') || !allowUnbranded;
   const rawLocalTheme = fs.existsSync(LOCAL_SCORM_THEME_PATH)
     ? fs.readFileSync(LOCAL_SCORM_THEME_PATH, 'utf-8').trim()
     : '';
@@ -259,7 +261,7 @@ function main() {
 
   if (requireBrand && !hasLocalScormTheme) {
     console.error(
-      `[FAIL] --require-brand set, but ${LOCAL_SCORM_THEME_PATH} is missing or empty.`,
+      `[FAIL] Branded SCORM safety enforced, but ${LOCAL_SCORM_THEME_PATH} is missing or empty. Pass --allow-unbranded only if intentional.`,
     );
     console.log('\nSTATUS: FAIL | Failed: 1 | Total: 0');
     process.exit(1);
@@ -316,7 +318,7 @@ function main() {
       verifyRelativeAssetPaths(stageDir);
       scanDirForExternalCdns(stageDir);
       scanDirForTier2Sentinels(stageDir);
-      if (requireBrand) {
+      if (requireBrand || hasLocalScormTheme) {
         scanDirForPortfolioBrandLeaks(stageDir);
       }
 

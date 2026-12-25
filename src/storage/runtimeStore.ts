@@ -16,7 +16,7 @@ import {
   type SaveTicketStateResult,
 } from './localStore';
 
-export type PersistenceMode = 'scorm' | 'local';
+export type PersistenceMode = 'scorm' | 'local' | 'scorm_unavailable';
 
 export interface HubTicketSummary {
   attempts: number;
@@ -54,6 +54,8 @@ function hasAnyDraftInput(draft: TicketSubmission): boolean {
 
 export interface RuntimeStoreOptions {
   demoHub?: boolean;
+  /** When true (SCORM build target), fail closed if window.API is absent — zero localStorage fallback. */
+  requireScorm?: boolean;
 }
 
 /**
@@ -156,6 +158,33 @@ export function createRuntimeStore(
           hasDraft: hasAnyDraftInput(loaded.state.draft),
         };
       },
+    };
+  }
+
+  if (options?.requireScorm) {
+    const unavailableError =
+      'LMS SCORM 1.2 connection not detected. Close this window and re-launch the activity directly from Moodle so your grades can be recorded.';
+    return {
+      mode: 'scorm_unavailable',
+      load: (cartridge) => ({
+        state: createInitialPersistedState(cartridge),
+        warning: unavailableError,
+        quarantinedRaw: null,
+      }),
+      saveDraft: () => ({ ok: false, error: unavailableError }),
+      reportSubmission: () => ({ ok: false, error: unavailableError }),
+      reset: (cartridge) => ({
+        state: createInitialPersistedState(cartridge),
+        warning: unavailableError,
+        quarantinedRaw: null,
+      }),
+      finish: () => false,
+      readHubSummary: () => ({
+        attempts: 0,
+        bestScore: null,
+        bestPassed: false,
+        hasDraft: false,
+      }),
     };
   }
 

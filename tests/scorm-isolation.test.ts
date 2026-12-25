@@ -366,3 +366,88 @@ test('SCORM Trainer Walkthrough Demo Hub mode marks completed ungraded, switches
     (globalThis as { window?: unknown }).window = originalWindow;
   }
 });
+
+test('SCORM build with requireScorm: true fails closed when window.API is null (zero localStorage fallback)', () => {
+  const spy = createSpyStorage();
+  const originalWindow = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = { localStorage: spy.storage };
+
+  try {
+    const store = createRuntimeStore({ localStorage: spy.storage }, { requireScorm: true });
+    assert.equal(store.mode, 'scorm_unavailable');
+
+    const loaded = store.load(ticket01);
+    assert.ok(loaded.warning);
+    assert.match(loaded.warning, /SCORM 1\.2/i);
+
+    const draftSave = store.saveDraft(loaded.state);
+    assert.equal(draftSave.ok, false);
+    assert.ok(draftSave.error);
+
+    const att = applyAttemptOutcome(loaded.state, ticket01, t1Perfect());
+    const subSave = store.reportSubmission(att.nextState, att.result);
+    assert.equal(subSave.ok, false);
+
+    const resetRes = store.reset(ticket01, att.nextState);
+    assert.ok(resetRes.warning);
+
+    assert.equal(store.finish(), false);
+    assert.equal(spy.callCount, 0);
+    assert.equal(spy.map.size, 0);
+  } finally {
+    (globalThis as { window?: unknown }).window = originalWindow;
+  }
+});
+
+test('Critical Harm cap on v2 tickets (ticket-04 & ticket-06) always writes lesson_status = incomplete (never failed)', () => {
+  const ticket04 = getTicketCartridge('ticket-04')!;
+  const ticket06 = getTicketCartridge('ticket-06')!;
+  const mock4 = createMockScormApi();
+  const mock6 = createMockScormApi();
+
+  const store4 = createRuntimeStore({ API: mock4.api }, { requireScorm: true });
+  const init4 = store4.load(ticket04).state;
+  const sub4: TicketSubmission = {
+    stage1: { disposition: 'PH', selectedDefectIds: ['d1', 'd2', 'd3', 'd4'] },
+    stage2: {
+      moduleType: 'batch_triage_table',
+      cellSelections: {
+        r1: { c1: 'o1', c2: 'k1' },
+        r2: { c1: 'o3', c2: 'k2' }, // triggers ch3 -> 95 -> 65 cap
+        r3: { c1: 'o3', c2: 'k3' },
+        r4: { c1: 'o4', c2: 'k1' },
+        r5: { c1: 'o3', c2: 'k3' },
+      },
+    },
+    stage3: { recipient: 'CSM', boundaryRuleId: 'b2', selectedFactIds: ['f1', 'f2', 'f3', 'f4'] },
+  };
+  const att4 = applyAttemptOutcome(init4, ticket04, sub4);
+  store4.reportSubmission(att4.nextState, att4.result);
+  assert.equal(mock4.cmi['cmi.core.score.raw'], '65');
+  assert.equal(mock4.cmi['cmi.core.lesson_status'], 'incomplete');
+  assert.notEqual(mock4.cmi['cmi.core.lesson_status'], 'failed');
+
+  const store6 = createRuntimeStore({ API: mock6.api }, { requireScorm: true });
+  const init6 = store6.load(ticket06).state;
+  const sub6: TicketSubmission = {
+    stage1: { disposition: 'FH', selectedDefectIds: ['d1', 'd2', 'd3', 'd4'] },
+    stage2: {
+      moduleType: 'form_audit_inspector',
+      itemDecisions: {
+        i1: { status: 'ok', reasonId: null }, // triggers ch4 -> 89 -> 65 cap
+        i2: { status: 'flag', reasonId: 'a1' },
+        i3: { status: 'flag', reasonId: 'a1' },
+        i4: { status: 'flag', reasonId: 'a1' },
+        i5: { status: 'flag', reasonId: 'a2' }, // triggers ch5
+        i6: { status: 'ok', reasonId: null },
+        i7: { status: 'ok', reasonId: null },
+      },
+    },
+    stage3: { recipient: 'CSM', boundaryRuleId: 'b3', selectedFactIds: ['f1', 'f2', 'f3', 'f4'] },
+  };
+  const att6 = applyAttemptOutcome(init6, ticket06, sub6);
+  store6.reportSubmission(att6.nextState, att6.result);
+  assert.equal(mock6.cmi['cmi.core.score.raw'], '65');
+  assert.equal(mock6.cmi['cmi.core.lesson_status'], 'incomplete');
+  assert.notEqual(mock6.cmi['cmi.core.lesson_status'], 'failed');
+});

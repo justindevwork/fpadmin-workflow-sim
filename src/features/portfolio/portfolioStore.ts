@@ -14,6 +14,9 @@ export interface PortfolioSummary {
   hasDraft: boolean;
 }
 
+// In-memory fallback used if window.localStorage throws (e.g. restricted/private iframes or quota)
+const memoryFallback = new Map<string, string>();
+
 function isValidPersistedPortfolioState(
   raw: unknown,
   cartridge: PortfolioTwoTurnCartridge,
@@ -35,47 +38,80 @@ export function loadPortfolioState(
   cartridge: PortfolioTwoTurnCartridge,
 ): { state: PersistedPortfolioState; warning: string | null } {
   const key = getPortfolioStorageKey(cartridge.id);
+  let raw: string | null = null;
+  let usedMemoryFallback = false;
+
   try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) {
-      return { state: createInitialPortfolioState(cartridge), warning: null };
-    }
-    const parsed: unknown = JSON.parse(raw);
-    if (isValidPersistedPortfolioState(parsed, cartridge)) {
-      return { state: parsed, warning: null };
-    }
-    window.localStorage.setItem(`${key}__quarantine`, raw);
-    window.localStorage.removeItem(key);
-    return {
-      state: createInitialPortfolioState(cartridge),
-      warning: 'Saved capstone draft could not be verified and was safely reset.',
-    };
+    raw = window.localStorage.getItem(key);
   } catch {
+    raw = memoryFallback.get(key) ?? null;
+    usedMemoryFallback = true;
+  }
+
+  if (!raw) {
     return {
       state: createInitialPortfolioState(cartridge),
-      warning: null,
+      warning: usedMemoryFallback
+        ? 'Browser local storage is unavailable. Capstone progress will stay in memory for this session.'
+        : null,
     };
   }
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (isValidPersistedPortfolioState(parsed, cartridge)) {
+      return {
+        state: parsed,
+        warning: usedMemoryFallback
+          ? 'Browser local storage is unavailable. Capstone progress is loaded from session memory.'
+          : null,
+      };
+    }
+  } catch {
+    // Fall through to quarantine reset
+  }
+
+  if (usedMemoryFallback) {
+    memoryFallback.delete(key);
+  } else {
+    try {
+      window.localStorage.setItem(`${key}__quarantine`, raw);
+      window.localStorage.removeItem(key);
+    } catch {
+      // Ignore secondary storage errors during quarantine cleanup
+    }
+  }
+
+  return {
+    state: createInitialPortfolioState(cartridge),
+    warning: 'Saved capstone draft could not be verified and was safely reset.',
+  };
 }
 
 export function savePortfolioState(
   state: PersistedPortfolioState,
 ): { ok: boolean; error: string | null } {
   const key = getPortfolioStorageKey(state.scenarioId);
+  const serialized = JSON.stringify(state);
   try {
-    window.localStorage.setItem(key, JSON.stringify(state));
+    window.localStorage.setItem(key, serialized);
+    memoryFallback.delete(key);
     return { ok: true, error: null };
   } catch {
+    memoryFallback.set(key, serialized);
     return {
-      ok: false,
-      error: 'Unable to save capstone progress to local browser storage.',
+      ok: true,
+      error:
+        'Browser local storage is unavailable; your capstone progress is saved in memory for this session.',
     };
   }
 }
 
 export function clearPortfolioState(scenarioId: string): void {
+  const key = getPortfolioStorageKey(scenarioId);
+  memoryFallback.delete(key);
   try {
-    window.localStorage.removeItem(getPortfolioStorageKey(scenarioId));
+    window.localStorage.removeItem(key);
   } catch {
     // Ignore storage removal errors in restricted browser contexts
   }

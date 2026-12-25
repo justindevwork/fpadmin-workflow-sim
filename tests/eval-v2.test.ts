@@ -2,6 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TICKET_CARTRIDGES, TICKET_LIST, WORKBENCH_MANIFEST } from '../src/data';
 import { AU_FP_GLOSSARY_GROUPS, TOTAL_GLOSSARY_COUNT } from '../src/data/auTerms';
+import {
+  clearPortfolioState,
+  loadPortfolioState,
+  readPortfolioSummary,
+  savePortfolioState,
+} from '../src/features/portfolio/portfolioStore';
 import ticket01Raw from '../src/data/ticket-01.json';
 import ticket02Raw from '../src/data/ticket-02.json';
 import ticket03Raw from '../src/data/ticket-03.json';
@@ -849,5 +855,76 @@ test('AU glossary expands cleanly to 33 plain-English terms with zero banned tok
   const serialized = JSON.stringify(AU_FP_GLOSSARY_GROUPS);
   for (const pattern of [...BANNED_COMPLIANCE_PATTERNS, ...BANNED_BRAND_PATTERNS]) {
     assert.equal(pattern.test(serialized), false, `Glossary matched banned pattern ${pattern}`);
+  }
+});
+
+test('FormAuditInspector toggle back to ok clears reasonId and round-trips cleanly', () => {
+  const sub = t6Perfect();
+  // Simulate flagging i6 with reason a1, then toggling back to "Looks good (no issue)"
+  sub.stage2.itemDecisions.i6 = { status: 'flag', reasonId: 'a1' };
+  sub.stage2.itemDecisions.i6 = { status: 'ok', reasonId: null };
+
+  const state: PersistedTicketState = {
+    schemaVersion: SCHEMA_VERSION_V2,
+    ticketId: ticket06.id,
+    attempts: 0,
+    bestScore: null,
+    bestPassed: false,
+    revealLevel: 'none',
+    draft: sub,
+    lastSubmitted: null,
+  };
+  const encoded = encodeSuspendData(state, ticket06);
+  assert.match(encoded, /"i6":"ok"/);
+  const decoded = decodeSuspendData(encoded, ticket06);
+  assert.equal(decoded.ok, true);
+  if (decoded.ok) {
+    assert.ok(isFormAuditSubmission(decoded.state.draft.stage2));
+    assert.deepEqual(decoded.state.draft.stage2.itemDecisions.i6, {
+      status: 'ok',
+      reasonId: null,
+    });
+  }
+});
+
+test('portfolioStore falls back to in-memory storage cleanly when localStorage throws', () => {
+  const originalWindow = (globalThis as { window?: unknown }).window;
+  (globalThis as { window?: unknown }).window = {
+    localStorage: {
+      getItem: () => {
+        throw new Error('SecurityError');
+      },
+      setItem: () => {
+        throw new Error('QuotaExceededError');
+      },
+      removeItem: () => {
+        throw new Error('SecurityError');
+      },
+    },
+  };
+
+  try {
+    clearPortfolioState(pf2Turn01.id);
+    const initial = loadPortfolioState(pf2Turn01);
+    assert.ok(initial.warning);
+    assert.equal(initial.state.attempts, 0);
+
+    const { nextState } = applyPortfolioAttemptOutcome(initial.state, pf2Turn01, pf1Perfect());
+    const saved = savePortfolioState(nextState);
+    assert.equal(saved.ok, true);
+    assert.ok(saved.error);
+
+    const reloaded = loadPortfolioState(pf2Turn01);
+    assert.equal(reloaded.state.bestScore, 100);
+    assert.equal(reloaded.state.bestPassed, true);
+
+    const summary = readPortfolioSummary(pf2Turn01);
+    assert.equal(summary.bestScore, 100);
+    assert.equal(summary.bestPassed, true);
+
+    clearPortfolioState(pf2Turn01.id);
+    assert.equal(loadPortfolioState(pf2Turn01).state.attempts, 0);
+  } finally {
+    (globalThis as { window?: unknown }).window = originalWindow;
   }
 });

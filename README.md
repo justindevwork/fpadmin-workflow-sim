@@ -67,11 +67,9 @@ npm run build
 node scripts/check-zero-cdn.mjs
 
 # Build & validate all 8 Moodle 4.5 SCORM 1.2 ZIPs (7 Single-SCOs + 1 Trainer Hub Demo) into release/
-# Includes automated Zero-CDN and Tier-2 sentinel leak checks
+# Enforces Zero-CDN, Tier-2 sentinel leak checks, CSS fence guard, and branded safety by default
+# (pass --allow-unbranded only if intentionally building without src/styles/theme.scorm.local.css)
 npm run package:scorm
-
-# Same as above, failing closed unless local gitignored src/styles/theme.scorm.local.css is present
-# and zero portfolio brand hexes (#43307a, #6d4cc2, #fde68a) appear in SCORM CSS/JS assets
 npm run package:scorm:branded
 ```
 
@@ -83,7 +81,7 @@ npm run package:scorm:branded
 | :--- | :--- | :--- |
 | `VITE_SCO_TICKET` | `ticket-01`..`ticket-07` (unset = Hub) | Boots directly into the assigned Single-SCO ticket with zero Hub UI or `← All Cases` button. |
 | `VITE_SCO_DEMO_HUB` | `true` (unset = normal mode) | Builds `au-fp-admin-wb-v1-hub-demo.zip`: runs the 7-case Walkthrough Hub inside Moodle as an ungraded, completion-only SCO with in-memory state and zero `localStorage` usage. |
-| `VITE_BUILD_TARGET` | `scorm` (unset = public portfolio build) | Tree-shakes all Tier 2 modules (`src/features/portfolio/`, `pf-2turn-01.json`) out of SCORM bundles and swaps `virtual:scorm-theme` to gitignored `src/styles/theme.scorm.local.css` (falling back to `src/styles/theme.portfolio.css` only when absent and `--require-brand` is not set). |
+| `VITE_BUILD_TARGET` | `scorm` (unset = public portfolio build) | Tree-shakes all Tier 2 modules (`src/features/portfolio/`, `pf-2turn-01.json`) out of SCORM bundles, enforces a fail-closed blocking banner if launched without `window.API` (zero silent `localStorage` fallback), and swaps `virtual:scorm-theme` to gitignored `src/styles/theme.scorm.local.css` (enforced by default in `package-scorm.mjs` unless `--allow-unbranded` is passed). |
 
 ---
 
