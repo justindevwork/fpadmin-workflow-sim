@@ -99,6 +99,6 @@ npm run package:scorm:branded
 - **PaperTrail** *(this repo)* — *Australian Financial Planning Admin Simulator*
   - Interactive operations simulator for pre-advice file checks, super rollovers, and implementation compliance QA. ([Live Demo](https://justindevwork.github.io/fpadmin-workflow-sim/))
 - **PlanCheck** — *Australian Paraplanning QA Simulator*
-  - Interactive pre-vetting simulator for spotting strategy, modelling, and compliance flaws before advice sign-off. ([Portfolio Hub](https://github.com/justindevwork))
+  - Interactive pre-vetting simulator for spotting strategy, modelling, and compliance flaws before advice sign-off. ([Live Demo](https://justindevwork.github.io/advice-qa-simulator/))
 - **RuleShift** *(upcoming)* — *Annual Regulatory Rollover & Safety-Check Tool*
   - Zero-install browser utility for rolling over financial year dates, statutory caps, and validated Moodle SCORM packs.
