@@ -1,6 +1,7 @@
 {
   "schemaVersion": 2,
-  "appTitle": "AU FP Admin Operations Workbench",
+  "appTitle": "PaperTrail",
+  "appSubtitle": "Australian Financial Planning Admin Simulator",
   "practiceName": "Harbourview Advice Operations",
   "disclaimerFooter": "Synthetic FY2026–27 Educational Simulation — Not Financial Advice",
   "passThreshold": 80,

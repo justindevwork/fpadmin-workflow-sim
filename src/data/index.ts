@@ -22,6 +22,7 @@ export interface ManifestTicketSummary {
 export interface WorkbenchManifest {
   schemaVersion: 1 | 2;
   appTitle: string;
+  appSubtitle?: string;
   practiceName: string;
   disclaimerFooter: string;
   passThreshold: 80;

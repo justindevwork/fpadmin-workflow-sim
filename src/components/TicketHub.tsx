@@ -42,16 +42,20 @@ export function TicketHub({ runtimeStore, onSelectTicket, onOpenCapstone }: Tick
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Top Application Header */}
       <header className="wb-header h-14 px-5 flex items-center justify-between gap-4 shrink-0">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           <h1 className="text-base font-bold tracking-tight text-[var(--text-on-dark)] whitespace-nowrap">
             {WORKBENCH_MANIFEST.appTitle}
           </h1>
-          <span aria-hidden="true" className="hidden md:inline text-[var(--text-on-dark-muted)]">
-            ·
-          </span>
-          <span className="hidden md:inline text-xs font-medium text-[var(--text-on-dark-muted)] whitespace-nowrap">
-            {WORKBENCH_MANIFEST.practiceName}
-          </span>
+          {WORKBENCH_MANIFEST.appSubtitle && (
+            <>
+              <span aria-hidden="true" className="hidden md:inline text-[var(--text-on-dark-muted)]">
+                —
+              </span>
+              <span className="hidden md:inline text-xs font-medium text-[var(--text-on-dark-muted)] whitespace-nowrap">
+                {WORKBENCH_MANIFEST.appSubtitle}
+              </span>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -76,13 +80,14 @@ export function TicketHub({ runtimeStore, onSelectTicket, onOpenCapstone }: Tick
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1 max-w-3xl">
               <h2 className="text-lg font-bold tracking-tight text-[var(--brand-primary)]">
-                Australian Financial Planning Admin Practice Cases
+                {WORKBENCH_MANIFEST.appTitle}
+                {WORKBENCH_MANIFEST.appSubtitle ? ` — ${WORKBENCH_MANIFEST.appSubtitle}` : ''}
               </h2>
               <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                Work through seven realistic offshore administration tickets—from initial client
-                onboarding and privacy quarantine to product research, insurance application QA, and
-                specialist transfers. Review every document and email against the Office Rules
-                before submitting your action sheet.
+                Interactive operations simulator for pre-advice file checks, super rollovers, and
+                implementation compliance QA. Work through seven realistic offshore administration
+                tickets—reviewing every document and email against the Office Rules before
+                submitting your action sheet.
               </p>
             </div>
             <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface-tint)] px-3.5 py-2.5 text-xs space-y-1 shrink-0">

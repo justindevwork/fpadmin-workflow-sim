@@ -1,6 +1,6 @@
 # Architecture & Product Decisions (`DECISIONS.md`)
 
-**Project:** AU FP Admin Operations Workbench (`v2.0.0`)
+**Project:** PaperTrail — Australian Financial Planning Admin Simulator (`v2.0.0`) *(formerly AU FP Admin Operations Workbench)*
 **Synthetic Practice Identity:** Harbourview Advice Operations (`FY2026–27` Educational Simulation — Not Financial Advice)
 **Active Schema Versions:** `schemaVersion: 1` (frozen `ticket-01..03`) & `schemaVersion: 2` (`ticket-04..07` + Tier 2 `pf-2turn-01`)
 

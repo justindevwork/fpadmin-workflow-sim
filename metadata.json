@@ -1,6 +1,6 @@
 {
-  "name": "AU FP Admin Operations Workbench",
-  "description": "Interactive Australian financial planning operations workbench simulation for pre-advice verification, compliance gate checks, and escalation routing.",
+  "name": "PaperTrail — Australian Financial Planning Admin Simulator",
+  "description": "Interactive operations simulator for pre-advice file checks, super rollovers, and implementation compliance QA.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

@@ -105,7 +105,7 @@ const SINGLE_SCO_PACKAGES = [
     manifestId: 'AU_FP_ADMIN_WB_V1_HUB_DEMO',
     orgId: 'ORG_AU_FP_ADMIN_WB_V1_HUB_DEMO',
     itemId: 'ITEM_AU_FP_ADMIN_WB_V1_HUB_DEMO',
-    title: 'AU FP Admin Operations Workbench — Trainer Walkthrough Hub (All 7 Cases)',
+    title: 'PaperTrail — Trainer Walkthrough Hub (All 7 Cases)',
   },
 ];
 

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { getTicketCartridge } from './data';
+import { getTicketCartridge, WORKBENCH_MANIFEST } from './data';
 import { createRuntimeStore } from './storage/runtimeStore';
 import { TicketHub } from './components/TicketHub';
 import { TicketWorkbench } from './components/TicketWorkbench';
@@ -52,7 +52,8 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
         <header className="wb-header h-14 px-5 flex items-center justify-between shrink-0">
           <h1 className="text-base font-bold tracking-tight text-[var(--text-on-dark)]">
-            AU FP Admin Operations Workbench
+            {WORKBENCH_MANIFEST.appTitle}
+            {WORKBENCH_MANIFEST.appSubtitle ? ` — ${WORKBENCH_MANIFEST.appSubtitle}` : ''}
           </h1>
         </header>
         <main className="flex-1 flex items-center justify-center p-6">

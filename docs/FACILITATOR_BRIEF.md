@@ -1,6 +1,6 @@
-# Facilitator Micro-Brief — AU FP Admin Operations Workbench (`v2.0.0`, FY2026–27)
+# Facilitator Micro-Brief — PaperTrail: Australian Financial Planning Admin Simulator (`v2.0.0`, FY2026–27)
 
-Trainer operations guide for running the **AU FP Admin Operations Workbench** (`Harbourview Advice Operations` synthetic practice) inside **Moodle 4.5+** as **7 graded Single-SCO SCORM 1.2 learner activities** (`ticket-01..07`) plus **1 optional trainer-only walkthrough Hub** (`hub-demo`, covering all 7 Moodle cases).
+Trainer operations guide for running **PaperTrail** (*Australian Financial Planning Admin Simulator* — `Harbourview Advice Operations` synthetic practice) inside **Moodle 4.5+** as **7 graded Single-SCO SCORM 1.2 learner activities** (`ticket-01..07`) plus **1 optional trainer-only walkthrough Hub** (`hub-demo`, covering all 7 Moodle cases).
 
 ---
 
@@ -66,3 +66,73 @@ Upload `release/au-fp-admin-wb-v1-hub-demo.zip` (`AU_FP_ADMIN_WB_V1_HUB_DEMO`) f
 | **T5 Intermediate** *(Nair Research)* | Batch Triage Table | Missing `$85,000` frozen property fund or recording it as liquid; missing client switching-advice email; breaching factual research boundary; replying directly with product recommendations |
 | **T6 Intermediate** *(Mitchell QA)* | Form Audit Inspector | Lodging defective pack; missing Own-Occ TPD inside super (SIS breach); missing or improperly handling blank Q14 under **Duty to Take Reasonable Care Not to Make a Misrepresentation (s20B *Insurance Contracts Act*)**; ticking `'No'` on client's behalf |
 | **T7 Advanced** *(Mercer Lodgments)* | Form Audit Inspector | Lodging tax-damaging drafts; missing Individual-to-Joint OMT CGT ownership change; missing `$30,000` bond top-up breaching `$25,000` s26AH 125% cap (resets 10-year tax clock); direct client reply or issuing `$30,000` BPAY |
+
+---
+
+## 4. 8-ZIP Moodle 4.5 Upload & Configuration Matrix
+
+> **Immutable ID Rule:** Never delete and recreate `V1_TICKET_01..03` in active courses, and never rename `<item identifier="...">` in `imsmanifest.xml`. Always **overwrite the ZIP in place** so existing learner attempts and gradebook history stay intact.
+
+> **Brand Override Backup:** Keep the canonical local `src/styles/theme.scorm.local.css` file in the private Trainers Drive vault (never committed to Git). Always build production Moodle ZIPs via `npm run package:scorm:branded`.
+
+| Release ZIP (`release/`) | Action in Moodle 4.5 | Visibility & Completion | Mandatory Moodle Settings |
+| :--- | :--- | :--- | :--- |
+| `au-fp-admin-wb-v1-ticket-01.zip` (`AU_FP_ADMIN_WB_V1_TICKET_01`) | Update existing activity **in-place** (upload over v1.0 ZIP) | Visible · Graded (`>= 80%`) | Keep existing activity; confirm 8-setting lock below |
+| `au-fp-admin-wb-v1-ticket-02.zip` (`AU_FP_ADMIN_WB_V1_TICKET_02`) | Update existing activity **in-place** (upload over v1.0 ZIP) | Visible · Graded (`>= 80%`) | Keep existing activity; confirm 8-setting lock below |
+| `au-fp-admin-wb-v1-ticket-03.zip` (`AU_FP_ADMIN_WB_V1_TICKET_03`) | Update existing activity **in-place** (upload over v1.0 ZIP) | Visible · Graded (`>= 80%`) | Keep existing activity; confirm 8-setting lock below |
+| `au-fp-admin-wb-v2-ticket-04.zip` (`AU_FP_ADMIN_WB_V2_TICKET_04`) | Create **new** SCORM activity (check Course Completion rules first) | Visible · Graded (`>= 80%`) | Apply full 8-setting lock below |
+| `au-fp-admin-wb-v2-ticket-05.zip` (`AU_FP_ADMIN_WB_V2_TICKET_05`) | Create **new** SCORM activity (check Course Completion rules first) | Visible · Graded (`>= 80%`) | Apply full 8-setting lock below |
+| `au-fp-admin-wb-v2-ticket-06.zip` (`AU_FP_ADMIN_WB_V2_TICKET_06`) | Create **new** SCORM activity (check Course Completion rules first) | Visible · Graded (`>= 80%`) | Apply full 8-setting lock below |
+| `au-fp-admin-wb-v2-ticket-07.zip` (`AU_FP_ADMIN_WB_V2_TICKET_07`) | Create **new** SCORM activity (check Course Completion rules first) | Visible · Graded (`>= 80%`) | Apply full 8-setting lock below |
+| `au-fp-admin-wb-v1-hub-demo.zip` (`AU_FP_ADMIN_WB_V1_HUB_DEMO`) | Update or create **Trainer Demo** activity | Hidden from students · No completion | `Display package = New window`, `Grading method = Learning Objects`, `Completion tracking = Do not indicate`, exclude from gradebook |
+
+### Mandatory 8-Setting Lock (All 7 Graded Tickets `01–07`)
+
+1. **Appearance → Display package:** `New window` *(prevents Edwiser theme crowding at `1366×768`)*
+2. **Grade → Grading method:** `Highest grade`
+3. **Grade → Grade to pass:** `80`
+4. **Attempts management → Number of attempts:** `Unlimited attempts`
+5. **Attempts management → Attempts grading:** `Highest attempt`
+6. **Attempts management → Force new attempt:** `No`
+7. **Compatibility settings → Auto-commit:** `Yes` · **Force completed:** `No`
+8. **Compatibility settings → Mastery score overrides status:** `No`
+
+---
+
+## 5. 5-Line SCORM Triage Runbook (Trainers #2–#5)
+
+When a trainee reports a missing score, stuck attempt, or save error, follow these steps **in order**:
+
+1. **Inspect before touching:** Open **Moodle SCORM Reports → Track Details** for that learner and check `cmi.core.lesson_status`, `cmi.core.lesson_mode`, `cmi.core.score.raw`, and `cmi.suspend_data` length before advising or resetting anything.
+2. **Check for a detached LMS connection:** If the trainee saw a blocking LMS connection banner (or opened a direct/stale tab), have them close the popup, refresh the Moodle course page, and relaunch from the activity link—**never** advise retrying inside a disconnected window.
+3. **Distinguish Review Mode from a bug:** If `lesson_status = "passed"`, reopening with `Force new attempt = No` legitimately opens **Review Mode** (their passing score is locked). If `lesson_status = "failed"` ever appears on a non-passing learner, escalate immediately as a config/runtime defect.
+4. **Never confuse `Start Over` with `Delete Attempts`:** In-app **Start Over** resets only the current draft while preserving prior passing grades. Moodle Admin **Delete selected attempts** permanently erases the gradebook record—only use it with explicit trainer sign-off.
+5. **Zero-PII Escalation Rule:** When escalating a bug to the LMS lead or chat tools, never paste learner names, emails, or full gradebook screenshots—share only the **ticket ID**, **anonymized attempt ID**, **`lesson_status`/`score.raw`**, and raw **`cmi.suspend_data`** string (which contains zero PII).
+
+---
+
+## 6. Critical Harm Debrief Guide (All 7 Tickets — Why Scores Cap at 65%)
+
+> **How to explain the 65% cap in live Q&A:** Even if a trainee scores `90%+` across routine fields, one missed **Critical Harm** defect in live Australian advice operations creates a regulatory breach, privacy incident, uninsured cover lapse, or irreversible tax event. The simulator caps the attempt at **`65%` (Not Passed Yet)** to mirror real-world quality gates—it is **not** a grading math bug.
+
+- **Ticket 01 (`V1` — Pre-Advice CRM, ID, BDBN & Legacy Insurance Checks)**
+  - *Triggers 65% cap if:* A trainee clears a pre-advice file while missing unresolved client identity/verification gaps, invalid or lapsing Binding Death Benefit Nomination (BDBN) details, or unverified legacy insurance terms that would distort the paraplanner's modelling.
+  - *Debrief angle:* Garbage in at pre-advice creates non-compliant SOA recommendations downstream.
+- **Ticket 02 (`V1` — Super Rollover, Underwriting Hold & s290-170 Sequencing)**
+  - *Triggers 65% cap if:* A trainee triggers a full super rollover before new insurance underwriting is formally accepted (risking permanent loss of existing cover) or before a valid **s290-170 Notice of Intent** to claim a personal super deduction is lodged and acknowledged by the outgoing fund.
+  - *Debrief angle:* Both errors are irreversible once the outgoing fund closes the account.
+- **Ticket 03 (`V1` — Wrap Implementation, Fee Consent & Client-Boundary Triage)**
+  - *Triggers 65% cap if:* A trainee processes ongoing advice fees without valid current fee consent or crosses the onshore/offshore admin boundary by answering a client query that drifts into personal financial advice rather than escalating to the Adviser/CSM.
+  - *Debrief angle:* Fee consent breaches and unlicensed advice are strict ASIC compliance failures.
+- **Ticket 04 (`V2` — Patel Upload Queue / Batch Triage)**
+  - *Triggers 65% cap if:* A trainee uploads or files the Liam Chen wrong-client document instead of quarantining it as a **Notifiable Data Breaches (NDB) / privacy incident**.
+  - *Debrief angle:* Filing one client's PII into another client's CRM record is an immediate privacy breach—speed never overrides client-name verification.
+- **Ticket 05 (`V2` — Priya Nair Research Pack / Batch Triage)**
+  - *Triggers 65% cap if:* A trainee treats the frozen `$85k` property fund as liquid/available for switch, relies on an expired **Authority to Obtain Information (ATOI)**, or mishandles the switching-advice email boundary.
+  - *Debrief angle:* Acting on an expired authority breaches privacy/provider rules, and ignoring a frozen fund breaks the implementation plan before it starts.
+- **Ticket 06 (`V2` — Owen Mitchell Insurance & Super QA / Form Audit)**
+  - *Triggers 65% cap if:* A trainee approves **Own-Occupation TPD inside superannuation** (prohibited under SIS conditions of release for new policies), misses SOA-to-application mismatches, accepts a superseded `2025` PDS, or passes a blank **Question 14** under the **s20B Duty to Take Reasonable Care Not to Make a Misrepresentation**.
+  - *Debrief angle:* A blank underwriting question or wrong PDS can void a claim years later when the client needs it most.
+- **Ticket 07 (`V2` — Claire Mercer Specialist Lodgments / Form Audit)**
+  - *Triggers 65% cap if:* A trainee submits an **Off-Market Transfer (OMT)** from Individual to Joint without flagging the beneficial-ownership CGT trigger, misses an active **Dividend Reinvestment Plan (DRP)** or missing `2019` cost base, or lets a Year 4 `$30k` investment bond contribution pass when it breaches the `$25k` (`125%`) **s26AH** cap.
+  - *Debrief angle:* Breaching the `125%` bond rule resets the entire 10-year tax clock, and an Individual-to-Joint OMT triggers an unplanned capital gains event.

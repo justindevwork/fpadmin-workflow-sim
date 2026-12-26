@@ -12,6 +12,7 @@ import {
   evaluateTicket,
   getSubmissionValidation,
 } from '../domain/evaluator';
+import { WORKBENCH_MANIFEST } from '../data';
 import { getTicketStorageKey } from '../storage/localStore';
 import type { RuntimeStore } from '../storage/runtimeStore';
 import { EvidenceDesk, type EvidenceTabId } from './EvidenceDesk';
@@ -193,7 +194,7 @@ export function TicketWorkbench({
             </button>
           )}
           <h1 className="text-base font-bold tracking-tight text-[var(--text-on-dark)] whitespace-nowrap shrink-0">
-            AU FP Admin Operations Workbench
+            {WORKBENCH_MANIFEST.appTitle}
           </h1>
         </div>
 

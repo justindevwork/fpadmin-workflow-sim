@@ -1,15 +1,15 @@
-# AU FP Admin Operations Workbench (`v2.0.0`)
+# PaperTrail — Australian Financial Planning Admin Simulator (`v2.0.0`)
 
 [![Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-43307A?style=for-the-badge)](https://justindevwork.github.io/fpadmin-workflow-sim/)
 [![SCORM 1.2](https://img.shields.io/badge/LMS-SCORM%201.2%20Ready-15803D?style=for-the-badge)](#)
 [![FY2026-27](https://img.shields.io/badge/Ruleset-AU%20FY2026--27-1E1B2E?style=for-the-badge)](#)
 
-An interactive workflow simulator built for remote Australian Financial Planning Administrators (FP Admins) to practice day-1 execution gate checks, privacy/NDB quarantine, product research prep, retail insurance & investment QA, specialist lodgments, transaction sequencing, and onshore/offshore escalation boundaries (**Harbourview Advice Operations** — Synthetic FY2026–27 Educational Simulation).
+Interactive operations simulator for pre-advice file checks, super rollovers, and implementation compliance QA. Built for remote Australian Financial Planning Administrators (FP Admins) to practice day-1 execution gate checks, privacy/NDB quarantine, product research prep, retail insurance & investment QA, specialist lodgments, transaction sequencing, and onshore/offshore escalation boundaries (**Harbourview Advice Operations** — Synthetic FY2026–27 Educational Simulation).
 
-> **For Recruiters & Hiring Managers:** Click **Launch Live Demo** above to try the workbench directly in your browser. No login or setup is required. Open **Reviewer Mode (Portfolio Demo)** on the Hub to seed deterministic sample progress across all 7 practice cases + the 2-Turn Day 1 → Day 5 Capstone and inspect the 6-pillar **Skills Progress Overview** immediately. All client records, figures, and tickets are 100% fictional and unbranded.
+> **For Recruiters & Hiring Managers:** Click **Launch Live Demo** above to try PaperTrail directly in your browser. No login or setup is required. Open **Reviewer Mode (Portfolio Demo)** on the Hub to seed deterministic sample progress across all 7 practice cases + the 2-Turn Day 1 → Day 5 Capstone and inspect the 6-pillar **Skills Progress Overview** immediately. All client records, figures, and tickets are 100% fictional and unbranded.
 
-<!-- Optional: Save a screenshot of the workbench at docs/preview.png and uncomment the line below -->
-<!-- ![AU FP Admin Operations Workbench Preview](docs/preview.png) -->
+<!-- Optional: Save a screenshot of PaperTrail at docs/preview.png and uncomment the line below -->
+<!-- ![PaperTrail Preview](docs/preview.png) -->
 
 ---
 
@@ -91,3 +91,14 @@ npm run package:scorm:branded
 - **Facilitator Guide & Moodle 4.5 Settings:** [`docs/FACILITATOR_BRIEF.md`](docs/FACILITATOR_BRIEF.md)
 - **GitHub Pages CI Workflow:** [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 - **Disclaimer:** Synthetic FY2026–27 Educational Simulation — Not Financial Advice.
+
+---
+
+## Part of the Advice Ops Training Suite
+
+- **PaperTrail** *(this repo)* — *Australian Financial Planning Admin Simulator*
+  - Interactive operations simulator for pre-advice file checks, super rollovers, and implementation compliance QA. ([Live Demo](https://justindevwork.github.io/fpadmin-workflow-sim/))
+- **PlanCheck** — *Australian Paraplanning QA Simulator*
+  - Interactive pre-vetting simulator for spotting strategy, modelling, and compliance flaws before advice sign-off. ([Portfolio Hub](https://github.com/justindevwork))
+- **RuleShift** *(upcoming)* — *Annual Regulatory Rollover & Safety-Check Tool*
+  - Zero-install browser utility for rolling over financial year dates, statutory caps, and validated Moodle SCORM packs.
